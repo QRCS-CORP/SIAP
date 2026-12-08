@@ -49,17 +49,20 @@
  * Contact: contact@qrcscorp.ca
  */
 
+/*! \brief Include guard for logger.h. */
 #ifndef SIAP_LOGGER_H
 #define SIAP_LOGGER_H
 
 #include "siapcommon.h"
+
+QSC_CPLUSPLUS_ENABLED_START
 
 /**
  * \file logger.h
  * \brief SIAP logging functions.
  *
  * \details
- * This header file defines the internal logging functions for the Quantum Secure Messaging Protocol (SIAP).
+ * This header file defines the internal logging functions for the Secure Infrastructure Access Protocol (SIAP).
  * The logging subsystem provides basic functionality to create, manage, and inspect log files. These functions
  * allow the SIAP system to record operational events, errors, and other informational messages which can be used
  * for debugging and monitoring purposes.
@@ -106,89 +109,53 @@ static const char SIAP_LOGGER_FILE[] = "siap.log";
  */
 static const char SIAP_LOGGER_HEAD[] = "SIAP Version 1.1a";
 
-/**
- * \brief Dispose of the logger.
- *
- * \details
- * Flushes any pending state, destroys the mutex created during initialisation,
- * and resets all internal logger state. This function must be called once when
- * the logging subsystem is no longer required, typically at application shutdown.
- * Calling any other logger function after dispose results in undefined behaviour.
+/*! \brief Release logger resources; safe to repeat.
+ * \note Initialize and dispose only when no concurrent logger operations are active.
  */
 void siap_logger_dispose(void);
 
-/**
- * \brief Check if the SIAP log file exists.
- *
- * \details
- * This function checks for the existence of the SIAP log file in the configured logging directory.
- *
- * \return Returns true if the log file exists; otherwise, false.
+/*! \brief Check whether the logger has an existing file.
+ * \return True if the configured log file exists.
+ * \note Initialize and dispose only when no concurrent logger operations are active.
  */
 bool siap_logger_exists(void);
 
-/**
- * \brief Initialize the SIAP logger.
- *
- * \details
- * This function initializes the logging subsystem by setting the log file path and creating the log file if it does not
- * already exist. The default header (\c SIAP_LOGGER_HEAD) is written to the log file upon initialization.
- *
- * \param path The file path or directory where the log file should be created.
+/*! \brief Initialize or replace the logger configuration.
+ * \param path: Borrowed NUL-terminated file path; NULL or invalid path selects default.
+ * \note Initialize and dispose only when no concurrent logger operations are active. Failure leaves the logger inactive or without a usable file.
  */
 void siap_logger_initialize(const char* path);
 
-/**
- * \brief Print the contents of the SIAP log file.
- *
- * \details
- * This function outputs the entire contents of the SIAP log file to the standard output or designated debug stream.
- * It is useful for real-time monitoring and debugging purposes.
+/*! \brief Print the configured log to the console.
+ * \note Initialize and dispose only when no concurrent logger operations are active.
  */
 void siap_logger_print(void);
 
-/**
- * \brief Read the SIAP log file into a provided buffer.
- *
- * \details
- * This function reads the content of the SIAP log file and copies it into the specified output buffer.
- * The caller must ensure that the output buffer is large enough to hold the log data, up to \c otplen bytes.
- *
- * \param output A pointer to the buffer where the log content will be stored.
- * \param otplen The size, in bytes, of the output buffer.
+/*! \brief Read up to the supplied capacity of log bytes.
+ * \param output: Writable byte buffer, cleared before reading.
+ * \param otplen: Buffer capacity in bytes.
+ * \note Initialize and dispose only when no concurrent logger operations are active. No NUL termination is guaranteed when capacity is filled.
  */
 void siap_logger_read(char* output, size_t otplen);
 
-/**
- * \brief Reset the SIAP log.
- *
- * \details
- * This function erases all the contents of the SIAP log file, effectively resetting it to an empty state.
- * This operation is useful for clearing old log data before starting a new session.
+/*! \brief Create or reset the configured log file and header.
+ * \note Initialize and dispose only when no concurrent logger operations are active. Best-effort operation.
  */
 void siap_logger_reset(void);
 
-/**
- * \brief Get the current size of the SIAP log file.
- *
- * \details
- * This function returns the size of the log file in bytes. It can be used to monitor log growth and manage log rotation.
- *
- * \return The size of the log file in bytes.
+/*! \brief Get the configured log file size.
+ * \return File size in bytes, or zero if unavailable.
+ * \note Initialize and dispose only when no concurrent logger operations are active.
  */
 size_t siap_logger_size(void);
 
-/**
- * \brief Write a message to the SIAP log file.
- *
- * \details
- * This function writes the specified log message to the SIAP log file. The message should be a null-terminated string,
- * and its length should not exceed \c SIAP_LOGGING_MESSAGE_MAX characters.
- *
- * \param message [const] The log message to be written.
- *
- * \return Returns true if the message was successfully written to the log file; otherwise, false.
+/*! \brief Append a timestamped non-secret message to the log.
+ * \param message: Borrowed nonempty NUL-terminated string, at most SIAP_LOGGING_MESSAGE_MAX bytes.
+ * \return True only if the message was successfully written.
+ * \note Initialize and dispose only when no concurrent logger operations are active.
  */
 bool siap_logger_write(const char* message);
+
+QSC_CPLUSPLUS_ENABLED_END
 
 #endif

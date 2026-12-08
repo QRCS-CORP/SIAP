@@ -1,14 +1,70 @@
+/* 2025-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "siap.h"
 #include "acp.h"
 #include "intutils.h"
 #include "memutils.h"
 #include "timestamp.h"
+#include "stringutils.h"
 
+/*! \brief Decode a device key from the fixed record prefix.
+ * \param dkey: Writable device key structure.
+ * \param input: Borrowed encoded byte array.
+ * \param inputlen: Available input bytes, at least SIAP_DEVICE_KEY_ENCODED_SIZE.
+ * \return True on decode; false for NULL or insufficient input, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Decoding does not authenticate records.
+ */
 bool siap_deserialize_device_key(siap_device_key* dkey, const uint8_t* input, size_t inputlen)
 {
-	SIAP_ASSERT(dkey != NULL);
-	SIAP_ASSERT(input != NULL);
-
 	size_t pos;
 	bool res;
 
@@ -28,11 +84,15 @@ bool siap_deserialize_device_key(siap_device_key* dkey, const uint8_t* input, si
 }
 
 
+/*! \brief Encode a device key into its fixed record representation.
+ * \param output: Writable byte array.
+ * \param outputlen: Capacity in bytes, at least SIAP_DEVICE_KEY_ENCODED_SIZE.
+ * \param dkey: Borrowed device key structure.
+ * \return True on success; false for NULL or insufficient capacity, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Seal the device tree before exporting credentials.
+ */
 bool siap_serialize_device_key(uint8_t* output, size_t outputlen, const siap_device_key* dkey)
 {
-	SIAP_ASSERT(output != NULL);
-	SIAP_ASSERT(dkey != NULL);
-
 	size_t pos;
 	bool res;
 
@@ -52,11 +112,15 @@ bool siap_serialize_device_key(uint8_t* output, size_t outputlen, const siap_dev
 }
 
 
+/*! \brief Decode a device tag from the fixed record prefix.
+ * \param dtag: Writable device tag structure.
+ * \param input: Borrowed encoded byte array.
+ * \param inputlen: Available input bytes, at least SIAP_DEVICE_TAG_ENCODED_SIZE.
+ * \return True on decode; false for NULL or insufficient input, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Decoding does not authenticate records.
+ */
 bool siap_deserialize_device_tag(siap_device_tag* dtag, const uint8_t* input, size_t inputlen)
 {
-	SIAP_ASSERT(dtag != NULL);
-	SIAP_ASSERT(input != NULL);
-
 	size_t pos;
 	bool res;
 
@@ -76,11 +140,15 @@ bool siap_deserialize_device_tag(siap_device_tag* dtag, const uint8_t* input, si
 }
 
 
+/*! \brief Encode a device tag into its fixed record representation.
+ * \param output: Writable byte array.
+ * \param outputlen: Capacity in bytes, at least SIAP_DEVICE_TAG_ENCODED_SIZE.
+ * \param dtag: Borrowed device tag structure.
+ * \return True on success; false for NULL or insufficient capacity, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Encoded bytes are not a protected storage envelope.
+ */
 bool siap_serialize_device_tag(uint8_t* output, size_t outputlen, const siap_device_tag* dtag)
 {
-	SIAP_ASSERT(output != NULL);
-	SIAP_ASSERT(dtag != NULL);
-
 	size_t pos;
 	bool res;
 
@@ -100,11 +168,15 @@ bool siap_serialize_device_tag(uint8_t* output, size_t outputlen, const siap_dev
 }
 
 
+/*! \brief Decode a server key from the fixed record prefix.
+ * \param skey: Writable server key structure.
+ * \param input: Borrowed encoded byte array.
+ * \param inputlen: Available input bytes, at least SIAP_SERVER_KEY_ENCODED_SIZE.
+ * \return True on decode; false for NULL or insufficient input, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Decoding does not authenticate records.
+ */
 bool siap_deserialize_server_key(siap_server_key* skey, const uint8_t* input, size_t inputlen)
 {
-	SIAP_ASSERT(skey != NULL);
-	SIAP_ASSERT(input != NULL);
-
 	size_t pos;
 	bool res;
 
@@ -126,11 +198,15 @@ bool siap_deserialize_server_key(siap_server_key* skey, const uint8_t* input, si
 }
 
 
+/*! \brief Encode a server key into its fixed record representation.
+ * \param output: Writable byte array.
+ * \param outputlen: Capacity in bytes, at least SIAP_SERVER_KEY_ENCODED_SIZE.
+ * \param skey: Borrowed server key structure.
+ * \return True on success; false for NULL or insufficient capacity, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Encoded bytes are not a protected storage envelope.
+ */
 bool siap_serialize_server_key(uint8_t* output, size_t outputlen, const siap_server_key* skey)
 {
-	SIAP_ASSERT(output != NULL);
-	SIAP_ASSERT(skey != NULL);
-
 	size_t pos;
 	bool res;
 
@@ -152,10 +228,12 @@ bool siap_serialize_server_key(uint8_t* output, size_t outputlen, const siap_ser
 }
 
 
+/*! \brief Erase the current plaintext token and advance the key counter.
+ * \param dkey: Writable decrypted device key; NULL is ignored.
+ * \note At exhaustion or an out-of-range counter, no change is made. Do not call on a sealed record. Caller serializes mutation.
+ */
 void siap_increment_device_key(siap_device_key* dkey)
 {
-	SIAP_ASSERT(dkey != NULL);
-
 	uint32_t ctr;
 
 	if (dkey != NULL)
@@ -174,6 +252,10 @@ void siap_increment_device_key(siap_device_key* dkey)
 	}
 }
 
+/*! \brief Return the immutable descriptive string for an error code.
+ * \param emsg: SIAP error value.
+ * \return Borrowed static string or NULL for unknown values.
+ */
 const char* siap_get_error_description(siap_errors emsg)
 {
 	const char* dsc;
@@ -189,6 +271,10 @@ const char* siap_get_error_description(siap_errors emsg)
 	return dsc;
 }
 
+/*! \brief Write the description of a system error.
+ * \param err: SIAP error value.
+ * \note Logging is best-effort; initialize the logger before use.
+ */
 void siap_log_system_error(siap_errors err)
 {
 	const char* pmsg;
@@ -201,10 +287,13 @@ void siap_log_system_error(siap_errors err)
 	}
 }
 
+/*! \brief Write a system error description and optional message.
+ * \param emsg: SIAP error value.
+ * \param msg: Borrowed NUL-terminated non-secret message or NULL.
+ * \note Logging is best-effort; initialize the logger before use.
+ */
 void siap_log_error(siap_errors emsg, const char* msg)
 {
-	SIAP_ASSERT(msg != NULL);
-
 	char mtmp[SIAP_ERROR_STRING_WIDTH * 2U] = { 0 };
 	const char* pmsg;
 
@@ -225,6 +314,10 @@ void siap_log_error(siap_errors emsg, const char* msg)
 	}
 }
 
+/*! \brief Return the immutable descriptive string for an error code.
+ * \param error: SIAP error value.
+ * \return Borrowed static string or NULL for unknown values.
+ */
 const char* siap_error_to_string(siap_errors error)
 {
 	const char* dsc;

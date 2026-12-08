@@ -49,6 +49,7 @@
  * Contact: contact@qrcscorp.ca
  */
 
+/*! \brief Include guard for doxymain.h. */
 #ifndef SIAP_DOXYMAIN_H
 #define SIAP_DOXYMAIN_H
 
@@ -71,7 +72,7 @@
  *
  * SIAP is optimized for secure workstation access, encrypted storage
  * unlock, embedded industrial deployments, and field-service authentication.
- * Its design emphasizes deterministic security, forward secrecy through
+ * Its design emphasizes deterministic security, one-time use through
  * token consumption, and robust protection against offline dictionary
  * attacks.
  *
@@ -90,7 +91,7 @@
  *
  * In such settings, public-key-based identity systems incur performance,
  * logistical, and operational burdens. SIAP was created to provide a
- * symmetric, verifiable, and forward-secure alternative for environments
+ * symmetric, verifiable alternative for environments
  * where asymmetric mechanisms are undesirable or unavailable.
  *
  * \section siap_solution The SIAP Solution
@@ -109,19 +110,18 @@
  *   token-tree under RCS, and confirms its integrity using a SHAKE-based
  *   state hash.
  *
- * - **Token Extraction:** The server extracts the next unused token
- *   from the key-tree and erases it, advancing the counter encoded in
- *   the *Kid* identity field. This ensures that each token is consumed
- *   exactly once.
- *
  * - **Server-Side Regeneration:** The server recomputes the expected
  *   authentication token using *K_base*, the protocol configuration
- *   string, and the updated *Kid*. Authentication succeeds only if the
- *   extracted and regenerated tokens are identical.
+ *   string, and the current *Kid*. The candidate leaf must match.
  *
- * After successful authentication, the updated token-tree is re-encrypted
- * and written back to the removable device. This guarantees forward
- * secrecy and prevents replay or rollback of previous token states.
+ * - **Token Consumption:** The server erases the matched leaf, advances
+ *   the counter, updates the verifier tag and reseals the candidate tree.
+ *   Updated in-memory records are returned only after successful resealing.
+ *
+ * External authorization requires durable commitment of the advanced records.
+ * One-time-use enforcement depends on an authoritative, rollback-resistant
+ * verifier state. The evaluation demonstration is not a durable transaction
+ * manager. The derivation key can regenerate its token sequence.
  *
  * \section hierarchy Key-Tree Structure
  *
@@ -140,8 +140,8 @@
  * The passphrase hash (*H_pass*) is computed from a cost-amplified SCB
  * function, mitigating offline dictionary attacks. A SHAKE-based hash
  * of the plaintext key-tree (*H_tree*) binds the device-tag to the
- * current state of the key-tree, ensuring that any modification, rollback,
- * or tampering results in deterministic rejection.
+ * current state of the key-tree, detecting modifications and stale device state relative to the current
+ * authoritative verifier tag.
  *
  * \section advantages Advantages of SIAP
  *
@@ -149,10 +149,10 @@
  *   SHAKE-256/512, cSHAKE, and RCS. No asymmetric primitives are used.
  * - **Two-Factor Security:** The memory token and passphrase must both
  *   be correct before any token is decrypted.
- * - **Forward Secrecy by Consumption:** Each authentication token is
- *   used exactly once and is erased immediately after extraction.
- * - **Replay and Rollback Resistance:** State hashes and counter-bound
- *   key derivations detect any cloned or stale device states.
+ * - **One-Time Token Consumption:** A verified leaf is erased and its
+ *   counter advanced before the next record is sealed.
+ * - **Stale-Credential Rejection:** State hashes and counter-bound
+ *   key derivations detect stale device states against the current verifier tag.
  * - **Offline Operation:** No certificate validation, server lookup,
  *   or PKI mechanism is necessary.
  * - **Low Implementation Complexity:** Compact, deterministic, and
@@ -177,15 +177,14 @@
  * SIAP provides a robust, symmetric, and post-quantum authentication
  * protocol suitable for offline and highly regulated environments. Its
  * one-time token-tree design, SCB-hardened passphrase hashing, and
- * deterministic Keccak-based derivations provide verifiable forward
- * secrecy, rollback resistance, and strong protection against offline
- * brute-force attacks. By operating without PKI, asymmetric exchanges,
+ * deterministic Keccak-based derivations provide one-time use against current authoritative state and
+ * cost-amplified protection against offline brute-force attacks. By operating without PKI, asymmetric exchanges,
  * or online dependency, SIAP offers a practical and secure authentication
  * mechanism with predictable performance and a minimal attack surface.
  *
  * \section license_sec License
  *
- * QRCS-PL private license. See license file for details.
+ * QRCS-PREL research and evaluation license. See the source notice for details.
  * All rights reserved by QRCS Corporation; copyrighted
  * and patents pending.
  *

@@ -49,6 +49,7 @@
  * Contact: contact@qrcscorp.ca
  */
 
+/*! \brief Include guard for siapcommon.h. */
 #ifndef SIAP_COMMON_H
 #define SIAP_COMMON_H
 
@@ -62,9 +63,8 @@
 
  /**
  * \internal
- * \file skdpcommon.h
+ * \file siapcommon.h
  * \brief This file contains common definitions
- * \endcode
  */
 
  /** \cond DOXYGEN_IGNORE */
@@ -87,7 +87,7 @@
 #		else
 #			define SIAP_EXPORT_API __declspec(dllexport)
 #		endif
-#	elif defined(QSC_SYSTEM_COMPILER_GCC)
+#	elif defined(QSC_SYSTEM_OS_WINDOWS) && defined(QSC_SYSTEM_COMPILER_GCC)
 #		if defined(QSC_DLL_IMPORT)
 #		define SIAP_EXPORT_API __attribute__((dllimport))
 #		else

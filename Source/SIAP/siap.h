@@ -49,6 +49,7 @@
  * Contact: contact@qrcscorp.ca
  */
 
+/*! \brief Include guard for siap.h. */
 #ifndef SIAP_H
 #define SIAP_H
 
@@ -58,6 +59,8 @@
 #include "socket.h"
 #include "socketclient.h"
 
+QSC_CPLUSPLUS_ENABLED_START
+
 /**
 * \file siap.h
 * \brief SIAP support header
@@ -66,7 +69,7 @@
 
 /*!
 * \def SIAP_EXTENDED_ENCRYPTION
-* \brief Ebable 512-bit symmetric encryption.
+* \brief Enable 512-bit symmetric encryption.
 */
 //#define SIAP_EXTENDED_ENCRYPTION
 
@@ -322,7 +325,7 @@
 
 #if defined(SIAP_EXTENDED_ENCRYPTION)
 /*!
-* \brief The SIAP configuration string for 256-bit security.
+* \brief The SIAP configuration string for the extended profile.
 */
 static const char SIAP_CONFIG_STRING[SIAP_CONFIG_SIZE + 1U] = "r01-siap-rcs512-keccak512";
 #else
@@ -333,19 +336,29 @@ static const char SIAP_CONFIG_STRING[SIAP_CONFIG_SIZE + 1U] = "r02-siap-rcs256-k
 #endif
 
 /** \cond */
+/*! \brief Passphrase seed label length in bytes. */
 #define SIAP_PASSHASH_LABEL_SIZE 15U
+/*! \brief Passphrase verifier label length in bytes. */
 #define SIAP_PASSVERIFY_LABEL_SIZE 19U
+/*! \brief Credential sealing label length in bytes. */
 #define SIAP_SEAL_LABEL_SIZE 16U
+/*! \brief Encoded sealing metadata size in bytes. */
 #define SIAP_SEAL_INFO_SIZE (SIAP_SEAL_LABEL_SIZE + SIAP_KID_SIZE + SIAP_EXPIRATION_SIZE)
 
+/*! \brief Passphrase seed domain separator. */
 static const char SIAP_PASSHASH_LABEL[SIAP_PASSHASH_LABEL_SIZE + 1U] = "SIAP-PHASH-SEED";
+/*! \brief Passphrase verifier domain separator. */
 static const char SIAP_PASSVERIFY_LABEL[SIAP_PASSVERIFY_LABEL_SIZE + 1U] = "SIAP-PHASH-VERIFIER";
+/*! \brief Credential sealing domain separator. */
 static const char SIAP_SEAL_LABEL[SIAP_SEAL_LABEL_SIZE + 1U] = "SIAP-RCS-SEAL-v1";
 
 
+/*! \brief Number of defined error descriptions. */
 #define SIAP_ERROR_STRING_DEPTH 13U
+/*! \brief Maximum stored error string capacity. */
 #define SIAP_ERROR_STRING_WIDTH 128U
 
+/*! \brief Immutable error description table. */
 static const char SIAP_ERROR_STRINGS[SIAP_ERROR_STRING_DEPTH][SIAP_ERROR_STRING_WIDTH] =
 {
 	"The operation was succesful",
@@ -369,9 +382,9 @@ static const char SIAP_ERROR_STRINGS[SIAP_ERROR_STRING_DEPTH][SIAP_ERROR_STRING_
  * \brief The SIAP error values.
  * This enumeration defines the error codes returned by SIAP functions.
  */
-SIAP_EXPORT_API typedef enum siap_errors
+typedef enum siap_errors
 {
-	siap_error_none = 0x00U,					/*!< The operation was succesful */
+	siap_error_none = 0x00U,					/*!< The operation was successful */
 	siap_error_authentication_failure = 0x01U,	/*!< The authentication has failed */
 	siap_error_identity_mismatch = 0x02U,		/*!< The identity strings do not match */
 	siap_error_invalid_input = 0x03U,			/*!< The function received invalid input */
@@ -391,23 +404,23 @@ SIAP_EXPORT_API typedef enum siap_errors
  * \brief The SIAP device key structure.
  * This structure contains the SIAP device key, the device key identity, and expiration time.
  */
-SIAP_EXPORT_API typedef struct siap_device_key
+typedef struct siap_device_key
 {
-	uint8_t ktree[SIAP_KTREE_SIZE + SIAP_MAC_SIZE];	/*!< The device token tree */
+	uint8_t ktree[SIAP_KTREE_SIZE + SIAP_MAC_SIZE];	/*!< The plaintext token tree or sealed tree and MAC */
 	uint8_t kid[SIAP_KID_SIZE];					/*!< The key device identity array */
 	uint64_t expiration;						/*!< The expiration time in seconds from epoch */
 } siap_device_key;
 
 /*!
- * \struct siap_key_tag
+ * \struct siap_device_tag
  * \brief The SIAP server device tag structure.
  * This structure contains the device key ID, and a hash of the device key.
  */
-SIAP_EXPORT_API typedef struct siap_device_tag
+typedef struct siap_device_tag
 {
 	uint8_t kid[SIAP_KID_SIZE];					/*!< The key device key identity array */
 	uint8_t khash[SIAP_KTAG_STATE_HASH];		/*!< The hash of the device key */
-	uint8_t phash[SIAP_HASH_SIZE];				/*!< The passphrase hash */
+	uint8_t phash[SIAP_HASH_SIZE];				/*!< The counter-bound passphrase verifier */
 } siap_device_tag;
 
 /*!
@@ -415,7 +428,7 @@ SIAP_EXPORT_API typedef struct siap_device_tag
  * \brief The SIAP server key structure.
  * This structure contains the SIAP server key, the server's domain identity, the device key, and expiration time.
  */
-SIAP_EXPORT_API typedef struct siap_server_key
+typedef struct siap_server_key
 {
 	uint8_t kbase[SIAP_SERVER_KEY_SIZE];		/*!< The server derivation key */
 	uint8_t sid[SIAP_SID_SIZE];					/*!< Server domain ID */
@@ -423,100 +436,91 @@ SIAP_EXPORT_API typedef struct siap_server_key
 	uint64_t expiration;						/*!< The expiration time in seconds from epoch */
 } siap_server_key;
 
-/**
- * \brief Deserialize a client device key.
- * This function deserializes a byte array into a SIAP device key structure.
- *
- * \param dkey A pointer to the output SIAP device key structure.
- * \param input [const] The input serialized device key array of size \c SIAP_DEVICE_KEY_ENCODED_SIZE.
+/*! \brief Decode a device key from the fixed record prefix.
+ * \param dkey: Writable device key structure.
+ * \param input: Borrowed encoded byte array.
+ * \param inputlen: Available input bytes, at least SIAP_DEVICE_KEY_ENCODED_SIZE.
+ * \return True on decode; false for NULL or insufficient input, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Decoding does not authenticate records.
  */
 SIAP_EXPORT_API bool siap_deserialize_device_key(siap_device_key* dkey, const uint8_t* input, size_t inputlen);
 
-/**
- * \brief Serialize a client device key.
- * This function serializes a SIAP device key structure into a byte array.
- *
- * \param output The output byte array to hold the serialized device key array of size \c SIAP_DEVICE_KEY_ENCODED_SIZE.
- * \param dkey [const] A pointer to the input SIAP device key structure.
+/*! \brief Encode a device key into its fixed record representation.
+ * \param output: Writable byte array.
+ * \param outputlen: Capacity in bytes, at least SIAP_DEVICE_KEY_ENCODED_SIZE.
+ * \param dkey: Borrowed device key structure.
+ * \return True on success; false for NULL or insufficient capacity, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Seal the device tree before exporting credentials.
  */
 SIAP_EXPORT_API bool siap_serialize_device_key(uint8_t* output, size_t outputlen, const siap_device_key* dkey);
 
-/**
- * \brief Return a string description of an SIAP error code.
- * This function returns a human-readable string corresponding to the provided SIAP error code.
- *
- * \param error The SIAP error code.
- *
- * \return Returns a pointer to the error description string, or NULL if the error code is not recognized.
+/*! \brief Return the immutable descriptive string for an error code.
+ * \param error: SIAP error value.
+ * \return Borrowed static string or NULL for unknown values.
  */
 SIAP_EXPORT_API const char* siap_error_to_string(siap_errors error);
 
-/*!
-* \brief Get the error string description
-*
-* \param emsg: The message enumeration
-*
-* \return Returns a pointer to the message string or NULL
-*/
+/*! \brief Return the immutable descriptive string for an error code.
+ * \param emsg: SIAP error value.
+ * \return Borrowed static string or NULL for unknown values.
+ */
 SIAP_EXPORT_API const char* siap_get_error_description(siap_errors emsg);
 
-/*!
-* \brief Log the message, socket error, and string description
-*
-* \param emsg: The message enumeration
-* \param msg: [const] The message string
-*/
+/*! \brief Write a system error description and optional message.
+ * \param emsg: SIAP error value.
+ * \param msg: Borrowed NUL-terminated non-secret message or NULL.
+ * \note Logging is best-effort; initialize the logger before use.
+ */
 SIAP_EXPORT_API void siap_log_error(siap_errors emsg, const char* msg);
 
-/*!
-* \brief Log a system error message
-*
-* \param err: The system error enumerator
-*/
+/*! \brief Write the description of a system error.
+ * \param err: SIAP error value.
+ * \note Logging is best-effort; initialize the logger before use.
+ */
 SIAP_EXPORT_API void siap_log_system_error(siap_errors err);
 
-/**
- * \brief Deserialize a device tag from a byte array.
- * This function deserializes a byte array into a SIAP device tag structure.
- *
- * \param dtag A pointer to the output SIAP device tag structure.
- * \param input [const] The input serialized device tag array of size \c SIAP_DEVICE_TAG_ENCODED_SIZE.
+/*! \brief Decode a device tag from the fixed record prefix.
+ * \param dtag: Writable device tag structure.
+ * \param input: Borrowed encoded byte array.
+ * \param inputlen: Available input bytes, at least SIAP_DEVICE_TAG_ENCODED_SIZE.
+ * \return True on decode; false for NULL or insufficient input, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Decoding does not authenticate records.
  */
 SIAP_EXPORT_API bool siap_deserialize_device_tag(siap_device_tag* dtag, const uint8_t* input, size_t inputlen);
 
-/**
- * \brief Serialize a device tag into a byte array.
- * This function serializes a SIAP device tag structure into a byte array.
- *
- * \param output The output byte array to hold the serialized device tag of size \c SIAP_DEVICE_TAG_ENCODED_SIZE.
- * \param dtag [const] A pointer to the input SIAP device tag structure.
+/*! \brief Encode a device tag into its fixed record representation.
+ * \param output: Writable byte array.
+ * \param outputlen: Capacity in bytes, at least SIAP_DEVICE_TAG_ENCODED_SIZE.
+ * \param dtag: Borrowed device tag structure.
+ * \return True on success; false for NULL or insufficient capacity, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Encoded bytes are not a protected storage envelope.
  */
 SIAP_EXPORT_API bool siap_serialize_device_tag(uint8_t* output, size_t outputlen, const siap_device_tag* dtag);
 
-/**
- * \brief Deserialize a server key from a byte array.
- * This function deserializes a byte array into a SIAP server key structure.
- *
- * \param skey A pointer to the output SIAP server key structure.
- * \param input [const] The input serialized server key array of size \c SIAP_SERVER_KEY_ENCODED_SIZE.
+/*! \brief Decode a server key from the fixed record prefix.
+ * \param skey: Writable server key structure.
+ * \param input: Borrowed encoded byte array.
+ * \param inputlen: Available input bytes, at least SIAP_SERVER_KEY_ENCODED_SIZE.
+ * \return True on decode; false for NULL or insufficient input, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Decoding does not authenticate records.
  */
 SIAP_EXPORT_API bool siap_deserialize_server_key(siap_server_key* skey, const uint8_t* input, size_t inputlen);
 
-/**
- * \brief Serialize a server key into a byte array.
- * This function serializes a SIAP server key structure into a byte array.
- *
- * \param output The output byte array to hold the serialized server key of size \c SIAP_SERVER_KEY_ENCODED_SIZE.
- * \param skey [const] A pointer to the input SIAP server key structure.
+/*! \brief Encode a server key into its fixed record representation.
+ * \param output: Writable byte array.
+ * \param outputlen: Capacity in bytes, at least SIAP_SERVER_KEY_ENCODED_SIZE.
+ * \param skey: Borrowed server key structure.
+ * \return True on success; false for NULL or insufficient capacity, leaving destination unchanged.
+ * \note Caller owns storage. Input and output must not overlap; serialize access to shared records. Encoded bytes are not a protected storage envelope.
  */
 SIAP_EXPORT_API bool siap_serialize_server_key(uint8_t* output, size_t outputlen, const siap_server_key* skey);
 
-/**
- * \brief Increment the device key
- * This function clears a key at the current position and increments the kid counter.
- *
- * \param dkey [const] A pointer to the input/output SIAP device key structure.
+/*! \brief Erase the current plaintext token and advance the key counter.
+ * \param dkey: Writable decrypted device key; NULL is ignored.
+ * \note At exhaustion or an out-of-range counter, no change is made. Do not call on a sealed record. Caller serializes mutation.
  */
 SIAP_EXPORT_API void siap_increment_device_key(siap_device_key* dkey);
+
+QSC_CPLUSPLUS_ENABLED_END
 
 #endif
