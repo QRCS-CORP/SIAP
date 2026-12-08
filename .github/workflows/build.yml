@@ -2,35 +2,42 @@ name: Build
 
 on:
   push:
-    branches: [ master, main ]
+    branches: [master, main]
   pull_request:
-    branches: [ master, main ]
+    branches: [master, main]
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    name: Build SIAP on ${{ matrix.os }}
+    name: SIAP ${{ matrix.os }} / RCS-${{ matrix.profile }}
     runs-on: ${{ matrix.os }}
-
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-
+        profile: [256, 512]
     steps:
-    - name: Checkout source
-      uses: actions/checkout@v5
-    - name: Setup MSVC
-      if: runner.os == 'Windows'
-      uses: ilammy/msvc-dev-cmd@v1
-      with:
-        arch: x64
-
-    - name: Configure SIAP
-      run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-
-    - name: Build SIAP
-      run: cmake --build build
-
-    - name: Run Tests
-      run: ctest --test-dir build --output-on-failure
-      if: always()
+      - name: Checkout source
+        uses: actions/checkout@v5
+      - name: Checkout QSC
+        uses: actions/checkout@v5
+        with:
+          repository: QRCS-CORP/QSC
+          ref: ${{ vars.QSC_REF || 'master' }}
+          path: _deps/QSC
+          persist-credentials: false
+      - name: Record QSC revision
+        run: git -C _deps/QSC rev-parse HEAD
+      - name: Setup MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Configure SIAP
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_ROOT="${{ github.workspace }}/_deps/QSC/QSC" -DSIAP_PROFILE=${{ matrix.profile }}
+      - name: Build SIAP and tests
+        run: cmake --build build
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure --no-tests=error

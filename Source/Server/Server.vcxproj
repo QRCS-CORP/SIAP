@@ -129,8 +129,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\QSC\QSC\QSC.vcxproj">
-      <Project>{7b7f8e47-0f7c-4273-a229-a7ab2a452ea9}</Project>
+    <ProjectReference Include="..\..\..\..\Visual Studio 2022\Projects\C\QSC\QSC\QSC.vcxproj">
+      <Project>{39b40e5f-dd73-43a6-b1c7-3e3b5e39d84a}</Project>
     </ProjectReference>
     <ProjectReference Include="..\SIAP\SIAP.vcxproj">
       <Project>{78491df0-520e-4f10-af58-7402d1f4ba38}</Project>

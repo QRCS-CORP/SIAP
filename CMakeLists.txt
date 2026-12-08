@@ -1,50 +1,77 @@
 cmake_minimum_required(VERSION 3.15)
-
-project(SIAP_Complete C)
+cmake_policy(SET CMP0091 NEW)
+project(SIAP LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
-
-# Build-type default for single-config generators
+set(CMAKE_C_EXTENSIONS ON)
 if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
+if(MSVC)
+  # Match the static runtime used by the existing Visual Studio projects.
+  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
 
-# Output dirs
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+set(QSC_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../QSC/QSC" CACHE PATH "QSC source/header directory")
+set(SIAP_PROFILE "256" CACHE STRING "SIAP cryptographic profile (256 or 512)")
+set_property(CACHE SIAP_PROFILE PROPERTY STRINGS 256 512)
+if(NOT SIAP_PROFILE STREQUAL "256" AND NOT SIAP_PROFILE STREQUAL "512")
+  message(FATAL_ERROR "SIAP_PROFILE must be 256 or 512")
+endif()
+if(NOT EXISTS "${QSC_ROOT}/qsccommon.h")
+  message(FATAL_ERROR "Set QSC_ROOT to the matching QSC source/header directory")
+endif()
 
-# Download and build QSC
-include(FetchContent)
-FetchContent_Declare(
-  QSC
-  GIT_REPOSITORY https://github.com/QRCS-CORP/QSC.git
-  GIT_TAG master
-)
-FetchContent_MakeAvailable(QSC)
-
-# SIAP Static Library
-file(GLOB_RECURSE SIAP_SOURCES "Source/SIAP/*.c")
-file(GLOB_RECURSE SIAP_HEADERS "Source/SIAP/*.h")
-
-add_library(siap STATIC ${SIAP_SOURCES} ${SIAP_HEADERS})
-target_include_directories(siap PUBLIC "Source/SIAP")
-target_link_libraries(siap PUBLIC qsc)
-
-# SIAP Server
-file(GLOB_RECURSE SIAP_SERVER_SOURCES "Source/Server/*.c")
-
-add_executable(siap_server ${SIAP_SERVER_SOURCES})
-target_include_directories(siap_server PRIVATE "Source/Server")
-target_link_libraries(siap_server PRIVATE siap)
-
-# Warnings
-foreach(target siap siap_server)
-  if (MSVC)
-    target_compile_options(${target} PRIVATE /W4 /WX)
-  else()
-    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
-  endif()
+# Same dependency modules as the native GNU regression build.
+set(QSC_MODULES acp csp rdp sysutils cpuidex async rcs scb sha3 memutils
+    intutils consoleutils fileutils folderutils stringutils timestamp)
+set(QSC_SOURCES)
+foreach(module IN LISTS QSC_MODULES)
+  list(APPEND QSC_SOURCES "${QSC_ROOT}/${module}.c")
 endforeach()
+find_package(Threads REQUIRED)
+add_library(siap_qsc STATIC ${QSC_SOURCES})
+target_include_directories(siap_qsc PUBLIC "${QSC_ROOT}")
+target_link_libraries(siap_qsc PUBLIC Threads::Threads)
+if(WIN32)
+  target_link_libraries(siap_qsc PUBLIC bcrypt iphlpapi advapi32 user32 shlwapi shell32)
+else()
+  target_link_libraries(siap_qsc PUBLIC m)
+endif()
+
+# The server.c module is part of the protocol library, not an executable.
+add_library(siap STATIC SIAP/server.c SIAP/siap.c SIAP/logger.c)
+target_include_directories(siap PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/SIAP")
+target_link_libraries(siap PUBLIC siap_qsc)
+if(SIAP_PROFILE STREQUAL "512")
+  target_compile_definitions(siap PUBLIC SIAP_EXTENDED_ENCRYPTION)
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(siaptest Tests/siaptest.c)
+  target_link_libraries(siaptest PRIVATE siap)
+  if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    # Preserve all three GNU linker-wrapped failure-injection cases.
+    target_compile_definitions(siaptest PRIVATE SIAP_TEST_FAULT_INJECTION)
+    target_link_options(siaptest PRIVATE -Wl,--gc-sections,--wrap=qsc_memutils_malloc,--wrap=qsc_acp_generate)
+  endif()
+  add_test(NAME SIAPCore COMMAND siaptest)
+endif()
+
+if(MSVC)
+  target_compile_options(siap PRIVATE /W4 /WX)
+  if(BUILD_TESTING)
+    target_compile_options(siaptest PRIVATE /W4 /WX)
+  endif()
+else()
+  target_compile_options(siap PRIVATE -Wall -Wextra -Wpedantic -Werror)
+  if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_compile_options(siap_qsc PRIVATE -ffunction-sections -fdata-sections)
+    target_compile_options(siap PRIVATE -ffunction-sections -fdata-sections)
+  endif()
+  if(BUILD_TESTING)
+    target_compile_options(siaptest PRIVATE -Wall -Wextra -Wpedantic -Werror)
+  endif()
+endif()

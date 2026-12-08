@@ -1,0 +1,10 @@
+# Local build products and dependency checkout
+/build/
+/_deps/
+**/build/
+.vs/
+*.vcxproj.user
+**/Debug/
+**/Release/
+**/x64/
+**/Win32/

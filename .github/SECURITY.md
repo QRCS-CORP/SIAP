@@ -1,47 +1,19 @@
 # Security Policy
 
-## Supported Versions
+## Public Evaluation Edition
 
-We support the latest release of SIAP. Older versions are not maintained and may be vulnerable.
-
-| Version | Supported |
-|---------|-----------|
-| 1.x     | ✅ Yes     |
-| < 1.0   | ❌ No      |
+This repository contains the SIAP proof-of-concept implementation published for research and evaluation under the [QRCS-PREL](../License.txt). The commercial SIAPE SDK is maintained and distributed separately by QRCS under its applicable agreements.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in SIAP, **please report it privately** and responsibly.
+Please report suspected vulnerabilities privately to [contact@qrcscorp.ca](mailto:contact@qrcscorp.ca), rather than opening a public GitHub issue.
 
-- **Do not** file public GitHub issues.
-- Contact us at: [contact@qrcscorp.ca](mailto:contact@qrcscorp.ca)
-- Include:
-  - A clear description of the issue
-  - Steps to reproduce
-  - A proposed fix if available
+Include the affected revision, cryptographic profile, QSC revision, operating system, compiler, a description of the issue, and reproducible steps using disposable test material. Do not send production credentials, passphrases or secret keys.
 
-We will respond within 72 hours and aim to provide a patch within 7 days, depending on severity.
+## Coordinated Disclosure
 
-## Disclosure Policy
+QRCS evaluates reported issues, determines their scope, and develops and tests corrections as appropriate. Please coordinate public disclosure with QRCS so that findings can be addressed responsibly. Reporter acknowledgement may be arranged with permission.
 
-We follow a coordinated disclosure approach:
+The SIAP public implementation is subject to source review and regression testing. Internal analysis and qualification do not constitute independent product certification or production-deployment approval. Commercial SDK support and maintenance terms are defined by the applicable QRCS agreement.
 
-1. The reporter contacts us privately.
-2. We assess, fix, and test internally.
-3. We release an update and optionally credit the reporter.
-4. You may publicly disclose the issue after the fix is released.
-
-## Our Commitments
-
-- All code is reviewed for **MISRA C 2023**, **CERT C**, and **FIPS 140-3** compliance.
-- All cryptographic operations are designed to be **constant-time** and **side-channel resistant**.
-- Static and dynamic analysis tools such as **CodeQL** and **Cppcheck** are used regularly.
-- Dependencies are scanned and updated proactively.
-
-## Hall of Fame
-
-If you responsibly disclose a severe issue, we’d be happy to include your name here with your permission.
-
----
-
-Thank you for helping us keep SIAP secure.
+For commercial and security integration inquiries, visit [qrcscorp.ca](https://qrcscorp.ca/).

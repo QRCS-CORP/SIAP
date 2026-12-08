@@ -148,16 +148,16 @@
     <ClCompile Include="siap.c" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\QSC\QSC\QSC.vcxproj">
-      <Project>{7b7f8e47-0f7c-4273-a229-a7ab2a452ea9}</Project>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <ClInclude Include="doxymain.h" />
     <ClInclude Include="logger.h" />
     <ClInclude Include="server.h" />
     <ClInclude Include="siap.h" />
     <ClInclude Include="siapcommon.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\Visual Studio 2022\Projects\C\QSC\QSC\QSC.vcxproj">
+      <Project>{39b40e5f-dd73-43a6-b1c7-3e3b5e39d84a}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
