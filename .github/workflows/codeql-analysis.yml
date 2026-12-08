@@ -44,7 +44,7 @@ jobs:
         with:
           arch: x64
       - name: Configure build
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_ROOT="${{ github.workspace }}/_deps/QSC/QSC" -DSIAP_PROFILE=${{ matrix.profile }}
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_ROOT="${{ github.workspace }}/_deps/QSC" -DSIAP_PROFILE=${{ matrix.profile }}
       - name: Build SIAP and tests
         run: cmake --build build
       - name: Perform CodeQL Analysis
