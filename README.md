@@ -222,7 +222,9 @@ Configure CMake with `-DSIAP_BUILD_SERVER=ON` and build the Server target. The a
 
 ### CPU configuration and qualification
 
-The scalar build uses no enhanced ISA flags. AVX, AVX2 and AVX-512 builds must use matching QSC and SIAP compile-time flags and a compatible CPU. The SIAP-08 Linux x64 qualification passed the 13 core test groups in both profiles under scalar, AVX-AESNI, AVX2-AESNI and AVX512-AESNI builds. Windows and macOS workflow configurations are integration targets, not a claim of completed native qualification. No product certification is implied by internal tests or CI results.
+The scalar build uses no enhanced ISA flags. AVX, AVX2 and AVX-512 builds must use matching QSC and SIAP compile-time flags and a compatible CPU. The SIAP-08 Linux x64 qualification passed the 13 core test groups in both profiles under scalar, AVX-AESNI, AVX2-AESNI and AVX512-AESNI builds.
+
+The QPA-SIAP-04 review verified the integrated source revision [`9b64d59`](https://github.com/QRCS-CORP/SIAP/commit/9b64d5991cc57858f2dc9264d666ba668f1d7d4c) against QSC `afa3f060f58397181ecb115b35e7ce38d414e0d4`. The [main build](https://github.com/QRCS-CORP/SIAP/actions/runs/51215435963) passed both Linux and Windows profiles, including the Visual Studio solution and POSIX Server regression on their supported platforms. The [repair branch build](https://github.com/QRCS-CORP/SIAP/actions/runs/51211291202) passed macOS RCS-256 at the same source revision. The [CodeQL workflow](https://github.com/QRCS-CORP/SIAP/actions/runs/51215435918) completed analysis on the four Linux and Windows profiles and macOS RCS-256. The remaining macOS RCS-512 build and analysis await hosted-runner execution.
 
 ## Documentation
 
