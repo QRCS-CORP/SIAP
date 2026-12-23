@@ -78,7 +78,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
       <CompileAs>CompileAsC</CompileAs>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\..\QSC\QSC;$(ProjectDir)..\SIAP;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\QSC\Source\QSC;$(ProjectDir)..\Source\SIAP;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -96,7 +96,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
       <CompileAs>CompileAsC</CompileAs>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\..\QSC\QSC;$(ProjectDir)..\SIAP;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\QSC\Source\QSC;$(ProjectDir)..\Source\SIAP;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -112,7 +112,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
       <CompileAs>CompileAsC</CompileAs>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\..\QSC\QSC;$(ProjectDir)..\SIAP;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\QSC\Source\QSC;$(ProjectDir)..\Source\SIAP;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -130,7 +130,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
       <CompileAs>CompileAsC</CompileAs>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\..\QSC\QSC;$(ProjectDir)..\SIAP;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\QSC\Source\QSC;$(ProjectDir)..\Source\SIAP;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -142,13 +142,14 @@
     <ClCompile Include="siaptest.c" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\QSC\QSC\QSC.vcxproj">
+    <ProjectReference Include="..\..\QSC\Source\QSC\QSC.vcxproj">
       <Project>{39B40E5F-DD73-43A6-B1C7-3E3B5E39D84A}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\SIAP\SIAP.vcxproj">
+    <ProjectReference Include="..\Source\SIAP\SIAP.vcxproj">
       <Project>{78491DF0-520E-4F10-AF58-7402D1F4BA38}</Project>
     </ProjectReference>
   </ItemGroup>
+  <Import Project="..\Source\SIAPProfile.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

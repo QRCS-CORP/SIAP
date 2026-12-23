@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <SIAPProfile Condition="'$(SIAPProfile)' == ''">256</SIAPProfile>
+    <OutDir>$(MSBuildThisFileDirectory)..\build\msvc\$(Platform)\$(Configuration)\$(SIAPProfile)\</OutDir>
+    <IntDir>$(OutDir)obj\$(MSBuildProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(SIAPProfile)' == '512'">
+    <ClCompile>
+      <PreprocessorDefinitions>SIAP_EXTENDED_ENCRYPTION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <Target Name="ValidateSIAPProfile" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(SIAPProfile)' != '256' and '$(SIAPProfile)' != '512'" Text="SIAPProfile must be 256 or 512." />
+  </Target>
+</Project>

@@ -49,17 +49,30 @@
  * Contact: contact@qrcscorp.ca
  */
 
+/*! \brief Include guard for appsrv.h. */
 #ifndef SIAP_SERVER_APP_H
 #define SIAP_SERVER_APP_H
 
 #include "siapcommon.h"
 
+/*! \file appsrv.h
+ * \brief SIAP evaluation application configuration.
+ */
+
+/*! \brief Maximum console message size. */
 #define SIAP_SERVER_MESSAGE_MAX 1024
+/*! \brief Maximum passphrase character count. */
 #define SIAP_SERVER_PASSWORD_MAX 256
 
+/*! \brief Evaluation storage directory. */
 static const char SIAP_APP_PATH[] = "SIAP";
+/*! \brief Evaluation device credential filename. */
 static const char SIAP_DEVICE_KEY_NAME[] = "devkey.skey";
+/*! \brief Evaluation server key filename. */
 static const char SIAP_SERVER_KEY_NAME[] = "srvkey.skey";
+/*! \brief Evaluation verifier tag filename. */
 static const char SIAP_USER_DATABASE_NAME[] = "user.db";
+/*! \brief Presence indicates an incomplete evaluation record publication. */
+static const char SIAP_PENDING_FILE_NAME[] = "pending";
 
 #endif

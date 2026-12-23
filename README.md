@@ -99,7 +99,7 @@ The profiles have distinct configuration strings and record sizes. Build the lib
 
 ## Quick Start
 
-The public edition runs its complete proof of concept through `SIAPTest`, rather than a separate Server application. Obtain the [QSC library](https://github.com/QRCS-CORP/QSC) and arrange the source directories as described in [Building SIAP](#building-siap).
+The public edition runs the native regression through `SIAPTest`. The optional interactive Server demonstrates enrollment and authentication using disposable evaluation credentials. Obtain the [QSC library](https://github.com/QRCS-CORP/QSC) and arrange the source directories as described in [Building SIAP](#building-siap).
 
 On Linux with GNU Make and GCC, run from the SIAP repository root:
 
@@ -116,7 +116,7 @@ Summary: 13 passed, 0 failed.
 SIAP native enabled tests: PASS
 ```
 
-For Windows, build the `SIAPTest` project in `SIAP.sln` and run it. GNU linker-wrapped fault cases are explicitly skipped on MSVC. Interactive console sessions display a key-to-exit prompt; unattended runs do not require keyboard input.
+For Windows, build the `SIAPTest` project in `Source/SIAP.sln` and run it. GNU linker-wrapped fault cases are explicitly skipped on MSVC. Interactive console sessions display a key-to-exit prompt; unattended runs do not require keyboard input.
 
 ## How It Works
 
@@ -166,12 +166,15 @@ SIAP depends on QSC. Obtain the source revision selected for the SIAP build and 
 ```text
 workspace/
 ├── QSC/
-│   └── QSC/                 # QSC source and headers
+│   └── Source/QSC/          # QSC source and headers
 └── SIAP/
-    ├── SIAP/                # Native protocol library
+    ├── SIAP/                # GNU Make entry point
+    ├── Source/
+    │   ├── SIAP/            # Canonical native protocol library
+    │   ├── Server/          # Optional evaluation demonstration
+    │   └── SIAP.sln
     ├── Tests/               # SIAPTest regression application
-    ├── CMakeLists.txt
-    └── SIAP.sln
+    └── CMakeLists.txt
 ```
 
 ### Linux (GNU Make)
@@ -182,7 +185,7 @@ make -C SIAP SIAP_PROFILE=512
 make -C Tests test
 ```
 
-For a different QSC location, supply `QSC_ROOT=/absolute/path/to/QSC/QSC` to each command. Link the resulting `libsiap.a` with a matching QSC library. Use separate build directories when changing compile-time ISA settings.
+For a different QSC location, supply `QSC_ROOT=/absolute/path/to/QSC` to each command. Link the resulting `libsiap.a` with a matching QSC library. Use separate build directories when changing compile-time ISA settings.
 
 ### CMake
 
@@ -198,11 +201,24 @@ cmake --build build/512 --config Release
 ctest --test-dir build/512 -C Release --output-on-failure
 ```
 
-Set `-DQSC_ROOT=/absolute/path/to/QSC/QSC` at configure time to override the sibling layout. The CMake build uses the QSC modules required by the protocol and its tests and does not download a dependency implicitly. For CI, the repository variable `QSC_REF` selects a QSC revision; if unset, the workflows use `master` for integration testing. The checkout's commit is recorded in the workflow log. Set `QSC_REF` to a reviewed immutable commit for reproducible qualification.
+Set `-DQSC_ROOT=/absolute/path/to/QSC` at configure time to override the sibling layout. The CMake build uses the QSC modules required by the protocol and its tests and does not download a dependency implicitly. For CI, the repository variable `QSC_REF` selects a QSC revision; if unset, the workflows use `master` for integration testing. The checkout's commit is recorded in the workflow log. Set `QSC_REF` to a reviewed immutable commit for reproducible qualification.
 
 ### Windows (Visual Studio 2022)
 
-Open `SIAP.sln` and select Release | x64. The solution consists of QSC, the SIAP static library and SIAPTest. Build the solution and run SIAPTest. Keep the compiler and enhanced instruction-set settings consistent across SIAP, SIAPTest and QSC. For the extended profile, define `SIAP_EXTENDED_ENCRYPTION` consistently in the SIAP library and test project. The `server.c` and `server.h` files are native protocol functions, not a standalone executable.
+Open `Source/SIAP.sln` in Visual Studio 2022 and select Release | x64. The solution contains QSC, the SIAP static library, Server and SIAPTest. The solution uses the current sibling QSC checkout layout above. From an x64 Developer PowerShell:
+
+```powershell
+msbuild Source/SIAP.sln /m /p:Configuration=Release /p:Platform=x64 /p:SIAPProfile=256
+.\build\msvc\x64\Release\256\SIAPTest.exe
+msbuild Source/SIAP.sln /m /p:Configuration=Release /p:Platform=x64 /p:SIAPProfile=512
+.\build\msvc\x64\Release\512\SIAPTest.exe
+```
+
+The SIAPProfile property selects the library, regression and demonstration profile together. Output and intermediate directories are profile-specific. Keep the QSC and SIAP ISA configuration compatible.
+
+### Interactive evaluation demonstration
+
+Configure CMake with `-DSIAP_BUILD_SERVER=ON` and build the Server target. The application uses local demonstration records under the user's application-data directory on Windows or Documents on POSIX. Use a disposable evaluation account, retain the generated passphrase privately, and use a separate store for each profile. The demonstration detects incomplete record publication and refuses further use until the disposable records are restored or reset. For production authority, protected state and enforcement integration use the SIAPE SDK.
 
 ### CPU configuration and qualification
 

@@ -2,9 +2,10 @@ name: Build
 
 on:
   push:
-    branches: [master, main]
+    branches: [master, main, repair/qpa-siap-01]
   pull_request:
     branches: [master, main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -36,8 +37,27 @@ jobs:
         with:
           arch: x64
       - name: Configure SIAP
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_ROOT="${{ github.workspace }}/_deps/QSC" -DSIAP_PROFILE=${{ matrix.profile }}
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_ROOT="${{ github.workspace }}/_deps/QSC" -DSIAP_PROFILE=${{ matrix.profile }} -DSIAP_BUILD_SERVER=ON
       - name: Build SIAP and tests
         run: cmake --build build
       - name: Run tests
         run: ctest --test-dir build --output-on-failure --no-tests=error
+      - name: Isolated Server application regression
+        if: runner.os != 'Windows'
+        run: python3 Tests/serverdemo_test.py build/Server
+      - name: Qualify Visual Studio solution
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $layout = Join-Path $env:RUNNER_TEMP "SIAP-msbuild-${{ matrix.profile }}"
+          $sdk = Join-Path $layout "SIAP"
+          $qsc = Join-Path $layout "QSC\Source"
+          New-Item -ItemType Directory -Force -Path $sdk,$qsc | Out-Null
+          Copy-Item -Recurse Source (Join-Path $sdk "Source")
+          Copy-Item -Recurse _deps/QSC/Source/QSC (Join-Path $qsc "QSC")
+          Copy-Item -Recurse Tests (Join-Path $sdk "Tests")
+          & msbuild.exe (Join-Path $sdk "Source/SIAP.sln") /m /p:Configuration=Release /p:Platform=x64 /p:SIAPProfile=${{ matrix.profile }}
+          if ($LASTEXITCODE -ne 0) { throw 'Visual Studio solution build failed' }
+          $bin = Join-Path $sdk "build\msvc\x64\Release\${{ matrix.profile }}"
+          & (Join-Path $bin "SIAPTest.exe")
+          if ($LASTEXITCODE -ne 0) { throw 'Visual Studio SIAPTest failed' }

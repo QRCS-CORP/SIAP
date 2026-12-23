@@ -7,7 +7,9 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SIAP", "SIAP\SIAP.vcxproj",
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Server", "Server\Server.vcxproj", "{A96D9E3F-F669-4C75-B531-B8E24A351A86}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "QSC", "..\..\..\Visual Studio 2022\Projects\C\QSC\QSC\QSC.vcxproj", "{39B40E5F-DD73-43A6-B1C7-3E3B5E39D84A}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "QSC", "..\..\QSC\Source\QSC\QSC.vcxproj", "{39B40E5F-DD73-43A6-B1C7-3E3B5E39D84A}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SIAPTest", "..\Tests\SIAPTest.vcxproj", "{E239A37B-22C1-44BA-AA7B-A0DE6B23088F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,6 +19,14 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E239A37B-22C1-44BA-AA7B-A0DE6B23088F}.Debug|x64.ActiveCfg = Debug|x64
+		{E239A37B-22C1-44BA-AA7B-A0DE6B23088F}.Debug|x64.Build.0 = Debug|x64
+		{E239A37B-22C1-44BA-AA7B-A0DE6B23088F}.Debug|x86.ActiveCfg = Debug|Win32
+		{E239A37B-22C1-44BA-AA7B-A0DE6B23088F}.Debug|x86.Build.0 = Debug|Win32
+		{E239A37B-22C1-44BA-AA7B-A0DE6B23088F}.Release|x64.ActiveCfg = Release|x64
+		{E239A37B-22C1-44BA-AA7B-A0DE6B23088F}.Release|x64.Build.0 = Release|x64
+		{E239A37B-22C1-44BA-AA7B-A0DE6B23088F}.Release|x86.ActiveCfg = Release|Win32
+		{E239A37B-22C1-44BA-AA7B-A0DE6B23088F}.Release|x86.Build.0 = Release|Win32
 		{78491DF0-520E-4F10-AF58-7402D1F4BA38}.Debug|x64.ActiveCfg = Debug|x64
 		{78491DF0-520E-4F10-AF58-7402D1F4BA38}.Debug|x64.Build.0 = Debug|x64
 		{78491DF0-520E-4F10-AF58-7402D1F4BA38}.Debug|x86.ActiveCfg = Debug|Win32
