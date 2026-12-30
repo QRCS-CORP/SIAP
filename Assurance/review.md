@@ -4,7 +4,7 @@
 
 ## Revision history and impact
 
-The comparison starts at the last public tree before the December work and follows each subsequent commit through the measured source. The [inventory](source.json) records the Git blob and SHA-256 of all 32 baseline files. The review covers all four implementation units, six headers, the C and Python test drivers, build definitions, workflows and accompanying public documentation.
+The historical comparison follows the December changes through the measured source. The maintenance review then compares the revised files with that baseline. The [inventory](source.json) records the Git blob and SHA-256 of all 32 baseline files. The review covers all four implementation units, six headers, the C and Python test drivers, build definitions, workflows and accompanying public documentation.
 
 | Revision | Observed change | Evidence consequence |
 |---|---|---|
@@ -14,12 +14,13 @@ The comparison starts at the last public tree before the December work and follo
 | [9699f2d](https://github.com/QRCS-CORP/SIAP/commit/9699f2dbfc2f97dbedd6ad9ef0dbdcb429456c1e) | Synchronized all eight C and header files across the two library directories. | This is the comparison point for the earlier engineering review. |
 | [9b64d59](https://github.com/QRCS-CORP/SIAP/commit/9b64d5991cc57858f2dc9264d666ba668f1d7d4c) | Removed the duplicate library and project, consolidated builds, revised the demonstration and added its POSIX regression. | The retained eight library files and native test have identical Git blobs to the previous revision. The Server and build changes require their own evidence. |
 | [7fd32a2](https://github.com/QRCS-CORP/SIAP/commit/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) | Updated only the project README. | The complete hosted matrix at this revision covers the consolidated code and build inputs. |
+| [PA-02 `4c10dac`](https://github.com/QRCS-CORP/SIAP/tree/4c10dacb91262f3f6e25d810a8532cb102c86c8a) | Updated the demonstration diagnostics and title, two display strings and the record comments. | The source delta in [source.json](source.json) preserves the original file identities and records both replacement hashes. The application and shared header changed. |
 
 The December library changes relative to August expose checked sealing, passphrase generation and hash derivation while retaining the legacy void adapters. Authentication now works on a private candidate. The logger has a separate existence helper for operations already under the mutex. The record codecs retain field-by-field encoding. The later consolidation preserved this library implementation byte for byte.
 
 ## Contract review
 
-The technical reference was QRCS-SIAP-TS revision 1.3, sections 4–11 and Annexes A and B. All 26 declarations in [siap.h](../Source/SIAP/siap.h) and [server.h](../Source/SIAP/server.h) agree with Annex A after removing whitespace and the export annotation. Annex B matches the Git bytes of `siap.c`, `siap.h` and `server.c`. For `server.h`, the Git digest begins `e5fec45b`. Converting only LF to CRLF produces the full Annex B digest `0909e1cbc4184a320cc846e0b3eaf2cf0c5448e4d07410fb6669f1539eb453b3`. No content change is needed to explain the difference.
+The technical reference was QRCS-SIAP-TS revision 1.3, sections 4–11 and Annexes A and B. All 26 declarations in [siap.h](../Source/SIAP/siap.h) and [server.h](../Source/SIAP/server.h) agree with Annex A after removing whitespace and the export annotation. At the measured revision `7fd32a2`, Annex B matches the Git bytes of `siap.c`, `siap.h` and `server.c`. For `server.h`, the SHA-256 of the Git file begins `e5fec45b`. Converting only LF to CRLF produces the full Annex B digest `0909e1cbc4184a320cc846e0b3eaf2cf0c5448e4d07410fb6669f1539eb453b3`. The current `server.h` retains those Git bytes. The separate edits to `siap.h` intentionally change its digest while preserving all declarations.
 
 | Profile | Configuration string | Leaf | Sealed device record | Verifier tag | Server record |
 |---|---|---:|---:|---:|---:|
@@ -61,10 +62,47 @@ The [Makefile](../Tests/Makefile) and [CMake](../CMakeLists.txt) select the same
 
 | ID | Observation | Disposition |
 |---|---|---|
-| SIAP-01 | [Enrollment](../Source/Server/appsrv.c#L506) uses the [same file-copy diagnostic](../Source/Server/appsrv.c#L598) for an invalid identity, a generation failure and a write failure. The process still reports failure. | Open, functional diagnostic. Preserve the original cause in a future authorized Server correction. Current scenarios check status and record effects. |
-| SIAP-02 | The [server key description](../Source/SIAP/siap.h#L429) names a device key. The structure holds the base key, server ID, salt and expiration. The [tag description](../Source/SIAP/siap.h#L417) omits the passphrase verifier. | Open, header documentation. Align the descriptions with the existing fields. No layout change is indicated. |
-| SIAP-03 | The [banner](../Source/Server/appsrv.c#L145) uses “Symmetric” for the first word of the protocol name. The specification and project title use “Secure”. The [status text](../Source/SIAP/siap.h#L364) also contains spelling and punctuation errors. | Open, presentation. Use the published name and correct the display strings during authorized maintenance. |
+| SIAP-01 | Earlier enrollment failures all reached one file-copy diagnostic. | Corrected in [enrollment](../Source/Server/appsrv.c#L507). Nine fixed messages identify input, path resolution, existing or inaccessible records, server key generation, passphrase generation, derivation, sealing, serialization and publication. The first failure selects the message. |
+| SIAP-02 | The tag description omitted the verifier. The server record description listed a device key. | Corrected the [tag and server key descriptions](../Source/SIAP/siap.h#L415) to match the existing fields. No field or layout changed. |
+| SIAP-03 | The banner used a different first word for SIAP. Two status messages contained editorial errors. | The [banner](../Source/Server/appsrv.c#L145) now reads “Secure Infrastructure Access Protocol”. The [status table](../Source/SIAP/siap.h#L362) and related enumeration text use the corrected wording. Numeric values remain unchanged. |
 | SIAP-04 | The former README omitted the optional Server from its inventory, listed an incomplete macOS matrix and used a [CTest option introduced in 3.20](https://cmake.org/cmake/help/v3.20/release/3.20.html#ctest) with a CMake 3.15 minimum. | Corrected in the project README using the verified runs and [CMake 3.15 directory command](https://cmake.org/cmake/help/v3.15/manual/cmake.1.html). |
+
+### Change verification
+
+The revised enrollment function retains the original order of generation, serialization, publication and cleanup calls. Each stage runs only if the preceding one succeeded. The [failure branch](../Source/Server/appsrv.c#L625) sends the fixed stage message to the existing best-effort logger. A logging failure does not change the enrollment result. The nine messages contain no supplied identifiers, paths or credential bytes. The test drivers, public signatures, record layouts, profile constants and repository notices remain unchanged.
+
+The public syntax check used GCC 14.2.0 and the measured QSC headers with GNU C11, `-DNDEBUG -Wall -Wextra -Wpedantic -Werror -fsyntax-only`. The translation units were `appsrv.c`, `siap.c` and `server.c`, with the default profile and then `SIAP_EXTENDED_ENCRYPTION`. Both checks completed successfully. No binary was linked or executed. Earlier tests checked status and record effects. Their assertions do not verify the new diagnostic wording.
+
+## Retained evidence decisions
+
+The review verified the hosted archive manifest, all 18 job log digests and the four earlier ISA logs. It found the two original compatibility digests in several generations of the native driver. They establish continuity of the fixture. Independent generation remains unverified.
+
+| Requirement | Disposition | Basis and boundary |
+|---|---|---|
+| DR-10 | Scoped | Sections 4–8 of the specification and the paper’s assumptions 1–8 map to the profile labels, fixed fields, checked seal and successor state. The dependency reports cover component contracts. Unique issuance, a trusted issuer, current persistent state and exclusive mutation remain external premises. |
+| SR-09 | Scoped | The enrollment path preserves failure status and the cleanup sequence. Logging uses the first failed stage. The synchronous API has no cancellation handle. |
+| SR-10 | Scoped | [Logger operations](../Source/SIAP/logger.c#L175) for existence, printing, reading, reset, size and writing each use a lock and unlock pair. The [lifecycle contract](../Source/SIAP/logger.h#L112) requires externally serialized initialization and disposal. AT-11 tracks concurrent execution separately. |
+| SR-12 | Pending | QSC comparison contracts and component evidence do not supply SIAP-specific timing observations or a compiled-code disposition. |
+| SR-15 | Scoped | Existing notices match. The changed blocks follow the project control-flow and documentation conventions. The record comments agree with declarations. Tests still use direct sequential calls. |
+| AT-06 | Scoped | [Group 007](../Tests/siaptest.c#L424) checks a mismatched identifier. The [file reader](../Source/Server/appsrv.c#L348) requires exact sizes and each record class differs in size across profiles. Four POSIX logs show rejection of altered device file lengths. No direct profile interchange run is claimed. The library codecs accept fixed prefixes. |
+| AT-07 | Inapplicable | SIAP has no session handle, peer message stream or cross-session dispatch. This matches FP-18. The caller owns distinct credential records. This decision gives no multi-credential execution credit. |
+| AT-11 | Pending | [Group 010](../Tests/siaptest.c#L594) exercises the logger sequentially. No retained observation covers overlapping logger operations. |
+| AT-15 | Pending | The fixed digests and record round trips demonstrate compatibility. An independent serialized fixture or accepted equivalent is missing. No network endpoint exists in this edition. |
+
+### Formal correspondence
+
+All eight objectives below remain pending. The reviewed paper supplies conditional arguments. No verified SIAP model, lemma results or authorized equivalent was available. The implementation observations cited here cannot establish model reachability or formal acceptance.
+
+| Objective | Retained support | Remaining distinction |
+|---|---|---|
+| FP-01 | Theorem 1 and native groups 007 and 009 describe and exercise honest completion. | A reachable completion trace in the accepted model remains unverified. |
+| FP-02 | The [verifier](../Source/SIAP/server.c#L184) compares the current records and candidate leaf under issuer trust. | The applicable claim is local credential authentication. No verified authentication lemma was retained. |
+| FP-06 | Theorem 3 assumes an exclusive, durable and monotonic authority. Group 007 rejects an earlier device against the current tag. | The public core ends before external reservation. The retained trace does not establish persistence across restart. |
+| FP-07 | Theorem 2 concerns prediction of an unexposed leaf. | The paper explicitly distinguishes prediction from the full credential authentication claim. |
+| FP-16 | Theorem 1 covers a synchronized transition. Group 009 checks matching identifiers, counter progress and exhaustion. | The source correspondence covers the in-memory successor. A verified transition lemma remains open. |
+| FP-17 | Profile labels, key sizes and encodings differ. No in-band profile negotiation occurs. | Interpretation of stored credentials across profiles remains a separate formal question. |
+| FP-19 | Sections 5 and 11 describe the custody assumptions and limits following issuer compromise. | The issuer trust assumption does not verify a compromise-event property. |
+| FP-20 | [Sealing metadata](../Source/SIAP/server.c#L83) includes the current identifier and expiration. The verifier advances the index before resealing. | Unique provisioning and persistent state remain external. No accepted reuse-prevention lemma covers those assumptions. |
 
 ## Dependency evidence
 

@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "campaign_id": "SIAP-PA",
   "source": "7fd32a20cd69a60abfa608c43edf68ef3119e4e7",
-  "review_date": "2026-12-29",
+  "review_date": "2026-12-30",
   "documents": [
     {
       "path": "README.md",
@@ -14,7 +14,7 @@
     },
     {
       "path": "source.json",
-      "role": "Measured tree, implementation definitions, tests and dependency modules"
+      "role": "Measured source, implementation definitions, assertions, dependency modules and maintenance delta"
     },
     {
       "path": "hosted.json",
@@ -39,5 +39,7 @@
     "root": "repository",
     "line_endings": "Git blob bytes",
     "verification": "sha256sum -c Assurance/SHA256SUMS"
-  }
+  },
+  "reviewed_source": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
+  "source_role": "Measured revision for all inherited runs. See source.json#/maintenance for the reviewed change set."
 }

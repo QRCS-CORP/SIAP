@@ -1,17 +1,19 @@
 # SIAP public assurance
 
-**Both RCS profiles passed on Linux, macOS and Windows.** The [six hosted builds](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225) each passed the native SIAPCore suite. The macOS RCS-512 build and analysis have completed. This resolves the platform question left open in the earlier engineering review.
+**SIAP-01, SIAP-02 and SIAP-03 are corrected.** The [maintenance source](https://github.com/QRCS-CORP/SIAP/tree/4c10dacb91262f3f6e25d810a8532cb102c86c8a) distinguishes nine enrollment failure stages, documents the actual record fields and corrects the protocol title and status text. GCC 14.2.0 accepted the public source in syntax-only mode for both profiles. No test, proof or workflow was run for these changes.
 
-**Decision on 29 December 2026** — The evidence supports the public evaluation build and the recorded functional results. Full QRCS-PSAAS-1.1 acceptance remains open. This publication records an internal, AI-assisted engineering review of source changes, functional contracts and retained evidence. The acceptance authority has issued no new sign-off or risk waiver in this record.
+**30 December 2026** — The review supports the recorded public evaluation results. **Full QRCS-PSAAS-1.1 acceptance remains open.** This internal, AI-assisted assessment carries no independent certification or owner risk waiver.
 
 | Review input | Identity |
 |---|---|
-| Public source and workflows | [SIAP `7fd32a20cd69a60abfa608c43edf68ef3119e4e7`](https://github.com/QRCS-CORP/SIAP/tree/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) |
+| Measured source and workflows | [SIAP `7fd32a20cd69a60abfa608c43edf68ef3119e4e7`](https://github.com/QRCS-CORP/SIAP/tree/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) |
 | Dependency recorded in all 18 logs | [QSC `afa3f060f58397181ecb115b35e7ce38d414e0d4`](https://github.com/QRCS-CORP/QSC/tree/afa3f060f58397181ecb115b35e7ce38d414e0d4) |
 | Design references | QRCS-SIAP-TS, protocol 1.0a, editorial revision 1.3, and the formal analysis revised 7 December 2026. See the [literature directory](../README.md#documentation). |
 | Review boundary | Native library, optional Server, both test drivers and build inputs. Deployment, commercial bindings and release approval are separate. |
 
-## Verified results
+## Retained execution results
+
+The [six hosted builds](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225) passed at `7fd32a2`, including both macOS profiles. These jobs predate the maintenance edits. Source comparison confirms unchanged protocol logic, record declarations, test drivers and build settings. Runtime behavior of the revised messages has not been measured.
 
 | Runner image | Compiler identified by CMake | RCS-256 | RCS-512 | Additional execution per profile |
 |---|---|---|---|---|
@@ -37,15 +39,15 @@ The formal paper treats transition correctness and stale-index rejection under e
 
 | Area | Evidence and decision |
 |---|---|
-| Source and specification | All 26 exported declarations match Annex A after whitespace normalization. All four Annex B file identities reconcile, including one line-ending difference. The [function register](source.json) covers 39 library and 20 demonstration definitions. Detailed security sign-off remains open. |
-| Implementation observations | [SIAP-01 through SIAP-03](review.md#maintenance-observations) record one diagnostic issue and two documentation or presentation issues. The edition inventory, CTest commands and platform status were corrected in the project README. |
+| Source and specification | All 26 declarations match Annex A. Annex B identifies the measured sources after line-ending reconciliation. The revised header has a new hash. The [inventory](source.json) separates the original 59 function records from the maintenance changes. |
+| Implementation observations | [SIAP-01 through SIAP-03](review.md#maintenance-observations) are resolved by inspection. The previous README corrections remain in effect. |
 | Functional and platform results | The measured configurations and named observations above support evaluation. The native suite compares the serialized fixture with fixed profile-specific digests. Independent record conformance and the remaining scenario requirements are open. |
 | Analysis and instrumentation | CodeQL alert dispositions, Clang analysis, current memory and leak checks, concurrency evidence for the logger, measured line and branch coverage, and applicable input and fault coverage remain open. |
 | Protocol and dependencies | [QSC evidence](review.md#dependency-evidence) supports the listed component contracts. Integration-specific bounded, timing, binary, formal and dependency decisions remain open. The [campaign register](campaign.json) specifies each residual requirement and applicability decision. |
 
-The requirement register records 38 scoped dispositions, 17 pending reviews and 15 items outside the public interface. These 70 entries classify requirements and do not represent a test pass rate.
+Of the **17 previously pending requirements**, five have scoped support and one concerns cross-session messages outside this API. [Eleven remain pending](review.md#retained-evidence-decisions). The full register contains 43 scoped dispositions, 16 inapplicable items and 11 pending items. These are requirement counts.
 
-The review used existing results throughout. No build, test, analysis job or proof was dispatched for publication. The next gate is PA-02. Reconcile the remaining source and analytical evidence there before selecting any additional execution. Preserve the existing platform results.
+PA-02 remains open for SR-12, AT-11, AT-15 and eight formal objectives. Separate discipline gates in the register still apply. No new execution manifest has been authorized or dispatched.
 
 ## Verification and records
 
@@ -57,7 +59,7 @@ To verify this publication, use a checkout with Git line endings preserved and r
 sha256sum -c Assurance/SHA256SUMS
 ```
 
-The manifest covers the report, registers, review and updated project README. It excludes itself. The [source inventory](source.json) records the earlier README at the measured revision. To check a baseline file independently, use its original Git bytes.
+The manifest covers the report, registers, review, project README and both revised source files. It excludes itself. The [source inventory](source.json) records the earlier README at the measured revision. To check a baseline file independently, use its original Git bytes.
 
 ```sh
 git show 7fd32a20cd69a60abfa608c43edf68ef3119e4e7:Source/SIAP/server.c | sha256sum

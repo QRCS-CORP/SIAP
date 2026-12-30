@@ -1120,5 +1120,50 @@
     "folderutils": "e46f2e9f0c4581a4ef38013e4ea2601846e40cc2",
     "stringutils": "09a31526b871d74cac2c6e9b555b670fc73eada1",
     "timestamp": "efa6fc468eb635ad081dd783fb5783cccd46bf89"
+  },
+  "maintenance": {
+    "date": "2026-12-30",
+    "reviewed_source": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
+    "parent": "5078f66b52c467a82e8729246f33aba26b9f08c3",
+    "files": [
+      {
+        "path": "Source/SIAP/siap.h",
+        "git_blob": "58b4cb2317484db26da4f59166d160ae8fc662c5",
+        "sha256": "22ba34001b0b3d92541e3876fd5e14e5ebfd9e16d8e1e8e3bc296971e7f599bd",
+        "previous_git_blob": "98768b559ba352e5aac1118aa3eb0e7c68a6dba4"
+      },
+      {
+        "path": "Source/Server/appsrv.c",
+        "git_blob": "811de9a984550a43493368e81d4374a949a781fa",
+        "sha256": "18c9642973ee04d1d0f16e1592989c4928fac1123540847dd1f36908f092fff0",
+        "previous_git_blob": "ccdef51ccc00106d014537b46b82ac5148522318"
+      }
+    ],
+    "scope": "Apply these two file identities over the measured source inventory for PA-02. Original line numbers, file hashes and hosted runs above remain tied to the measured commit. All other C sources, headers, drivers and build definitions are unchanged.",
+    "changed_function_locations": [
+      {
+        "path": "Source/Server/appsrv.c",
+        "function": "server_print_banner",
+        "line": 142,
+        "end_line": 153,
+        "impact": "Protocol name corrected."
+      },
+      {
+        "path": "Source/Server/appsrv.c",
+        "function": "server_generate_new_keyset",
+        "line": 507,
+        "end_line": 639,
+        "impact": "Selection of a non-secret enrollment diagnostic. The cleanup sequence and result are preserved."
+      },
+      {
+        "path": "Source/Server/appsrv.c",
+        "function": "main",
+        "line": 644,
+        "end_line": 706,
+        "impact": "Line shift only."
+      }
+    ],
+    "header_impact": "Two immutable status messages changed. Other header edits are documentation only. All 26 public signatures, status numbers and record declarations are preserved.",
+    "execution": "No product execution on the maintenance revision."
   }
 }
