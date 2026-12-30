@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "campaign_id": "SIAP-PA",
+  "source": "7fd32a20cd69a60abfa608c43edf68ef3119e4e7",
+  "review_date": "2026-12-29",
+  "documents": [
+    {
+      "path": "README.md",
+      "role": "Evidence summary and qualification decision"
+    },
+    {
+      "path": "review.md",
+      "role": "Change history, source contracts, test limits and maintenance observations"
+    },
+    {
+      "path": "source.json",
+      "role": "Measured tree, implementation definitions, tests and dependency modules"
+    },
+    {
+      "path": "hosted.json",
+      "role": "Recovered run and job results with log digests"
+    },
+    {
+      "path": "campaign.json",
+      "role": "Authoritative property, evidence, finding and acceptance register"
+    },
+    {
+      "path": "SHA256SUMS",
+      "role": "Repository-relative publication digests excluding the manifest itself"
+    },
+    {
+      "path": "index.json",
+      "role": "Public assurance catalogue"
+    }
+  ],
+  "retained_logs": "campaign.json#/evidence/LOGS",
+  "integrity": {
+    "algorithm": "SHA-256",
+    "root": "repository",
+    "line_endings": "Git blob bytes",
+    "verification": "sha256sum -c Assurance/SHA256SUMS"
+  }
+}

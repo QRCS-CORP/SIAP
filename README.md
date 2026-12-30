@@ -19,7 +19,7 @@
 
 This repository contains the **public proof-of-concept implementation of SIAP**, published by Quantum Resistant Cryptographic Solutions Corporation (QRCS) for cryptographic transparency, independent research, technical evaluation and protocol verification.
 
-The public edition consists of the native C protocol library and its regression test application. It demonstrates the core cryptographic operations, credential record formats, authentication state transitions and complete 1,024-token lifecycle. It is not the commercial SDK or a standalone access-control server. Use is governed by the [QRCS Public Research and Evaluation License (QRCS-PREL)](License.txt).
+The public edition includes the native C library, its regression application and an optional interactive Server demonstration. It demonstrates the core cryptographic operations, credential record formats, authentication state transitions and complete 1,024-token lifecycle. It is not the commercial SDK or a standalone access-control server. Use is governed by the [QRCS Public Research and Evaluation License (QRCS-PREL)](License.txt).
 
 ### SIAPE: Commercial SDK
 
@@ -56,6 +56,7 @@ For SIAPE licensing, integration and commercial inquiries, visit **[qrcscorp.ca]
 7. [Building SIAP](#building-siap)
 8. [Documentation](#documentation)
 9. [License](#license)
+10. [Assurance results](Assurance/README.md)
 
 ## Overview
 
@@ -194,11 +195,11 @@ CMake 3.15 or newer builds the native static library and registers `siaptest` wi
 ```sh
 cmake -S . -B build/256 -DCMAKE_BUILD_TYPE=Release -DSIAP_PROFILE=256
 cmake --build build/256 --config Release
-ctest --test-dir build/256 -C Release --output-on-failure
+cmake -E chdir build/256 ctest -C Release --output-on-failure
 
 cmake -S . -B build/512 -DCMAKE_BUILD_TYPE=Release -DSIAP_PROFILE=512
 cmake --build build/512 --config Release
-ctest --test-dir build/512 -C Release --output-on-failure
+cmake -E chdir build/512 ctest -C Release --output-on-failure
 ```
 
 Set `-DQSC_ROOT=/absolute/path/to/QSC` at configure time to override the sibling layout. The CMake build uses the QSC modules required by the protocol and its tests and does not download a dependency implicitly. For CI, the repository variable `QSC_REF` selects a QSC revision; if unset, the workflows use `master` for integration testing. The checkout's commit is recorded in the workflow log. Set `QSC_REF` to a reviewed immutable commit for reproducible qualification.
@@ -224,7 +225,9 @@ Configure CMake with `-DSIAP_BUILD_SERVER=ON` and build the Server target. The a
 
 The scalar build uses no enhanced ISA flags. AVX, AVX2 and AVX-512 builds must use matching QSC and SIAP compile-time flags and a compatible CPU. The SIAP-08 Linux x64 qualification passed the 13 core test groups in both profiles under scalar, AVX-AESNI, AVX2-AESNI and AVX512-AESNI builds.
 
-The QPA-SIAP-04 review verified the integrated source revision [`9b64d59`](https://github.com/QRCS-CORP/SIAP/commit/9b64d5991cc57858f2dc9264d666ba668f1d7d4c) against QSC `afa3f060f58397181ecb115b35e7ce38d414e0d4`. The [main build](https://github.com/QRCS-CORP/SIAP/actions/runs/51215435963) passed both Linux and Windows profiles, including the Visual Studio solution and POSIX Server regression on their supported platforms. The [repair branch build](https://github.com/QRCS-CORP/SIAP/actions/runs/51211291202) passed macOS RCS-256 at the same source revision. The [CodeQL workflow](https://github.com/QRCS-CORP/SIAP/actions/runs/51215435918) completed analysis on the four Linux and Windows profiles and macOS RCS-256. The remaining macOS RCS-512 build and analysis await hosted-runner execution.
+The [hosted build](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225) passed RCS-256 and RCS-512 on Linux, macOS and Windows at [SIAP `7fd32a2`](https://github.com/QRCS-CORP/SIAP/commit/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) with [QSC `afa3f06`](https://github.com/QRCS-CORP/QSC/commit/afa3f060f58397181ecb115b35e7ce38d414e0d4). All six jobs passed the native CTest suite. The four POSIX jobs also passed all seven Server scenarios. Each Windows solution build passed ten enabled groups and skipped the three GNU linker cases.
+
+The [assurance report](Assurance/README.md) records the source review, CodeQL scope, retained results and outstanding qualification requirements.
 
 ## Documentation
 

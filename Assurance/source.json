@@ -1,0 +1,1124 @@
+{
+  "source": "7fd32a20cd69a60abfa608c43edf68ef3119e4e7",
+  "scope": "Baseline files before this publication. Line numbers refer to the pinned source. Review focus denotes inspected contracts, never pass verdicts. Native test references describe source calls, not measured coverage.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "git_blob": "dfe0770424b2a19faf507a501ebfc23be8f54e7b",
+      "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b"
+    },
+    {
+      "path": ".github/SECURITY.md",
+      "git_blob": "9f93178c690541208fecc7507b38fbd6034ffb1a",
+      "sha256": "c06cb5daac3af292f51973332db2b7e2da84840f69489383033ed2d52d2a8588"
+    },
+    {
+      "path": ".github/workflows/build.yml",
+      "git_blob": "ab9b4a036fc0b6569f45d6d3af205e10d3a30475",
+      "sha256": "b2704e4b9ec437c58f87e1d1322407a86f9537a365fea8ba56e8b9708349c9ce"
+    },
+    {
+      "path": ".github/workflows/codeql-analysis.yml",
+      "git_blob": "a30f04826fc159b6630cd2bd444974341c06acfc",
+      "sha256": "6f8f698c6e7ffbff62254b2494a8814c3da33c1a891a859e4e42ed77db56de5e"
+    },
+    {
+      "path": ".gitignore",
+      "git_blob": "3bf16627bb542a88e6e9a1cf524f2fbd44f74292",
+      "sha256": "2b5e950a5370ac984fb518cc0f3aaf25572a56e295853284c5de26fef2818a79"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "git_blob": "d67fea8d4cf7c6ef9f8758b4c19c052b142b9a99",
+      "sha256": "6da82f273a301e167de2e2b3a3049fb18024e2b0cda90c76ce3d3f5a6362c3b7"
+    },
+    {
+      "path": "License.txt",
+      "git_blob": "38b1f8e331ab6c18a5e49d72bc946ab1e5456fb5",
+      "sha256": "940d414ac4fa11f27f10978246215e75b178bff57dee9e338828c45fc36138cd"
+    },
+    {
+      "path": "README.md",
+      "git_blob": "d085e6c5e25c41849c2e720553724897c7d65bf5",
+      "sha256": "e9e1e89385d757a22a9a63c6ec2b701ed25584323c1de9594b9db7e3623a41ad"
+    },
+    {
+      "path": "SIAP/Makefile",
+      "git_blob": "4a9b3decc601d511dfb5b3d2d8356e4ad285d2ce",
+      "sha256": "02687c7df49f2d68d4ef16ca93504ef4459f222cf8d8b81f0ca0db6d35a959aa"
+    },
+    {
+      "path": "Source/SIAP.sln",
+      "git_blob": "ad63912862d75a3898e7b26607d8e9905abe6f80",
+      "sha256": "734bcaa78b4a8cec28845f29917a148b5bb3fcbcc64bf51bc5686d2342e2cded"
+    },
+    {
+      "path": "Source/SIAP/SIAP.vcxproj",
+      "git_blob": "6a47ee66a89d77afa5cb93104a8e4df795629cea",
+      "sha256": "f98403dde30090a7a3bfbd9167b9142fe8ed7384eff5c40e36df9f63d1792cc8"
+    },
+    {
+      "path": "Source/SIAP/SIAP.vcxproj.filters",
+      "git_blob": "6eb2fe4a4106058f5f356fc327c9fd28b9f47987",
+      "sha256": "16cd58d42e276b99e9febff311b6f2c1e83e22c8dc8d2ff8da2bf550421d6461"
+    },
+    {
+      "path": "Source/SIAP/SIAP.vcxproj.user",
+      "git_blob": "88a550947edbc3c5003a41726f0749201fdb6822",
+      "sha256": "c65b2b1a71dcd26333d8dc209ffeb90a906ddd8bbab6d45dada8e3bc84c30226"
+    },
+    {
+      "path": "Source/SIAP/doxymain.h",
+      "git_blob": "0c14f2536bfd806edb0af230a7db63d574813781",
+      "sha256": "4a0317361e917dc39083ed183e25695638d1e23567785b21f67e23a7f1f1e2b6"
+    },
+    {
+      "path": "Source/SIAP/logger.c",
+      "git_blob": "4d693b1e97d895a0acd6fc095858d7ba2763807f",
+      "sha256": "8061cce95469c66e18e2db061f008b7e4837fd4bf9ca6d8fbd3ecb4cb69ee77f"
+    },
+    {
+      "path": "Source/SIAP/logger.h",
+      "git_blob": "881ef2797737e6a0c3df859c492bcef94d2ff2bb",
+      "sha256": "55530b1b36e183b48678f10e8aa06a821d84ac23d00f2bc22df1b2963c3af3a9"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "git_blob": "445fcc03bc4905eff952da5e3dc6fdca182dbd26",
+      "sha256": "698520d618bc654d44cdf34a36d0f5d50b0730551070e082637e6bab455ced44"
+    },
+    {
+      "path": "Source/SIAP/server.h",
+      "git_blob": "bb19c3d2e5f063078ad8b9c05f1227300ef09708",
+      "sha256": "e5fec45ba5d9f4fb6c6c352c73b4db972b73597dbf6f777a8959bfc2fe5bb1cf"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "git_blob": "b149df319d422e01a4acb28776e0eca198810e4c",
+      "sha256": "514bafd688031c7b118627ade05766d9c73590c751b3d38025e8fc1382469d0d"
+    },
+    {
+      "path": "Source/SIAP/siap.h",
+      "git_blob": "98768b559ba352e5aac1118aa3eb0e7c68a6dba4",
+      "sha256": "cf39a55a5b1f85c7c6c00da12eecfff4c4350fb97179a5c843c98e6f75b5864b"
+    },
+    {
+      "path": "Source/SIAP/siapcommon.h",
+      "git_blob": "d17d65431d20c863fce8435bf7da0199bd2b39de",
+      "sha256": "3a749bfb8b1c77f47229e969ec1bfa2d8452f18483c49f9d99e7a254c688a288"
+    },
+    {
+      "path": "Source/SIAPProfile.props",
+      "git_blob": "50599d3f15ea1304bdcfeff2d620de6a401ba071",
+      "sha256": "e3f558007bd4bc6f6cf2da2c84faa6c9d4b698dc562069af5123839b853f9710"
+    },
+    {
+      "path": "Source/Server/Server.vcxproj",
+      "git_blob": "6dcd43d0acae0fc6e0acb672d17081d94711b571",
+      "sha256": "55fe2f393093ba78aa6fd7e003800bc851205effa15fd6cbbee5eba3c2593c57"
+    },
+    {
+      "path": "Source/Server/Server.vcxproj.filters",
+      "git_blob": "bbb624326ad9a68c5ea16eefc3e94c8eb4510b2b",
+      "sha256": "bf8ee91f7e6f52c4593f50d910d9bad6aac61e25584840a4264c85aae88d3c7c"
+    },
+    {
+      "path": "Source/Server/Server.vcxproj.user",
+      "git_blob": "88a550947edbc3c5003a41726f0749201fdb6822",
+      "sha256": "c65b2b1a71dcd26333d8dc209ffeb90a906ddd8bbab6d45dada8e3bc84c30226"
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "git_blob": "ccdef51ccc00106d014537b46b82ac5148522318",
+      "sha256": "5216a1d3417fe1c17cae896f10f27aa1328790bcc637f8392e8897c6f07ff30e"
+    },
+    {
+      "path": "Source/Server/appsrv.h",
+      "git_blob": "2d1e7fdb4c721e316c1590f3207919de6e07c35a",
+      "sha256": "1a9c15fd4aa6d79a0be950816579245f248cf44a2b2906d2411f3e30e6e3417b"
+    },
+    {
+      "path": "Tests/Makefile",
+      "git_blob": "c7f0b782c0eb812331ee7e0742169f571896dbb7",
+      "sha256": "8479196b5772c82ab6b40d73569086acbea595cf420a75731cf911b02eaa4c01"
+    },
+    {
+      "path": "Tests/SIAPTest.vcxproj",
+      "git_blob": "0db1fc503a4a553934ae1465f2e612195875b15e",
+      "sha256": "e6b28b5c5499a029223e0149323af7f1c8446c9f592e956d05f96f4b50309f24"
+    },
+    {
+      "path": "Tests/SIAPTest.vcxproj.filters",
+      "git_blob": "af8f54e204f3072bd18092c15b7e401135d96a16",
+      "sha256": "97f82fd5a464148ed9ef492be84c007a20689ab0d77e07a46b9853f02677978e"
+    },
+    {
+      "path": "Tests/serverdemo_test.py",
+      "git_blob": "249ca7f635b61f638553a97ded7208b386e41faf",
+      "sha256": "7dc2dbd7c2c92e257f10d212be3d125e3e5143b86904f52fdb3d47eccded1a5b"
+    },
+    {
+      "path": "Tests/siaptest.c",
+      "git_blob": "208a8081519432ced06dee5792692b16d3586595",
+      "sha256": "2fb87634399c3498a9a115de6cc0f081e9411b0f2350dbcd5526c97caf9dfc0e"
+    }
+  ],
+  "implementation_functions": [
+    {
+      "path": "Source/SIAP/logger.c",
+      "line": 71,
+      "end_line": 105,
+      "function": "logger_default_path",
+      "public_api": false,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-11",
+        "SR-14"
+      ],
+      "observation": "Resolve the platform default directory and filename within the path capacity."
+    },
+    {
+      "path": "Source/SIAP/logger.c",
+      "line": 111,
+      "end_line": 115,
+      "function": "logger_exists_unlocked",
+      "public_api": false,
+      "review_focus": [
+        "SR-10",
+        "SR-11"
+      ],
+      "observation": "Check the configured file with the caller holding the logger mutex."
+    },
+    {
+      "path": "Source/SIAP/logger.c",
+      "line": 120,
+      "end_line": 129,
+      "function": "siap_logger_dispose",
+      "public_api": false,
+      "review_focus": [
+        "SR-03",
+        "SR-09",
+        "SR-10"
+      ],
+      "observation": "Release the mutex and clear the path during externally serialized teardown."
+    },
+    {
+      "path": "Source/SIAP/logger.c",
+      "line": 135,
+      "end_line": 169,
+      "function": "siap_logger_initialize",
+      "public_api": false,
+      "review_focus": [
+        "SR-03",
+        "SR-09",
+        "SR-10",
+        "SR-11"
+      ],
+      "observation": "Replace configuration, select a supplied or default path and initialize a missing file."
+    },
+    {
+      "path": "Source/SIAP/logger.c",
+      "line": 175,
+      "end_line": 189,
+      "function": "siap_logger_exists",
+      "public_api": false,
+      "review_focus": [
+        "SR-10",
+        "SR-11"
+      ],
+      "observation": "Read existence while the logger is active."
+    },
+    {
+      "path": "Source/SIAP/logger.c",
+      "line": 194,
+      "end_line": 224,
+      "function": "siap_logger_print",
+      "public_api": false,
+      "review_focus": [
+        "SR-02",
+        "SR-10",
+        "SR-11",
+        "SR-13"
+      ],
+      "observation": "Iterate lines under the logger lock for console output."
+    },
+    {
+      "path": "Source/SIAP/logger.c",
+      "line": 231,
+      "end_line": 249,
+      "function": "siap_logger_read",
+      "public_api": false,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-10",
+        "SR-11"
+      ],
+      "observation": "Clear the caller buffer and read at most its capacity. A full read need not be NUL terminated."
+    },
+    {
+      "path": "Source/SIAP/logger.c",
+      "line": 254,
+      "end_line": 286,
+      "function": "siap_logger_reset",
+      "public_api": false,
+      "review_focus": [
+        "SR-09",
+        "SR-10",
+        "SR-11"
+      ],
+      "observation": "Create or erase the log and write its header on a best-effort basis."
+    },
+    {
+      "path": "Source/SIAP/logger.c",
+      "line": 292,
+      "end_line": 311,
+      "function": "siap_logger_size",
+      "public_api": false,
+      "review_focus": [
+        "SR-09",
+        "SR-10",
+        "SR-11"
+      ],
+      "observation": "Read the configured file size or return zero."
+    },
+    {
+      "path": "Source/SIAP/logger.c",
+      "line": 318,
+      "end_line": 349,
+      "function": "siap_logger_write",
+      "public_api": false,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-09",
+        "SR-10",
+        "SR-11"
+      ],
+      "observation": "Check the message length, append a timestamped line and return the write result."
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 71,
+      "end_line": 76,
+      "function": "siap_server_passphrase_hash_valid",
+      "public_api": false,
+      "review_focus": [
+        "SR-04",
+        "SR-06"
+      ],
+      "observation": "Recognize usable derived hashes and reserve the zero sentinel."
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 83,
+      "end_line": 88,
+      "function": "siap_server_seal_info",
+      "public_api": false,
+      "review_focus": [
+        "SR-02",
+        "SR-06",
+        "SR-08"
+      ],
+      "observation": "Assemble the fixed seal label, current identifier and LE64 expiration."
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 96,
+      "end_line": 103,
+      "function": "siap_server_passphrase_verifier_generate",
+      "public_api": false,
+      "review_focus": [
+        "SR-04",
+        "SR-06",
+        "SR-08"
+      ],
+      "observation": "Derive the stored verifier using the identifier and profile-specific function."
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 112,
+      "end_line": 173,
+      "function": "siap_server_encrypt_device_key_checked",
+      "public_api": true,
+      "review_focus": [
+        "SR-03",
+        "SR-04",
+        "SR-06",
+        "SR-07",
+        "SR-09"
+      ],
+      "observation": "Stage the sealed tree and tag, copy after QSC success and release the scratch area.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 184,
+      "end_line": 287,
+      "function": "siap_server_authenticate_device",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-06",
+        "SR-07",
+        "SR-08",
+        "SR-09",
+        "SR-13"
+      ],
+      "observation": "Check the live record pair, verify a candidate, advance it and publish after resealing. Failure clears a valid token output.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 296,
+      "end_line": 320,
+      "function": "siap_server_generate_authentication_token",
+      "public_api": true,
+      "review_focus": [
+        "SR-02",
+        "SR-06",
+        "SR-08"
+      ],
+      "observation": "Recompute the indexed leaf within the configured tree.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 329,
+      "end_line": 391,
+      "function": "siap_server_decrypt_device_key",
+      "public_api": true,
+      "review_focus": [
+        "SR-03",
+        "SR-04",
+        "SR-06",
+        "SR-07",
+        "SR-09"
+      ],
+      "observation": "Open into temporary storage and copy the plaintext tree on success.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 399,
+      "end_line": 402,
+      "function": "siap_server_encrypt_device_key",
+      "public_api": true,
+      "review_focus": [
+        "SR-06",
+        "SR-09",
+        "SR-14"
+      ],
+      "observation": "Legacy void adapter discards the checked seal status.",
+      "native_test_reference": "none"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 411,
+      "end_line": 435,
+      "function": "siap_server_extract_authentication_token",
+      "public_api": true,
+      "review_focus": [
+        "SR-02",
+        "SR-04",
+        "SR-08"
+      ],
+      "observation": "Copy and consume a plaintext leaf. The caller supplies an already opened tree.",
+      "native_test_reference": "none"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 443,
+      "end_line": 470,
+      "function": "siap_server_generate_device_key",
+      "public_api": true,
+      "review_focus": [
+        "SR-02",
+        "SR-06",
+        "SR-08",
+        "SR-13"
+      ],
+      "observation": "Build 1,024 leaves and reset the index for issuance.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 478,
+      "end_line": 495,
+      "function": "siap_server_generate_device_tag",
+      "public_api": true,
+      "review_focus": [
+        "SR-04",
+        "SR-06",
+        "SR-08"
+      ],
+      "observation": "Populate identifier, passphrase verifier and plaintext state digest.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 503,
+      "end_line": 540,
+      "function": "siap_server_generate_server_key",
+      "public_api": true,
+      "review_focus": [
+        "SR-02",
+        "SR-04",
+        "SR-05",
+        "SR-06",
+        "SR-09"
+      ],
+      "observation": "Generate server material with a bounded expiration calculation and erase the destination on failure.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 548,
+      "end_line": 596,
+      "function": "siap_server_passphrase_generate_checked",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-04",
+        "SR-05",
+        "SR-09",
+        "SR-13"
+      ],
+      "observation": "Fill the requested printable length with a finite sampling loop. Preserve space for NUL.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 603,
+      "end_line": 606,
+      "function": "siap_server_passphrase_generate",
+      "public_api": true,
+      "review_focus": [
+        "SR-05",
+        "SR-09",
+        "SR-14"
+      ],
+      "observation": "Legacy void adapter delegates to checked generation.",
+      "native_test_reference": "none"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 615,
+      "end_line": 650,
+      "function": "siap_server_passphrase_hash_generate_checked",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-03",
+        "SR-04",
+        "SR-06",
+        "SR-09"
+      ],
+      "observation": "Process length-delimited input with profile labeling, then SCB. Check the result and dispose of temporary state.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 658,
+      "end_line": 661,
+      "function": "siap_server_passphrase_hash_generate",
+      "public_api": true,
+      "review_focus": [
+        "SR-04",
+        "SR-09",
+        "SR-14"
+      ],
+      "observation": "Legacy void adapter delegates to checked derivation.",
+      "native_test_reference": "none"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 670,
+      "end_line": 686,
+      "function": "siap_server_passphrase_hash_verify",
+      "public_api": true,
+      "review_focus": [
+        "SR-04",
+        "SR-06",
+        "SR-09"
+      ],
+      "observation": "Compare a temporary derived hash and erase it before return.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/server.c",
+      "line": 694,
+      "end_line": 716,
+      "function": "siap_server_verify_device_tag",
+      "public_api": true,
+      "review_focus": [
+        "SR-04",
+        "SR-06",
+        "SR-07"
+      ],
+      "observation": "Compare the plaintext tree digest only. Full authentication belongs to the caller of this helper.",
+      "native_test_reference": "indirect"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "line": 66,
+      "end_line": 84,
+      "function": "siap_deserialize_device_key",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-03"
+      ],
+      "observation": "Decode the sealed tree field, identifier and little-endian expiration from a fixed prefix.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "line": 94,
+      "end_line": 112,
+      "function": "siap_serialize_device_key",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-03"
+      ],
+      "observation": "Emit the device record in field order without structure padding.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "line": 122,
+      "end_line": 140,
+      "function": "siap_deserialize_device_tag",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-03"
+      ],
+      "observation": "Decode identifier, tree digest and verifier after a capacity check.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "line": 150,
+      "end_line": 168,
+      "function": "siap_serialize_device_tag",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-03"
+      ],
+      "observation": "Encode the three tag fields in specification order.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "line": 178,
+      "end_line": 198,
+      "function": "siap_deserialize_server_key",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04"
+      ],
+      "observation": "Decode the base key, server identifier, salt and expiration.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "line": 208,
+      "end_line": 228,
+      "function": "siap_serialize_server_key",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04"
+      ],
+      "observation": "Encode the server record including its secret material for caller-controlled storage.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "line": 235,
+      "end_line": 253,
+      "function": "siap_increment_device_key",
+      "public_api": true,
+      "review_focus": [
+        "SR-02",
+        "SR-04",
+        "SR-08"
+      ],
+      "observation": "Erase one plaintext leaf and advance its big-endian index below exhaustion.",
+      "native_test_reference": "indirect"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "line": 259,
+      "end_line": 272,
+      "function": "siap_get_error_description",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-03"
+      ],
+      "observation": "Return table-owned text for known error values.",
+      "native_test_reference": "none"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "line": 278,
+      "end_line": 288,
+      "function": "siap_log_system_error",
+      "public_api": true,
+      "review_focus": [
+        "SR-09",
+        "SR-10"
+      ],
+      "observation": "Forward recognized status text to the best-effort logger.",
+      "native_test_reference": "none"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "line": 295,
+      "end_line": 315,
+      "function": "siap_log_error",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-09",
+        "SR-10"
+      ],
+      "observation": "Combine recognized text with optional caller-supplied context.",
+      "native_test_reference": "none"
+    },
+    {
+      "path": "Source/SIAP/siap.c",
+      "line": 321,
+      "end_line": 333,
+      "function": "siap_error_to_string",
+      "public_api": true,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-03"
+      ],
+      "observation": "Map status to static text or NULL outside the table.",
+      "native_test_reference": "direct"
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 79,
+      "end_line": 85,
+      "function": "server_print_line",
+      "public_api": false,
+      "review_focus": [
+        "SR-11"
+      ],
+      "observation": "Print a non-null line."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 91,
+      "end_line": 96,
+      "function": "server_print_passphrase",
+      "public_api": false,
+      "review_focus": [
+        "SR-04",
+        "SR-11"
+      ],
+      "observation": "Display the generated disposable passphrase after publication."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 100,
+      "end_line": 103,
+      "function": "server_print_prompt",
+      "public_api": false,
+      "review_focus": [
+        "SR-11"
+      ],
+      "observation": "Print the interactive prompt."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 108,
+      "end_line": 126,
+      "function": "server_print_message",
+      "public_api": false,
+      "review_focus": [
+        "SR-01",
+        "SR-11"
+      ],
+      "observation": "Format an optional message and prompt."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 131,
+      "end_line": 138,
+      "function": "server_print_string",
+      "public_api": false,
+      "review_focus": [
+        "SR-11"
+      ],
+      "observation": "Write a prompt and supplied text."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 142,
+      "end_line": 153,
+      "function": "server_print_banner",
+      "public_api": false,
+      "review_focus": [
+        "SR-14",
+        "SR-15"
+      ],
+      "observation": "Display the demonstration banner. See SIAP-03."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 160,
+      "end_line": 185,
+      "function": "server_get_storage_path",
+      "public_api": false,
+      "review_focus": [
+        "SR-02",
+        "SR-11",
+        "SR-14"
+      ],
+      "observation": "Resolve the platform evaluation directory and create it when absent."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 193,
+      "end_line": 212,
+      "function": "server_get_path",
+      "public_api": false,
+      "review_focus": [
+        "SR-02",
+        "SR-11"
+      ],
+      "observation": "Append a named record to the storage directory."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 220,
+      "end_line": 254,
+      "function": "server_probe_path",
+      "public_api": false,
+      "review_focus": [
+        "SR-09",
+        "SR-11",
+        "SR-14"
+      ],
+      "observation": "Classify regular files and absence with the platform API."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 260,
+      "end_line": 265,
+      "function": "server_path_absent",
+      "public_api": false,
+      "review_focus": [
+        "SR-09",
+        "SR-11"
+      ],
+      "observation": "Require successful path classification and confirmed absence."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 272,
+      "end_line": 305,
+      "function": "server_check_storage",
+      "public_api": false,
+      "review_focus": [
+        "SR-08",
+        "SR-09",
+        "SR-11"
+      ],
+      "observation": "Select the store state from the key, verifier, device and pending marker."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 313,
+      "end_line": 318,
+      "function": "server_begin_publication",
+      "public_api": false,
+      "review_focus": [
+        "SR-08",
+        "SR-09",
+        "SR-11"
+      ],
+      "observation": "Write the pending marker before the record writes."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 324,
+      "end_line": 327,
+      "function": "server_end_publication",
+      "public_api": false,
+      "review_focus": [
+        "SR-08",
+        "SR-09",
+        "SR-11"
+      ],
+      "observation": "Remove the marker on completion."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 331,
+      "end_line": 339,
+      "function": "server_start_logger",
+      "public_api": false,
+      "review_focus": [
+        "SR-09",
+        "SR-10",
+        "SR-11"
+      ],
+      "observation": "Initialize logging for the local evaluation directory."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 348,
+      "end_line": 352,
+      "function": "server_read_record",
+      "public_api": false,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-11"
+      ],
+      "observation": "Require the exact file size and complete read."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 356,
+      "end_line": 359,
+      "function": "server_stop_logger",
+      "public_api": false,
+      "review_focus": [
+        "SR-09",
+        "SR-10"
+      ],
+      "observation": "Dispose of the demonstration logger."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 367,
+      "end_line": 381,
+      "function": "server_get_console_line",
+      "public_api": false,
+      "review_focus": [
+        "SR-01",
+        "SR-02",
+        "SR-11"
+      ],
+      "observation": "Keep the QSC input count and require a nonempty line below capacity."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 387,
+      "end_line": 500,
+      "function": "server_authenticate_existing_key",
+      "public_api": false,
+      "review_focus": [
+        "SR-01",
+        "SR-03",
+        "SR-04",
+        "SR-07",
+        "SR-08",
+        "SR-09",
+        "SR-11"
+      ],
+      "observation": "Load the records, derive the hash, authenticate, publish successors and erase temporary objects."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 506,
+      "end_line": 612,
+      "function": "server_generate_new_keyset",
+      "public_api": false,
+      "review_focus": [
+        "SR-01",
+        "SR-04",
+        "SR-05",
+        "SR-06",
+        "SR-08",
+        "SR-09",
+        "SR-11",
+        "SR-13"
+      ],
+      "observation": "Parse the 16-byte identity, enroll, serialize, mark and publish all records. See SIAP-01."
+    },
+    {
+      "path": "Source/Server/appsrv.c",
+      "line": 617,
+      "end_line": 679,
+      "function": "main",
+      "public_api": false,
+      "review_focus": [
+        "SR-08",
+        "SR-09",
+        "SR-11",
+        "SR-14"
+      ],
+      "observation": "Dispatch by store state, close logging, prompt only when interactive and return the process result."
+    }
+  ],
+  "native_test_path": "Tests/siaptest.c",
+  "native_groups": [
+    {
+      "id": "01.01.001",
+      "function": "siaptest_record_vector",
+      "line": 222,
+      "requires_gnu_wrapping": false,
+      "assertions": "Profile-specific digest of serialized server, tag and device fixture."
+    },
+    {
+      "id": "01.01.002",
+      "function": "siaptest_serialization",
+      "line": 261,
+      "requires_gnu_wrapping": false,
+      "assertions": "All fields round-trip and all six one-byte-short codec operations return failure."
+    },
+    {
+      "id": "01.01.003",
+      "function": "siaptest_invalid_inputs",
+      "line": 310,
+      "requires_gnu_wrapping": false,
+      "assertions": "Selected invalid arguments, reserved zero hash and unknown error conversion."
+    },
+    {
+      "id": "01.01.004",
+      "function": "siaptest_entropy",
+      "line": 338,
+      "requires_gnu_wrapping": false,
+      "assertions": "Server identity and expiration, printable profile-length passphrase, short capacity."
+    },
+    {
+      "id": "01.01.005",
+      "function": "siaptest_passphrase",
+      "line": 375,
+      "requires_gnu_wrapping": false,
+      "assertions": "Correct and incorrect passphrases, zero and excessive input lengths."
+    },
+    {
+      "id": "01.01.006",
+      "function": "siaptest_reused_device",
+      "line": 397,
+      "requires_gnu_wrapping": false,
+      "assertions": "Reset the counter in reused storage and compare the sealed tree to the fresh one."
+    },
+    {
+      "id": "01.01.007",
+      "function": "siaptest_authentication",
+      "line": 424,
+      "requires_gnu_wrapping": false,
+      "assertions": "First token, leaf clearing, advanced identifiers and stale device against the advanced tag."
+    },
+    {
+      "id": "01.01.008",
+      "function": "siaptest_rejection",
+      "line": 469,
+      "requires_gnu_wrapping": false,
+      "assertions": "Wrong factor with record preservation, modified MAC and expiration rejection."
+    },
+    {
+      "id": "01.01.009",
+      "function": "siaptest_exhaustion",
+      "line": 511,
+      "requires_gnu_wrapping": false,
+      "assertions": "1,024 consecutive successful transitions, counter and identifier checks, then exhaustion."
+    },
+    {
+      "id": "01.01.010",
+      "function": "siaptest_logger",
+      "line": 594,
+      "requires_gnu_wrapping": false,
+      "assertions": "Inactive and active logging, size, invalid messages, reset, reinitialization and teardown."
+    },
+    {
+      "id": "01.01.011",
+      "function": "siaptest_allocation_failure",
+      "line": 679,
+      "requires_gnu_wrapping": true,
+      "assertions": "Selected allocation failures during authentication, record preservation and retry."
+    },
+    {
+      "id": "01.01.012",
+      "function": "siaptest_kdf_seal_failure",
+      "line": 731,
+      "requires_gnu_wrapping": true,
+      "assertions": "Derivation and direct sealing allocation failures followed by successful sealing."
+    },
+    {
+      "id": "01.01.013",
+      "function": "siaptest_entropy_failure",
+      "line": 771,
+      "requires_gnu_wrapping": true,
+      "assertions": "Server and passphrase generation failure and output clearing."
+    }
+  ],
+  "server_test_path": "Tests/serverdemo_test.py",
+  "server_groups": [
+    {
+      "function": "test_invalid_identity",
+      "line": 77
+    },
+    {
+      "function": "test_enrollment",
+      "line": 87
+    },
+    {
+      "function": "test_authentication",
+      "line": 99
+    },
+    {
+      "function": "test_record_lengths",
+      "line": 115
+    },
+    {
+      "function": "test_pending_state",
+      "line": 133
+    },
+    {
+      "function": "test_incomplete_enrollment",
+      "line": 147
+    },
+    {
+      "function": "test_interrupted_write",
+      "line": 163
+    }
+  ],
+  "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+  "cmake_qsc_module_blobs": {
+    "acp": "b11f176a3e0d668647bb947cc21c2b00c9204b79",
+    "csp": "51e7f5edab76885405b2ad0b630cde1b63ceb734",
+    "rdp": "bcbc3d5f11c5ea7943daa289be90a8edcb38809b",
+    "sysutils": "c41e7f9c109b733e721864a70f5f59a51e0b8c93",
+    "cpuidex": "0e55218d074038b4116ed79612e4007af59657d4",
+    "async": "a1384a960320d2e921cd1b26ce0beb9c664677dc",
+    "rcs": "20690c657296ab7351ead506fa04777c6b7d3dd5",
+    "scb": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+    "sha3": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+    "memutils": "9942d80a62e301aceaaf15215d00c1885fd3a75d",
+    "intutils": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+    "consoleutils": "e8b35f1e9d2ad3cdaddb09f551bf30d36f482efd",
+    "fileutils": "86a1ae12319032fee9f61da475257ea7ebbfec58",
+    "folderutils": "e46f2e9f0c4581a4ef38013e4ea2601846e40cc2",
+    "stringutils": "09a31526b871d74cac2c6e9b555b670fc73eada1",
+    "timestamp": "efa6fc468eb635ad081dd783fb5783cccd46bf89"
+  }
+}
