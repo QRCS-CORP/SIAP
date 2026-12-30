@@ -1,0 +1,102 @@
+name: SIAP PA-02 public conformance
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: siap-pa02-public
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    if: github.repository == 'QRCS-CORP/SIAP' && github.ref == 'refs/heads/main'
+    name: PA02 / ${{ matrix.target }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [records-256, records-512, logger]
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - name: Exclude previously executed observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions"
+          gh api --paginate "$api/workflows/siap-pa02.yml/runs?per_page=100" \
+            --jq '.workflow_runs[].id' > "$RUNNER_TEMP/prior-runs"
+          while read -r run; do
+            if [[ "$run" == "$GITHUB_RUN_ID" && "$GITHUB_RUN_ATTEMPT" == 1 ]]; then
+              continue
+            fi
+            gh api --paginate "$api/runs/$run/jobs?filter=all&per_page=100" \
+              --jq '.jobs[]' > "$RUNNER_TEMP/prior-jobs"
+            jq -s -e --arg label "PA02 / $TARGET" \
+              '[.[] | select(.name == $label) | .steps[]? | select((.name == "Record driver start" and .conclusion == "success") or (.name == "Run frozen observation" and (.conclusion == "success" or .conclusion == "cancelled" or .conclusion == "timed_out")))] | length == 0' \
+              "$RUNNER_TEMP/prior-jobs" > /dev/null || {
+                echo "::error::Prior execution for $TARGET requires evidence reconciliation. No replay."
+                exit 1
+              }
+          done < "$RUNNER_TEMP/prior-runs"
+
+      - name: Checkout frozen public inputs
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+
+      - name: Checkout measured dependency
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: QRCS-CORP/QSC
+          ref: afa3f060f58397181ecb115b35e7ce38d414e0d4
+          path: _deps/QSC
+          persist-credentials: false
+
+      - name: Confirm inputs and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c Assurance/SHA256SUMS
+          if ! command -v clang-18 || ! command -v llvm-cov-18 || ! command -v llvm-profdata-18 || ! command -v ninja; then
+            sudo apt-get update
+            sudo apt-get install -y clang-18 libclang-rt-18-dev llvm-18 ninja-build
+          fi
+          clang-18 --version | grep -F 'clang version 18.1.3'
+          llvm-cov-18 --version | grep -F '18.1.3'
+
+      - name: Run frozen observation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          python3 Assurance/Campaign/qualify.py "$TARGET" 2>&1 | tee evidence/transcript.log
+
+      - name: Record driver start
+        if: always() && hashFiles('evidence/observations.json') != ''
+        run: cat evidence/observations.json
+
+      - name: Seal public observation files
+        if: always() && hashFiles('evidence/transcript.log') != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd evidence
+          sha256sum -- * > "$RUNNER_TEMP/digests"
+          mv "$RUNNER_TEMP/digests" SHA256SUMS
+          sha256sum -c SHA256SUMS
+
+      - name: Preserve evidence separately for each observation
+        if: always() && hashFiles('evidence/transcript.log') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: siap-pa02-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 30
+          if-no-files-found: error

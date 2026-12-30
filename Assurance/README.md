@@ -51,9 +51,19 @@ Of the eleven items carried into this review, four have new **scoped engineering
 
 The 70-item register now contains **47 scoped, 16 inapplicable and 7 pending** dispositions. The pending items are SR-12, AT-11, AT-15, FP-02, FP-07, FP-19 and FP-20. Across the original 17, nine have scoped support, one is inapplicable and seven remain pending.
 
-**Full qualification remains open.** All eight applicable formal objectives still require accepted proof evidence or an authorized equivalent. Four overlap the pending list and four carry narrower engineering conclusions. The [component comparison](review.md#component-source-identity) confirms identical source for the selected 33 QSC files at eight references. The applicable build and measurement conditions still matter.
+**Formal review is complete.** The [eight decisions](review.md#formal-correspondence) apply to the submitted evidence. Four support limited engineering conclusions and four lack sufficient support even for that narrower scope. None meets the full formal acceptance criteria. The unresolved claims remain visible in the property register. No owner waiver or substitute proof method was assumed.
 
-The [minimum public evidence](review.md#minimum-additional-public-evidence) includes one concurrent logger group and one independent record group. That means at least three functional observations if the logger configuration is shared. Integrated instrumentation, coverage, fault checks, analyzer review, input coverage, bounds, timing, compiled-code and formal evidence remain separate gates. No completed matrix needs a repeat. PA-02 remains open and no new execution was scheduled.
+### Frozen public execution manifest
+
+The [register](campaign.json) contains one frozen manifest and three public jobs. The [manually dispatched workflow](../.github/workflows/siap-pa02.yml) uses only the new [conformance drivers](Campaign/). The two record jobs cover different byte layouts. The [component comparison](review.md#component-source-identity) supports source reuse for the measured dependency.
+
+| Job | Public observation | Instrumentation |
+|---|---|---|
+| `records-256` | Independent RCS-256 record bytes, decoded fields and file admission | ASan, UBSan, leak detection and LLVM coverage |
+| `records-512` | Independent RCS-512 record bytes, decoded fields and file admission | ASan, UBSan, leak detection and LLVM coverage |
+| `logger` | Two writers on an active logger, 64 paired rounds and 128 records | Separate TSan build and LLVM coverage |
+
+The [review](review.md#frozen-public-execution) specifies exactly what each observation can establish. **No workflow was dispatched.** The new drivers compiled and linked locally. Hosted execution and final decisions on the [remaining gates](review.md#other-qualification-gates) are outstanding. The three jobs alone cannot establish full public qualification.
 
 ## Verification and records
 
@@ -65,10 +75,10 @@ To verify this publication, use a checkout with Git line endings preserved and r
 sha256sum -c Assurance/SHA256SUMS
 ```
 
-The manifest covers the report, registers, review, project README and both revised source files. It excludes itself. The [source inventory](source.json) records the earlier README at the measured revision. To check a baseline file independently, use its original Git bytes.
+The checksum file covers the report, registers, review, project README, both revised source files, the frozen workflow and its drivers. It excludes itself. The [source inventory](source.json) records the earlier README at the measured revision. To check a baseline file independently, use its original Git bytes.
 
 ```sh
 git show 7fd32a20cd69a60abfa608c43edf68ef3119e4e7:Source/SIAP/server.c | sha256sum
 ```
 
-For reproduction, use the pinned SIAP and QSC revisions with the [Build workflow](../.github/workflows/build.yml). It selects Ninja, Release, the selected profile and the optional Server. The [build guide](../README.md#building-siap) covers local builds. A moving QSC branch, a different compiler or another runner image changes the reproduction conditions.
+For historical reproduction only, the pinned SIAP and QSC revisions correspond to the [Build workflow](../.github/workflows/build.yml). It selects Ninja, Release, the selected profile and the optional Server. The [build guide](../README.md#building-siap) covers local builds. A moving QSC branch, a different compiler or another runner image changes the reproduction conditions.

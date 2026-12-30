@@ -22,7 +22,7 @@
     },
     {
       "path": "campaign.json",
-      "role": "Authoritative property, evidence, finding and acceptance register"
+      "role": "Authoritative evidence, property and formal decisions, frozen public execution manifest and acceptance register"
     },
     {
       "path": "SHA256SUMS",
@@ -41,5 +41,11 @@
     "verification": "sha256sum -c Assurance/SHA256SUMS"
   },
   "reviewed_source": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
-  "source_role": "Measured revision for all inherited runs. See source.json#/maintenance for the reviewed change set."
+  "source_role": "Measured revision for all inherited runs. See source.json#/maintenance for the reviewed change set.",
+  "public_execution": {
+    "manifest": "campaign.json#/execution_manifest",
+    "jobs": "campaign.json#/jobs",
+    "formal_review": "campaign.json#/formal_gate",
+    "workflow": "../.github/workflows/siap-pa02.yml"
+  }
 }
