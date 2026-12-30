@@ -75,7 +75,7 @@ The public syntax check used GCC 14.2.0 and the measured QSC headers with GNU C1
 
 ## Retained evidence decisions
 
-The review verified the hosted archive manifest, all 18 job log digests and the four earlier ISA logs. It found the two original compatibility digests in several generations of the native driver. They establish continuity of the fixture. Independent generation remains unverified.
+The baseline review verified the original hosted archive manifest, 18 job log digests and the four earlier ISA logs. It found the two original compatibility digests in several generations of the native driver. They establish continuity of the fixture. The separate AT-15 drivers supply independent specification-derived bytes.
 
 | Requirement | Disposition | Basis and boundary |
 |---|---|---|
@@ -84,10 +84,10 @@ The review verified the hosted archive manifest, all 18 job log digests and the 
 | SR-10 | Scoped | [Logger operations](../Source/SIAP/logger.c#L175) for existence, printing, reading, reset, size and writing each use a lock and unlock pair. The [lifecycle contract](../Source/SIAP/logger.h#L112) requires externally serialized initialization and disposal. AT-11 tracks concurrent execution separately. |
 | SR-12 | Pending | QSC comparison contracts and component evidence do not supply SIAP-specific timing observations or a compiled-code disposition. |
 | SR-15 | Scoped | Existing notices match. The changed blocks follow the project control-flow and documentation conventions. The record comments agree with declarations. Tests still use direct sequential calls. |
-| AT-06 | Scoped | [Group 007](../Tests/siaptest.c#L424) checks a mismatched identifier. The [file reader](../Source/Server/appsrv.c#L348) requires exact sizes and each record class differs in size across profiles. Four POSIX logs show rejection of altered device file lengths. No direct profile interchange run is claimed. The library codecs accept fixed prefixes. |
+| AT-06 | Scoped | [Group 007](../Tests/siaptest.c#L424) checks a mismatched identifier. The [file reader](../Source/Server/appsrv.c#L348) requires exact sizes and each record class differs in size across profiles. Four POSIX logs show rejection of altered device file lengths. AT-15 subsequently checked both profile lengths for each record class. The library codecs accept fixed prefixes. |
 | AT-07 | Inapplicable | SIAP has no session handle, peer message stream or cross-session dispatch. This matches FP-18. The caller owns distinct credential records. This decision gives no multi-credential execution credit. |
-| AT-11 | Pending | [Group 010](../Tests/siaptest.c#L594) exercises the logger sequentially. No retained observation covers overlapping logger operations. |
-| AT-15 | Pending | The fixed digests and record round trips demonstrate compatibility. An independent serialized fixture or accepted equivalent is missing. No network endpoint exists in this edition. |
+| AT-11 | Scoped | [Group 010](../Tests/siaptest.c#L594) covers sequential lifecycle. The new [logger job](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553758) covers concurrent writes between exclusive setup and disposal. |
+| AT-15 | Scoped | [Independent fixtures](Campaign/records.c) matched both profiles in both directions. The [Server reader](Campaign/framing.c) distinguished all three file classes by profile length. There is no peer transport in this edition. |
 
 ### Formal correspondence
 
@@ -106,7 +106,7 @@ Four **scoped engineering conclusions** follow. The first three use the paper an
 | FP-01 | Under Theorem 1, choose an honestly issued live pair at index 0, valid server key, correct factor, disjoint buffers and successful operations. Algorithm 1 returns the first token with both identifiers at 1. [S07.2](../Tests/siaptest.c#L444) witnesses this outcome. | This constructs an honest run in the paper. Formal acceptance requires a reachable trace under the rules and restrictions of the accepted model. |
 | FP-06 | Under Algorithm 1 steps 5–7, an unchanged device at index `i` and the current tag at any later index `j` have different four-byte index fields. The full identifier check denies the stale record. [S07.4](../Tests/siaptest.c#L453) also checks the cleared output. | Theorem 3 applies after a durable reservation with exclusive writers and a nondecreasing, nonforking authority. Restoring both records falls outside this reasoning. |
 | FP-16 | For a synchronized live pair at `i < 1024`, Theorem 1 and steps 26–35 yield a sealed pair at `i + 1`. [S07.3](../Tests/siaptest.c#L451) checks erasure. [S09.2–3](../Tests/siaptest.c#L525) check all advances and rejection at 1,024. | This covers the successful in-memory transition. S08.2 and S11.2 supply selected failure observations. Full transition and failure invariants still require formal acceptance. |
-| FP-17 | For stable, complete files the sets of allowed lengths are disjoint across profiles. The [Server](../Source/Server/appsrv.c#L348) requires exact size and complete transfer before decoding each record. No unchanged canonical file can satisfy the other profile’s size check. | Applies only at this boundary. The [prefix codecs](../Source/SIAP/siap.c#L66) rely on callers for framing. Independent execution remains under AT-15. |
+| FP-17 | For stable, complete files the sets of allowed lengths are disjoint across profiles. The [Server](../Source/Server/appsrv.c#L348) requires exact size and complete transfer before decoding each record. No unchanged canonical file can satisfy the other profile’s size check. | Applies only at this boundary. The [prefix codecs](../Source/SIAP/siap.c#L66) rely on callers for framing. AT-15 confirms this length check in both builds. |
 
 The retained submission does not support engineering acceptance of the following four claims. They remain open in the property inventory.
 
@@ -117,7 +117,7 @@ The retained submission does not support engineering acceptance of the following
 | FP-19 | Sections 5.2–5.3, 7.4–7.5 and 11 distinguish device, tag and issuer custody. Assumption 8 ends the issuer-scoped assurance claim upon compromise. | Which event guarantees hold under each declared exposure and its timing. A custody premise alone cannot establish those guarantees. |
 | FP-20 | Sections 3.3 and 10 and [seal metadata](../Source/SIAP/server.c#L83) identify distinct context bytes on honest index progression. | Assumption 4 presupposes nonce uniqueness. Theorem 3 counts reservations. A conclusion about every permitted sealing invocation requires its own justification. |
 
-**Decision on the submission, 30 December 2026.** The internal engineering review considered all eight applicable objectives and withheld full formal credit for each. In the [register](campaign.json), `rejected` describes the sufficiency of the retained submission. It implies neither a counterexample nor a product failure. The four scoped engineering conclusions stand. The other four claims remain outstanding alongside SR-12, AT-11 and AT-15.
+**Decision on the submission, 30 December 2026.** The internal engineering review considered all eight applicable objectives and withheld full formal credit for each. In the [register](campaign.json), `rejected` describes the sufficiency of the retained submission. It implies neither a counterexample nor a product failure. The four scoped engineering conclusions stand. The four remaining formal claims and SR-12 are tracked separately from the two completed functional requirements.
 
 QRCS-PSAAS-1.1 §§4–5 and the incorporated §§6.2–6.3 require explicit statements, assumptions, reachable completion, proof outcomes and correspondence. A single account of the credential state can support all eight conclusions. An alternative method requires a rationale and acceptance authority. No new key-exchange model, second prover or repeated lifecycle run follows from these requirements.
 
@@ -133,39 +133,38 @@ Specification §6.2 and Tables 4–6 give the following zero-based byte position
 
 The retained Windows job logs 158222921349 and 158222922196 print the exact default and extended labels listed in the [contract review](#contract-review). The four historical public-core logs also print both labels. Each KID ends with a big-endian 32-bit index at relative offset 16. Each expiration is a little-endian 64-bit value. [S01.3](../Tests/siaptest.c#L248) checks a historical digest of all three records and [S02.2–4](../Tests/siaptest.c#L278) check round trips. Neither supplies independently generated bytes. Section 11 distinguishes this inspection from execution.
 
-## Minimum additional public evidence
-
-The two outstanding functional requirements map to three distinct observations. The record layouts differ by profile. The logger does not use the profile selector, and both builds use the same threading implementation.
-
-| Requirement | Minimum observation | Reuse decision |
-|---|---|---|
-| AT-11 | One group for overlapping operations on an initialized logger, with progress, integrity and reviewed TSan results. | A separate TSan build can cover this group. [logger.c](../Source/SIAP/logger.c) has no profile switch. Share the observation only with matching logger, OS, QSC threading and compiler inputs. Initialize and dispose exclusively. No cancellation or concurrent credential mutation is in scope. |
-| AT-15 | One offline group in each profile. Compare independent specification-derived bytes and decoded fields in both directions for all six record/profile pairs. Check canonical lengths and byte order. Reuse the profile labels recorded in the Windows logs. Check indices 0, 1023 and 1024 as encoded values and cross-profile rejection at exact file admission. | Reuse the table above as a layout reference. The fixture producer must be independent of the codecs. Carry forward the measured exhaustion result. The API supplies no network endpoint. |
+## Public conformance evidence
 
 ### Frozen public execution
 
-The [campaign register](campaign.json) is the sole execution manifest. The `execution_manifest` header identifies the immutable inputs and references the three entries in `jobs`. Its SHA-256 covers the header without its digest field and the complete frozen job list. Future execution records belong in [hosted.json](hosted.json) under their actual run and job identities.
+[Run 52842827524](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) completed all three jobs on the first attempt at [`c77b910`](https://github.com/QRCS-CORP/SIAP/tree/c77b91044463d9fcad7e2911ab8b07e064396d9d). The source tree matches `4c10dac`. The jobs used the pinned QSC revision and Ubuntu 24.04 image `20261129.29.1`, Clang and LLVM 18.1.3, CMake 3.31.6 and Ninja 1.13.2. Each archive contained the exact frozen job definition and the same manifest digest.
 
-- **Records** — Each profile compares three [independent byte patterns](Campaign/records.c) with the encoder output, then supplies the independent bytes to the decoder. The [framing driver](Campaign/framing.c) uses the actual file reader from the Server translation unit under a renamed entry point. It checks exact local lengths and opposite-profile lengths without starting the interactive application. The fixed patterns contain no live credentials.
-- **Logger** — The [logger driver](Campaign/logger_overlap.c) pairs two writers at each round and checks both records before accepting the file. Setup precedes thread creation and disposal follows the join. The representative 256 build covers this logger configuration only. The selected source and threading inputs do not depend on the credential profile.
-- **Boundary** — The [runner](Campaign/qualify.py) requires the source tree at `4c10dac`, the dependency at `afa3f06`, and a matching frozen digest. The [workflow](../.github/workflows/siap-pa02.yml) accepts manual dispatch on public main only. It checks prior attempts and preserves partial evidence before proceeding to another observation. It builds the library with `BUILD_TESTING=OFF`. The historical suite and demonstration scenarios are excluded.
+**AT-15** — Both [record builds](Campaign/records.c) compared device, tag and server bytes in both directions. Device and tag checks covered indices 0, 1023 and 1024. Each profile exercised all six codecs. Each [framing driver](Campaign/framing.c) called the actual Server file reader six times. It accepted the local length and rejected the opposite length for each record class. The fixtures use public patterns. The raw codecs retain their prefix contract.
 
-The planning estimate is 18 Ubuntu runner minutes in aggregate. The maximum is 45 minutes across three jobs. The shared controls support selection of Ubuntu 24.04 x86-64 with Clang and LLVM 18.1.3. Actual capacity, runner image and tool compatibility must be confirmed at execution. Results require individual verdicts, process status, diagnostics, coverage files and artifact digests. Coverage reports describe only observed paths.
+**AT-11** — The [logger driver](Campaign/logger_overlap.c) used two writers in 64 synchronized rounds. The writer outcomes, 128 complete records, end of file and cleanup all passed. Initialization preceded worker creation. Disposal followed the join. The logger implementation and threading inputs are shared by both profiles. This result applies to active logging only. Credential mutations remain serialized by the caller.
 
-Local preflight compiled and linked the five driver/profile combinations with GCC 14.2.0 and the pinned QSC modules. Static checks covered the manifest, workflow structure, shell blocks, Python syntax, tool references, source pins, verdicts and artifact paths. No new binary ran. No Clang instrumented build or hosted result is claimed.
+| Driver and source | Profiles observed | Lines covered | Branches covered |
+|---|---|---:|---:|
+| Records in `siap.c` | 256 and 512, each | 94 / 151 | 18 / 50 |
+| File admission in `appsrv.c` | 256 and 512, each | 4 / 426 | 3 / 198 |
+| Logger in `logger.c` | 256, shared logger | 106 / 183 | 27 / 78 |
+
+The five LLVM exports agree with the recorded checksums. These counts describe individual driver and file pairs. Overlapping lines and branches cannot be added to compute overall coverage. The record jobs used ASan and UBSan with leak detection. The logger used a separate TSan build. No sanitizer diagnostic appeared in the captured executions. The artifact upload action emitted Node runtime deprecation notices. Uploads and integrity checks succeeded.
+
+The [ledger](hosted.json) records all nine passing verdicts by test ID. The [register](campaign.json) retains the frozen plan unchanged and points to the execution outcomes. QRCS checked archive sizes, ZIP integrity, all 45 internal payload digests, source and tool identities, driver exit codes and verdicts against the plan. Binary digests come from the runner. The archives contain coverage data and logs without executable binaries.
 
 ### Other qualification gates
 
 | Evidence | Minimum outstanding decision or result |
 |---|---|
-| Integrated memory, fault and coverage | Collect ASan, UBSan and LSan evidence on the relevant library, Server and dependency paths with compatible line and branch measurement where feasible. Reconcile raw and feasible figures against 95% lines and 90% branches. Preserve the wrapped failures in groups 011–013 and the POSIX write interruption. Account for remaining applicable failure outcomes, state preservation and cleanup in the same work. |
-| Specification §11 | Use the record work for previously unobserved field and profile assertions. Retained success checks include the tree and expected leaf. Group 008 covers selected rejection outcomes. The retained record lacks a separately observed tree-hash rejection with both records preserved and token cleared. Account for this postcondition in the integrated evidence. Authority recovery and downstream enforcement are external. |
+| Integrated memory, fault and coverage | The measured paths have instrumented results. Full qualification requires applicable path and fault dispositions and feasible production coverage against the 95% line and 90% branch targets. Retain the wrapped failures and POSIX interruption observations. |
+| Specification §11 | Independent byte layout checks are complete. The separate tree-hash rejection and state-preservation outcome remains unverified. Durable authority recovery is external. |
 | Static analysis | Recover result files and reviewed dispositions for the two recorded CodeQL runs before considering more execution. The optional Server was off. Address the uncovered application and relevant source delta, and retain a reviewed Clang analyzer report. |
 | Input and bounded evidence | Record-input fuzzing lacks an accepted budget and result record. Declare scope and budget before measurement. The 30-minute recommendation per selected target is advisory. Bounded verification needs justified protocol bounds and completed property outcomes. |
 | SR-12 | The [core](../Source/SIAP/server.c#L184) returns distinct statuses and the [demo](../Source/Server/appsrv.c#L488) logs a status description. The selected token-output assertions leave the error policy, integrated timing and exact optimized binary assessments open. Count these once under SR-12. |
 | Formal and governance | Resolve the eight formal objectives above. Match applicable PA-00 controls, reconcile QSC build conditions, complete the findings review, verify the final evidence and record authority and date. No waiver is on file. |
 
-The [register](campaign.json) maps each unscheduled obligation to its properties and controls. The frozen jobs contribute partial evidence only. No completed platform build, ISA matrix, CodeQL matrix, historical test group, QSC primitive campaign or commercial job is queued. The next decision is whether the required formal record, outstanding assessments and source-specific evidence are sufficient for the remaining gates.
+The [register](campaign.json) identifies each outstanding obligation separately. The public execution set is complete. No additional platform, primitive, protocol or commercial jobs are scheduled.
 
 ## Dependency evidence
 

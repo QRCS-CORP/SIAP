@@ -1,15 +1,26 @@
 # SIAP public assurance
 
-**SIAP-01, SIAP-02 and SIAP-03 are corrected.** The [maintenance source](https://github.com/QRCS-CORP/SIAP/tree/4c10dacb91262f3f6e25d810a8532cb102c86c8a) distinguishes nine enrollment failure stages, documents the actual record fields and corrects the protocol title and status text. GCC 14.2.0 accepted the public source in syntax-only mode for both profiles. No test, proof or workflow was run for these changes.
+**All three public conformance jobs passed on 30 December 2026.** Both SIAP profiles matched independent record fixtures. The Server file reader distinguished the two profiles for every record class. Two concurrent writers completed 128 intact log entries. The [first attempt](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) accounts for the complete frozen execution set.
 
-**30 December 2026** — The review supports the recorded public evaluation results. **Full QRCS-PSAAS-1.1 acceptance remains open.** This internal, AI-assisted assessment carries no independent certification or owner risk waiver.
+## Public conformance results
+
+| Job | Observed result | Retained evidence |
+|---|---|---|
+| [RCS-256](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553719) | Device, tag, server and file admission passed | [18278791659](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278791659) |
+| [RCS-512](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553301) | Device, tag, server and file admission passed | [18278452277](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278452277) |
+| [Shared logger](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553758) | Concurrent progress and record integrity passed | [18278223480](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278223480) |
+
+The three jobs produced **nine passing observations across five distinct checks**. Ubuntu 24.04 x86-64 ran Clang and LLVM 18.1.3. The two record jobs reported no address, undefined behavior or leak diagnostics. The separate logger job reported no ThreadSanitizer diagnostic. [Measured coverage](review.md#frozen-public-execution) applies to the paths each driver exercised.
+
+## Scope and source
 
 | Review input | Identity |
 |---|---|
-| Measured source and workflows | [SIAP `7fd32a20cd69a60abfa608c43edf68ef3119e4e7`](https://github.com/QRCS-CORP/SIAP/tree/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) |
-| Dependency recorded in all 18 logs | [QSC `afa3f060f58397181ecb115b35e7ce38d414e0d4`](https://github.com/QRCS-CORP/QSC/tree/afa3f060f58397181ecb115b35e7ce38d414e0d4) |
+| Conformance source | [SIAP `c77b910`](https://github.com/QRCS-CORP/SIAP/tree/c77b91044463d9fcad7e2911ab8b07e064396d9d) shares the [maintenance source](https://github.com/QRCS-CORP/SIAP/tree/4c10dacb91262f3f6e25d810a8532cb102c86c8a) |
+| Original build and analysis source | [SIAP `7fd32a20cd69a60abfa608c43edf68ef3119e4e7`](https://github.com/QRCS-CORP/SIAP/tree/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) |
+| QSC dependency for both revisions | [QSC `afa3f060f58397181ecb115b35e7ce38d414e0d4`](https://github.com/QRCS-CORP/QSC/tree/afa3f060f58397181ecb115b35e7ce38d414e0d4) |
 | Design references | QRCS-SIAP-TS, protocol 1.0a, editorial revision 1.3, and the formal analysis revised 7 December 2026. See the [literature directory](../README.md#documentation). |
-| Review boundary | Native library, optional Server, both test drivers and build inputs. Deployment, commercial bindings and release approval are separate. |
+| Review boundary | Native library, optional Server, regression and conformance drivers, and build inputs. Deployment, commercial bindings and release approval are separate. |
 
 ## Retained execution results
 
@@ -41,33 +52,20 @@ The formal paper treats transition correctness and stale-index rejection under e
 |---|---|
 | Source and specification | All 26 declarations match Annex A. Annex B identifies the measured sources after line-ending reconciliation. The revised header has a new hash. The [inventory](source.json) separates the original 59 function records from the maintenance changes. |
 | Implementation observations | [SIAP-01 through SIAP-03](review.md#maintenance-observations) are resolved by inspection. The previous README corrections remain in effect. |
-| Functional and platform results | The measured configurations and named observations above support evaluation. The native suite compares the serialized fixture with fixed profile-specific digests. Independent record conformance and the remaining scenario requirements are open. |
-| Analysis and instrumentation | CodeQL alert dispositions, Clang analysis, current memory and leak checks, concurrency evidence for the logger, measured line and branch coverage, and applicable input and fault coverage remain open. |
-| Protocol and dependencies | [QSC evidence](review.md#dependency-evidence) supports the listed component contracts. Integration-specific bounded, timing, binary, formal and dependency decisions remain open. The [campaign register](campaign.json) specifies each residual requirement and applicability decision. |
+| Functional and platform results | Each profile passed its three platform builds and the independent record checks. AT-11 and AT-15 are accepted for the [measured scope](review.md#frozen-public-execution). |
+| Protocol and dependencies | [Component source identity](review.md#component-source-identity) matches for 33 QSC files at eight references. Machine-code evidence remains configuration-specific. |
 
-### PA-02 decisions
+### Engineering disposition
 
-Of the eleven items carried into this review, four have new **scoped engineering support**. The [paper and recorded observations](review.md#formal-correspondence) support honest completion (FP-01), rejection of a stale device against a current tag (FP-06) and synchronized advancement through exhaustion (FP-16). The Server’s exact file sizes separate unchanged complete records across profiles (FP-17).
+The [70-item register](campaign.json) records **49 scoped acceptances, 16 inapplicable requirements and five outstanding claims**. The current results resolve both outstanding functional requirements in the frozen public set. All three public jobs in that set are complete.
 
-The 70-item register now contains **47 scoped, 16 inapplicable and 7 pending** dispositions. The pending items are SR-12, AT-11, AT-15, FP-02, FP-07, FP-19 and FP-20. Across the original 17, nine have scoped support, one is inapplicable and seven remain pending.
-
-**Formal review is complete.** The [eight decisions](review.md#formal-correspondence) apply to the submitted evidence. Four support limited engineering conclusions and four lack sufficient support even for that narrower scope. None meets the full formal acceptance criteria. The unresolved claims remain visible in the property register. No owner waiver or substitute proof method was assumed.
-
-### Frozen public execution manifest
-
-The [register](campaign.json) contains one frozen manifest and three public jobs. The [manually dispatched workflow](../.github/workflows/siap-pa02.yml) uses only the new [conformance drivers](Campaign/). The two record jobs cover different byte layouts. The [component comparison](review.md#component-source-identity) supports source reuse for the measured dependency.
-
-| Job | Public observation | Instrumentation |
-|---|---|---|
-| `records-256` | Independent RCS-256 record bytes, decoded fields and file admission | ASan, UBSan, leak detection and LLVM coverage |
-| `records-512` | Independent RCS-512 record bytes, decoded fields and file admission | ASan, UBSan, leak detection and LLVM coverage |
-| `logger` | Two writers on an active logger, 64 paired rounds and 128 records | Separate TSan build and LLVM coverage |
-
-The [review](review.md#frozen-public-execution) specifies exactly what each observation can establish. **No workflow was dispatched.** The new drivers compiled and linked locally. Hosted execution and final decisions on the [remaining gates](review.md#other-qualification-gates) are outstanding. The three jobs alone cannot establish full public qualification.
+SR-12 covers the observable error, timing and compiled-code assessment. FP-02, FP-07, FP-19 and FP-20 concern credential authentication, impersonation, compromise boundaries and sealing uniqueness. The [paper review](review.md#formal-correspondence) supports narrower conclusions for FP-01, FP-06, FP-16 and FP-17. Full QRCS-PSAAS-1.1 qualification requires the [additional evidence](review.md#other-qualification-gates) listed separately. This publication records internal engineering results for the public evaluation edition.
 
 ## Verification and records
 
-The [catalogue](index.json) links the registers. [Hosted results](hosted.json) identify every run, job, runner image, compiler, profile and retained log digest. The project retains the decoded logs separately. GitHub access to logs depends on account permissions and retention. No separate GitHub workflow artifact was listed for these jobs.
+The [catalogue](index.json) links the frozen plan and the [execution ledger](hosted.json). The ledger identifies each job, archive digest, driver result and source revision. The original plan retains its pre-dispatch values. The ledger records the actual outcomes.
+
+QRCS retained the three original artifact ZIPs, job logs and manifests outside Git. All three GitHub archive digests and 45 internal file checksums matched. The evidence bundle digest is recorded under `evidence.CONFORMANCE` in the [register](campaign.json). GitHub artifact access depends on retention and account permissions.
 
 To verify this publication, use a checkout with Git line endings preserved and run the following command at the repository root.
 

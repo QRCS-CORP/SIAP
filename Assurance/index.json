@@ -41,11 +41,15 @@
     "verification": "sha256sum -c Assurance/SHA256SUMS"
   },
   "reviewed_source": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
-  "source_role": "Measured revision for all inherited runs. See source.json#/maintenance for the reviewed change set.",
+  "source_role": "Original hosted build and CodeQL revision. The public conformance run carries its own source and manifest identity in hosted.json.",
   "public_execution": {
     "manifest": "campaign.json#/execution_manifest",
     "jobs": "campaign.json#/jobs",
     "formal_review": "campaign.json#/formal_gate",
-    "workflow": "../.github/workflows/siap-pa02.yml"
+    "workflow": "../.github/workflows/siap-pa02.yml",
+    "results": "hosted.json",
+    "run_id": 52842827524,
+    "status": "complete",
+    "retained_archive": "campaign.json#/evidence/CONFORMANCE/retention"
   }
 }

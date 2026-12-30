@@ -1,5 +1,5 @@
 {
-  "format_version": "1.0",
+  "format_version": "1.1",
   "source": "7fd32a20cd69a60abfa608c43edf68ef3119e4e7",
   "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
   "log_format": "UTF-8 job text returned by GitHub connector. Byte counts and SHA-256 include original line endings and any byte order mark.",
@@ -30,6 +30,34 @@
       "created_at": "2026-12-23T02:05:48Z",
       "path": ".github/workflows/build.yml",
       "html_url": "https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225"
+    },
+    {
+      "name": "SIAP PA-02 public conformance",
+      "event": "workflow_dispatch",
+      "run_attempt": 1,
+      "created_at": "2026-12-30T21:23:39Z",
+      "path": ".github/workflows/siap-pa02.yml",
+      "html_url": "https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524",
+      "updated_at": "2026-12-30T21:25:57Z",
+      "id": 52842827524,
+      "run_number": 1,
+      "head_branch": "main",
+      "source": "c77b91044463d9fcad7e2911ab8b07e064396d9d",
+      "source_tree": "e3ea480bb4905530121b960395dd75005c637122",
+      "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+      "manifest_sha256": "92cdc259c4416c2a25964695226adf33c99b6b31a06eb90eaa297b15e7b0e3b0",
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "functional_groups": 2,
+      "completed_jobs": 3,
+      "driver_executions": 5,
+      "distinct_verdict_ids": 5,
+      "passing_observations": 9,
+      "verified_payload_hashes": 45,
+      "verified_archives": 3,
+      "coverage_scope": "Per driver and file. The rows overlap and cannot be summed into a product coverage figure.",
+      "diagnostic_review": "No sanitizer diagnostic in the captured runs. The artifact action emitted Node runtime deprecation notices. All three uploads and member manifests verified.",
+      "binary_provenance": "The harness recorded binary digests. Binary files were not uploaded."
     }
   ],
   "jobs": [
@@ -368,6 +396,234 @@
       "server_regression": "not_run",
       "msbuild_version": "18.13.1-1.26561.2+ed0dd0e9b",
       "msbuild_toolset_directory": "14.44.35207"
+    },
+    {
+      "run_id": 52842827524,
+      "job_id": 163580553719,
+      "manifest_job_id": "records-256",
+      "source": "c77b91044463d9fcad7e2911ab8b07e064396d9d",
+      "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+      "run_attempt": 1,
+      "url": "https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553719",
+      "runner": "ubuntu-24.04",
+      "image": "ubuntu-24.04",
+      "image_version": "20261129.29.1",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "llvm": "Ubuntu LLVM version 18.1.3",
+      "cmake": "cmake version 3.31.6",
+      "ninja": "1.13.2",
+      "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "profile": 256,
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "started_at": "2026-12-30T21:23:43Z",
+      "completed_at": "2026-12-30T21:25:29Z",
+      "instrumentation": "ASan, UBSan, LSan and LLVM source coverage",
+      "log_sha256": "a93809d32e1c6e3f1fb692ddc95a06e636a4feb8d6fefca460d06498b5cb2c2b",
+      "log_bytes": 52059,
+      "artifact": {
+        "id": 18278791659,
+        "name": "siap-pa02-records-256-52842827524-1",
+        "size_in_bytes": 170784,
+        "digest": "sha256:425e7103f5131a59ccdfa13c3b89ade1d65d5106eabb51fc4b46d15efe808d5c",
+        "url": "https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278791659",
+        "payload_digests_verified": 17,
+        "manifest_sha256": "5ed0d6476b16ea5a2ddb36f0ee01d2d9a61a5c6ab02dfc2cbad3c2f5ea30447f"
+      },
+      "driver_results": [
+        {
+          "driver": "records",
+          "execution_status": "pass",
+          "test_ids": [
+            "AT-15-D",
+            "AT-15-T",
+            "AT-15-S"
+          ],
+          "reported_binary_sha256": "deaa3a35e72ecbba7eabf83c54f0a5c1022891cb7a535031da2f0a6d1ac92514",
+          "coverage_sha256": "73c72b8c7efed947fb06c1622783fd2e4e68a1c01c066a8d6d01323e48f0a942",
+          "source_file": "Source/SIAP/siap.c",
+          "observed_calls": {
+            "siap_serialize_device_key": 3,
+            "siap_serialize_device_tag": 3,
+            "siap_serialize_server_key": 1,
+            "siap_deserialize_device_key": 3,
+            "siap_deserialize_device_tag": 3,
+            "siap_deserialize_server_key": 1
+          },
+          "lines": {
+            "covered": 94,
+            "count": 151
+          },
+          "branches": {
+            "covered": 18,
+            "count": 50
+          }
+        },
+        {
+          "driver": "framing",
+          "execution_status": "pass",
+          "test_ids": [
+            "AT-15-F"
+          ],
+          "reported_binary_sha256": "2cdca26ca710b58c27adfe0af77b60b11962386323b3037cfd8275f5fa5221d2",
+          "coverage_sha256": "6b747dd1c06c81f963ea3b1034c9d14460632ad956f11e031652b26fcf6cad03",
+          "source_file": "Source/Server/appsrv.c",
+          "observed_calls": {
+            "server_read_record": 6
+          },
+          "lines": {
+            "covered": 4,
+            "count": 426
+          },
+          "branches": {
+            "covered": 3,
+            "count": 198
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 52842827524,
+      "job_id": 163580553301,
+      "manifest_job_id": "records-512",
+      "source": "c77b91044463d9fcad7e2911ab8b07e064396d9d",
+      "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+      "run_attempt": 1,
+      "url": "https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553301",
+      "runner": "ubuntu-24.04",
+      "image": "ubuntu-24.04",
+      "image_version": "20261129.29.1",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "llvm": "Ubuntu LLVM version 18.1.3",
+      "cmake": "cmake version 3.31.6",
+      "ninja": "1.13.2",
+      "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "profile": 512,
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "started_at": "2026-12-30T21:23:43Z",
+      "completed_at": "2026-12-30T21:25:56Z",
+      "instrumentation": "ASan, UBSan, LSan and LLVM source coverage",
+      "log_sha256": "1cf4fea1536ac8bffb2180fda9a461e3ff56657bed526a68565755d927172a80",
+      "log_bytes": 52191,
+      "artifact": {
+        "id": 18278452277,
+        "name": "siap-pa02-records-512-52842827524-1",
+        "size_in_bytes": 170773,
+        "digest": "sha256:d7cc2fd26ccaa48fc6194883f48241f9a0e0156c97b3b0a9ffe93c843f93a71b",
+        "url": "https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278452277",
+        "payload_digests_verified": 17,
+        "manifest_sha256": "954b9ee21f3b8c21ea19697cfb63cde7264b2e0ea5284acebb9202d420295e7a"
+      },
+      "driver_results": [
+        {
+          "driver": "records",
+          "execution_status": "pass",
+          "test_ids": [
+            "AT-15-D",
+            "AT-15-T",
+            "AT-15-S"
+          ],
+          "reported_binary_sha256": "3feea4e3149bbc5363560e8572cbbbc11af755b4f1fd023314cdbbb0f1c0112e",
+          "coverage_sha256": "2fa102d3d7251fcdb72ef3d44a018cad9771741200f4aa80cb59cb9b337b6db4",
+          "source_file": "Source/SIAP/siap.c",
+          "observed_calls": {
+            "siap_serialize_device_key": 3,
+            "siap_serialize_device_tag": 3,
+            "siap_serialize_server_key": 1,
+            "siap_deserialize_device_key": 3,
+            "siap_deserialize_device_tag": 3,
+            "siap_deserialize_server_key": 1
+          },
+          "lines": {
+            "covered": 94,
+            "count": 151
+          },
+          "branches": {
+            "covered": 18,
+            "count": 50
+          }
+        },
+        {
+          "driver": "framing",
+          "execution_status": "pass",
+          "test_ids": [
+            "AT-15-F"
+          ],
+          "reported_binary_sha256": "dcb281ca580aa2e336f8b3c20e84beffbb5f2b617f897e3307c3a6e51eb9baee",
+          "coverage_sha256": "63107f16254d743796403d1989d03c598667991aa1d762f53da4ee518421ef9a",
+          "source_file": "Source/Server/appsrv.c",
+          "observed_calls": {
+            "server_read_record": 6
+          },
+          "lines": {
+            "covered": 4,
+            "count": 426
+          },
+          "branches": {
+            "covered": 3,
+            "count": 198
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 52842827524,
+      "job_id": 163580553758,
+      "manifest_job_id": "logger",
+      "source": "c77b91044463d9fcad7e2911ab8b07e064396d9d",
+      "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+      "run_attempt": 1,
+      "url": "https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553758",
+      "runner": "ubuntu-24.04",
+      "image": "ubuntu-24.04",
+      "image_version": "20261129.29.1",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "llvm": "Ubuntu LLVM version 18.1.3",
+      "cmake": "cmake version 3.31.6",
+      "ninja": "1.13.2",
+      "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "profile": 256,
+      "execution_status": "pass",
+      "retention_status": "verified",
+      "started_at": "2026-12-30T21:23:42Z",
+      "completed_at": "2026-12-30T21:25:23Z",
+      "instrumentation": "TSan and LLVM source coverage",
+      "log_sha256": "8f64b76bec612aff441abe3b216863bd89d930c16d8b3da82c10da3f0a5db445",
+      "log_bytes": 49402,
+      "artifact": {
+        "id": 18278223480,
+        "name": "siap-pa02-logger-52842827524-1",
+        "size_in_bytes": 58173,
+        "digest": "sha256:614354c9c9209e6eb54bcdbbd1d85ef0ced45717ab8047b1fa3db5dc64084bee",
+        "url": "https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278223480",
+        "payload_digests_verified": 11,
+        "manifest_sha256": "64c6185a5081ebfd4c6acdf4652f77e6113e1f7b503fa9e4446d30b2a09f050c"
+      },
+      "driver_results": [
+        {
+          "driver": "logger_overlap",
+          "execution_status": "pass",
+          "test_ids": [
+            "AT-11"
+          ],
+          "reported_binary_sha256": "8c2961875f9629335027a048e41d713eb102180c30095cab36488248517c6b0a",
+          "coverage_sha256": "8b4d75937dda3dddfa08e8cdd779072bf8e80d591d2d07bfb28d7aac12490b5a",
+          "source_file": "Source/SIAP/logger.c",
+          "observed_calls": {
+            "siap_logger_write": 128
+          },
+          "lines": {
+            "covered": 106,
+            "count": 183
+          },
+          "branches": {
+            "covered": 27,
+            "count": 78
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "source_scope": "The top-level source applies to the original Build and CodeQL runs. Later records specify their own measured source."
 }
