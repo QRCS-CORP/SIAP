@@ -142,7 +142,7 @@ static void server_print_string(const char* message)
 static void server_print_banner(void)
 {
 	qsc_consoleutils_print_line("***********************************************************");
-	qsc_consoleutils_print_line("* SIAP: Symmetric Infrastructure Access Protocol          *");
+	qsc_consoleutils_print_line("* SIAP: Secure Infrastructure Access Protocol             *");
 	qsc_consoleutils_print_line("*                                                         *");
 	qsc_consoleutils_print_line("* Release:   v1.0.0.0b (A1)                               *");
 	qsc_consoleutils_print_line("* Date:      December 4, 2026                             *");
@@ -501,7 +501,8 @@ static bool server_authenticate_existing_key(void)
 
 /*! \brief Create, seal, and save an evaluation credential, tag and server key.
  * \return True only if generation and all writes succeed.
- * \note Does not overwrite existing records; use only disposable credentials.
+ * \note Use disposable credentials and serialize access to the evaluation store.
+ * Existing records are preserved. Failure logging identifies the stage without recording credential data.
  */
 static bool server_generate_new_keyset(void)
 {
@@ -519,11 +520,13 @@ static bool server_generate_new_keyset(void)
 	char dpath[QSC_SYSTEM_MAX_PATH] = { 0 };
 	char ppath[QSC_SYSTEM_MAX_PATH] = { 0 };
 	char strid[(SIAP_DID_SIZE * 2U) + 2U] = { 0 };
+	const char* failure;
 	size_t ctr;
 	size_t len;
 	bool res;
 
 	server_print_message("The server-key was not detected, generating new server/device keys.");
+	failure = "Enrollment failed because the identifier was invalid or unavailable.";
 	ctr = 0U;
 	len = 0U;
 	res = false;
@@ -547,27 +550,50 @@ static bool server_generate_new_keyset(void)
 
 	if (res == true)
 	{
+		failure = "Enrollment could not resolve the record paths.";
 		res = (server_get_path(spath, sizeof(spath), SIAP_SERVER_KEY_NAME) == true &&
 			server_get_path(tpath, sizeof(tpath), SIAP_USER_DATABASE_NAME) == true &&
-			server_get_path(dpath, sizeof(dpath), SIAP_DEVICE_KEY_NAME) == true &&
-			server_path_absent(spath) == true &&
+			server_get_path(dpath, sizeof(dpath), SIAP_DEVICE_KEY_NAME) == true);
+	}
+
+	if (res == true)
+	{
+		failure = "Enrollment found an existing or inaccessible record path.";
+		res = (server_path_absent(spath) == true &&
 			server_path_absent(tpath) == true &&
 			server_path_absent(dpath) == true);
 	}
 
 	if (res == true)
 	{
-		res = (siap_server_generate_server_key(&skey, keyid) == true &&
-			siap_server_passphrase_generate_checked(upass, SIAP_HASH_SIZE + 1U) == true &&
-			siap_server_passphrase_hash_generate_checked(phash, upass, SIAP_HASH_SIZE) == true);
+		failure = "Enrollment could not generate the server key.";
+		res = siap_server_generate_server_key(&skey, keyid);
+	}
+
+	if (res == true)
+	{
+		failure = "Enrollment could not generate the passphrase.";
+		res = siap_server_passphrase_generate_checked(upass, SIAP_HASH_SIZE + 1U);
+	}
+
+	if (res == true)
+	{
+		failure = "Enrollment could not derive the passphrase hash.";
+		res = siap_server_passphrase_hash_generate_checked(phash, upass, SIAP_HASH_SIZE);
 	}
 
 	if (res == true)
 	{
 		siap_server_generate_device_key(&dkey, &skey, keyid);
 		siap_server_generate_device_tag(&dtag, &dkey, phash);
-		res = (siap_server_encrypt_device_key_checked(&dkey, &skey, phash) == true &&
-			siap_serialize_server_key(sskey, sizeof(sskey), &skey) == true &&
+		failure = "Enrollment could not seal the device key.";
+		res = siap_server_encrypt_device_key_checked(&dkey, &skey, phash);
+	}
+
+	if (res == true)
+	{
+		failure = "Enrollment could not serialize the credential records.";
+		res = (siap_serialize_server_key(sskey, sizeof(sskey), &skey) == true &&
 			siap_serialize_device_tag(dstag, sizeof(dstag), &dtag) == true &&
 			siap_serialize_device_key(dskey, sizeof(dskey), &dkey) == true);
 	}
@@ -575,6 +601,7 @@ static bool server_generate_new_keyset(void)
 	if (res == true)
 	{
 		/* The demonstration is single-process only. Production recovery is a separate stage. */
+		failure = "Enrollment could not complete record publication.";
 		res = (server_begin_publication(ppath, sizeof(ppath)) == true &&
 			qsc_fileutils_copy_stream_to_file(tpath, (char*)dstag, sizeof(dstag)) == true &&
 			qsc_fileutils_copy_stream_to_file(dpath, (char*)dskey, sizeof(dskey)) == true &&
@@ -595,7 +622,7 @@ static bool server_generate_new_keyset(void)
 	}
 	else
 	{
-		siap_log_system_error(siap_error_file_copy_failure);
+		(void)siap_logger_write(failure);
 	}
 
 	qsc_memutils_secure_erase(&dkey, sizeof(dkey));

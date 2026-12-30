@@ -361,13 +361,13 @@ static const char SIAP_SEAL_LABEL[SIAP_SEAL_LABEL_SIZE + 1U] = "SIAP-RCS-SEAL-v1
 /*! \brief Immutable error description table. */
 static const char SIAP_ERROR_STRINGS[SIAP_ERROR_STRING_DEPTH][SIAP_ERROR_STRING_WIDTH] =
 {
-	"The operation was succesful",
+	"The operation was successful",
 	"The authentication has failed",
 	"The identity strings do not match",
 	"The function received invalid input",
 	"The key card has expired",
 	"The device passphrase is unrecognized",
-	"The cards authentication tokens are invalid",
+	"The card's authentication tokens are invalid",
 	"The key card decryption failed",
 	"The authentication token is invalid",
 	"The server could not generate the token",
@@ -390,7 +390,7 @@ typedef enum siap_errors
 	siap_error_invalid_input = 0x03U,			/*!< The function received invalid input */
 	siap_error_key_expired = 0x04U,				/*!< The key card has expired */
 	siap_error_passphrase_unrecognized = 0x05U,	/*!< The device passphrase is unrecognized */
-	siap_error_token_tree_invalid = 0x06U,		/*!< The cards authentication tokens are invalid */
+	siap_error_token_tree_invalid = 0x06U,		/*!< The card's authentication tokens are invalid */
 	siap_error_decryption_failure = 0x07U,		/*!< The key card decryption failed */
 	siap_error_token_invalid = 0x08U,			/*!< The authentication token is invalid */
 	siap_error_token_not_created = 0x09U,		/*!< The server could not generate the token */
@@ -414,25 +414,25 @@ typedef struct siap_device_key
 /*!
  * \struct siap_device_tag
  * \brief The SIAP server device tag structure.
- * This structure contains the device key ID, and a hash of the device key.
+ * The tag binds the current key identifier to the plaintext tree hash and the counter-bound passphrase verifier.
  */
 typedef struct siap_device_tag
 {
-	uint8_t kid[SIAP_KID_SIZE];					/*!< The key device key identity array */
-	uint8_t khash[SIAP_KTAG_STATE_HASH];		/*!< The hash of the device key */
+	uint8_t kid[SIAP_KID_SIZE];					/*!< The device identity and current leaf index */
+	uint8_t khash[SIAP_KTAG_STATE_HASH];		/*!< The hash of the plaintext token tree */
 	uint8_t phash[SIAP_HASH_SIZE];				/*!< The counter-bound passphrase verifier */
 } siap_device_tag;
 
 /*!
  * \struct siap_server_key
  * \brief The SIAP server key structure.
- * This structure contains the SIAP server key, the server's domain identity, the device key, and expiration time.
+ * This structure contains the server derivation key, server identity, device salt and expiration time.
  */
 typedef struct siap_server_key
 {
 	uint8_t kbase[SIAP_SERVER_KEY_SIZE];		/*!< The server derivation key */
-	uint8_t sid[SIAP_SID_SIZE];					/*!< Server domain ID */
-	uint8_t dsalt[SIAP_SALT_SIZE];				/*!< Server device salt */
+	uint8_t sid[SIAP_SID_SIZE];					/*!< The domain, server group and server identifiers */
+	uint8_t dsalt[SIAP_SALT_SIZE];				/*!< The server-derived device salt */
 	uint64_t expiration;						/*!< The expiration time in seconds from epoch */
 } siap_server_key;
 
