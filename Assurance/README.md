@@ -45,9 +45,15 @@ The formal paper treats transition correctness and stale-index rejection under e
 | Analysis and instrumentation | CodeQL alert dispositions, Clang analysis, current memory and leak checks, concurrency evidence for the logger, measured line and branch coverage, and applicable input and fault coverage remain open. |
 | Protocol and dependencies | [QSC evidence](review.md#dependency-evidence) supports the listed component contracts. Integration-specific bounded, timing, binary, formal and dependency decisions remain open. The [campaign register](campaign.json) specifies each residual requirement and applicability decision. |
 
-Of the **17 previously pending requirements**, five have scoped support and one concerns cross-session messages outside this API. [Eleven remain pending](review.md#retained-evidence-decisions). The full register contains 43 scoped dispositions, 16 inapplicable items and 11 pending items. These are requirement counts.
+### PA-02 decisions
 
-PA-02 remains open for SR-12, AT-11, AT-15 and eight formal objectives. Separate discipline gates in the register still apply. No new execution manifest has been authorized or dispatched.
+Of the eleven items carried into this review, four have new **scoped engineering support**. The [paper and recorded observations](review.md#formal-correspondence) support honest completion (FP-01), rejection of a stale device against a current tag (FP-06) and synchronized advancement through exhaustion (FP-16). The Server’s exact file sizes separate unchanged complete records across profiles (FP-17).
+
+The 70-item register now contains **47 scoped, 16 inapplicable and 7 pending** dispositions. The pending items are SR-12, AT-11, AT-15, FP-02, FP-07, FP-19 and FP-20. Across the original 17, nine have scoped support, one is inapplicable and seven remain pending.
+
+**Full qualification remains open.** All eight applicable formal objectives still require accepted proof evidence or an authorized equivalent. Four overlap the pending list and four carry narrower engineering conclusions. The [component comparison](review.md#component-source-identity) confirms identical source for the selected 33 QSC files at eight references. The applicable build and measurement conditions still matter.
+
+The [minimum public evidence](review.md#minimum-additional-public-evidence) includes one concurrent logger group and one independent record group. That means at least three functional observations if the logger configuration is shared. Integrated instrumentation, coverage, fault checks, analyzer review, input coverage, bounds, timing, compiled-code and formal evidence remain separate gates. No completed matrix needs a repeat. PA-02 remains open and no new execution was scheduled.
 
 ## Verification and records
 

@@ -28,7 +28,7 @@
   },
   "stage_notes": {
     "PA-01": "Recovered the source, scope, historical records and current hosted executions. Classified limitations are retained below.",
-    "PA-02": "SIAP-01 through SIAP-03 corrected. Reviewed 17 prior pending requirements against retained records. Unresolved analytical and formal evidence prevents full acceptance.",
+    "PA-02": "SIAP-01 through SIAP-03 corrected. All 17 original gaps reviewed. Four of the last eleven have additional scoped support. Seven remain pending in the property register. Full formal acceptance remains open for all eight applicable objectives. No executable manifest or dispatch.",
     "PA-03": "The recorded jobs predate this review. No new campaign dispatch.",
     "PA-04": "The maintenance changes were authorized during PA-02. No regression was executed or claimed.",
     "PA-05": "Scoped evidence published. Full acceptance remains blocked."
@@ -79,12 +79,16 @@
       "description": "Functional contracts, revision history, build review and maintenance observations."
     },
     "SPEC": {
-      "reference": "QRCS-SIAP-TS, SIAP 1.0a, editorial revision 1.3, 7 December 2026, sections 4–11 and Annexes A–B",
-      "description": "Design and interface reference. Reviewed copy identified by edition."
+      "reference": "QRCS-SIAP-TS, SIAP 1.0a, editorial revision 1.3, 7 December 2026, sections 4–11 and Annexes A–B. Annex D is informative.",
+      "description": "Design and interface reference. Reviewed copy identified by edition.",
+      "reviewed_copy_sha256": "f09839af4df531d05cc7db5efed3fe7d1e6f5da70178da3cbd5867b940a0fc0e",
+      "literature_url": "https://qrcscorp.ca/documents/specification/siap_specification.pdf"
     },
     "PAPER": {
       "reference": "The Design and Formal Analysis of the Secure Infrastructure Access Protocol, revised 7 December 2026, Theorems 1–3",
-      "description": "Published assumptions and authored reasoning. No automated proof credit."
+      "description": "Sections 3–7 and 10–11, including Algorithm 1, Theorems 1–3 and Remark 1. Conditional engineering claims only. The digest identifies the reviewed copy.",
+      "reviewed_copy_sha256": "81ec4aeef719492d3f9137306e8d31de80dbae0357aa327227a257fbae6ee994",
+      "literature_url": "https://qrcscorp.ca/documents/analysis/siap_formal.pdf"
     },
     "NATIVE": {
       "path": "source.json",
@@ -157,6 +161,25 @@
       "path": "review.md",
       "section": "retained-evidence-decisions",
       "description": "Property-level review of requirements previously pending, with scope limits and formal correspondence."
+    },
+    "CORRESPONDENCE": {
+      "path": "review.md",
+      "section": "formal-correspondence",
+      "description": "Public events, source mapping, retained assertions and limits of the paper. Inspection only."
+    },
+    "LAYOUT": {
+      "path": "review.md",
+      "section": "record-conformance",
+      "description": "Six codecs reviewed for both profiles against the specification. The two recorded Windows jobs print the expected profile labels. No independent execution credit.",
+      "profile_label_job_ids": [
+        158222921349,
+        158222922196
+      ]
+    },
+    "QSC_ID": {
+      "path": "campaign.json",
+      "section": "component_identity",
+      "description": "Git blob identity comparison of 33 QSC source and header files for eight component references."
     }
   },
   "impact": {
@@ -182,7 +205,14 @@
       "H-12": "inherited",
       "H-13": "inherited"
     },
-    "scope": "H-01, H-12 and H-13 supply infrastructure precedent. H-02 through H-09 require matching method and configuration before reuse. No key exchange or separate automated prover is selected for this review. This does not close the FP objectives."
+    "scope": "Use H-01, H-12 and H-13 as recorded. Match H-02 through H-09 to the final tool, runner and configuration before crediting the controls. The H-04 C/C++ CodeQL control matches version 2.27.7 only. Revisit H-10 or H-11 only if that prover is selected. No automated proof method or equivalent has been accepted for SIAP.",
+    "reuse_limits": {
+      "H-03": "Shared clean control uses Clang 18.1.3. Match the threading runtime.",
+      "H-04": "The shared known-result record covers C/C++ CodeQL 2.27.7. The Clang analyzer is a separate check.",
+      "H-07": "The supplemental CBMC control uses 6.6.0.",
+      "H-08": "Shared control results are conditional on the recorded compiler and measurement configuration.",
+      "H-09": "The registered BINSEC 0.11.3 control covers Intel 80386 ELF32. It establishes no automatic equivalence to a 64-bit product artifact."
+    }
   },
   "qsc_inheritance": [
     {
@@ -194,7 +224,9 @@
         "SHAKE"
       ],
       "rationale": "Component records cover the relevant functions. SIAP owns the profile labels and field composition.",
-      "evidence_id": "QSC"
+      "evidence_id": "QSC",
+      "identity_evidence": "QSC_ID",
+      "residual_gap": "Match the actual implementation and configuration to the applicable 256 and 512 component evidence. Treat QSC extensions separately."
     },
     {
       "scope": "Sealing and passphrase processing",
@@ -204,7 +236,9 @@
         "SCB"
       ],
       "rationale": "Both configured sizes occur in the registered component scope. Integrated use, profile correspondence and authority disposition remain distinct.",
-      "evidence_id": "QSC"
+      "evidence_id": "QSC",
+      "identity_evidence": "QSC_ID",
+      "residual_gap": "Match authenticated RCS and SCB profiles to the compiled selections and retain the conditions of reliance. Integrated checks stay with SIAP."
     },
     {
       "scope": "Platform and support",
@@ -216,7 +250,9 @@
         "Threading"
       ],
       "rationale": "Provider, memory, integer, file, clock and lock contracts support the integrated build. Deployment behavior is not inherited.",
-      "evidence_id": "QSC"
+      "evidence_id": "QSC",
+      "identity_evidence": "QSC_ID",
+      "residual_gap": "Record provider, OS and build selection for the imported evidence. Service availability and persistent state are caller responsibilities."
     }
   ],
   "properties": [
@@ -713,16 +749,20 @@
       "requirement_id": "SR-12",
       "scope": "Secret-dependent branches, accesses and observable errors",
       "applicable": true,
-      "rationale": "The comparison API specifies equality by a zero return. Credential processing and application status reporting have separate contracts. Shared component records do not identify a measured SIAP binary.",
+      "rationale": "Algorithm 1 separates status and output handling from its comparison requirements. The C caller receives a status. The demo logs a status description. S07.4, S08.2–3 and S09.3 check selected token outcomes. QSC source equality supports contract reuse only.",
       "evidence_ids": [
         "SRC",
         "QSC",
         "SPEC",
-        "PA02"
+        "PA02",
+        "PAPER",
+        "NATIVE",
+        "BUILD",
+        "QSC_ID"
       ],
       "reuse_decision": "inspection",
       "change_impact": "M1",
-      "residual_gap": "No integrated timing and compiled-code evidence or approved applicability disposition for SIAP.",
+      "residual_gap": "SIAP-specific timing and optimized binary dispositions and an observable-error assessment remain required. No machine-code or timing conclusion follows from output assertions.",
       "analytical_disposition": "pending"
     },
     {
@@ -936,18 +976,20 @@
       "requirement_id": "AT-11",
       "scope": "Concurrent operations, cancellation and destruction",
       "applicable": true,
-      "rationale": "Group 010 exercises sequential logging. Setup and teardown are externally serialized. No retained execution demonstrates overlapping operations on the active logger.",
+      "rationale": "The logger is active between serialized initialization and disposal. Public logging adapters share it. There is no cancellation API. Group 010 is sequential and the caller serializes credential updates.",
       "evidence_ids": [
         "SRC",
         "NATIVE",
         "HISTORY",
         "BUILD",
         "LOGS",
-        "PA02"
+        "PA02",
+        "QSC",
+        "PA00"
       ],
       "reuse_decision": "inherited",
       "change_impact": "M1",
-      "residual_gap": "Concurrent logger evidence or a supported applicability decision remains outstanding.",
+      "residual_gap": "One concurrent active-logger observation with a separate TSan build, shared across profiles only for equivalent logger and threading inputs.",
       "analytical_disposition": "pending"
     },
     {
@@ -1001,18 +1043,22 @@
       "requirement_id": "AT-15",
       "scope": "Independent wire fixtures and peer interoperability",
       "applicable": true,
-      "rationale": "The same two compatibility digests appear in the original and subsequent native drivers. The specification supplies independent field lengths and order, but no independent producer of the fixture bytes was identified.",
+      "rationale": "All six codecs match the field offsets in both profiles by inspection. S01.3 compares to a historical digest. S02.2–4 use the same codecs in both directions. The expected bytes have no verified independent producer.",
       "evidence_ids": [
         "SPEC",
         "NATIVE",
         "HISTORY",
         "BUILD",
         "LOGS",
-        "PA02"
+        "PA02",
+        "SRC",
+        "APP",
+        "PAPER",
+        "LAYOUT"
       ],
       "reuse_decision": "inherited",
       "change_impact": "M1",
-      "residual_gap": "Independent record conformance remains open. Network peer testing has no public endpoint here.",
+      "residual_gap": "One independent canonical fixture group in each profile, covering both directions for all three record types and exact file admission. No network peer exists.",
       "analytical_disposition": "pending"
     },
     {
@@ -1020,35 +1066,42 @@
       "requirement_id": "FP-01",
       "scope": "Executability and non-vacuity",
       "applicable": true,
-      "rationale": "Theorem 1 specifies honest completion. Groups 007 and 009 exercise the implemented transition. They provide implementation witnesses only.",
+      "rationale": "Paper §§4.1–4.2 and Theorem 1 supply a conditional honest run from synchronized live index 0 to 1. S07.2 observes the initial token and successor under the actual C API.",
       "evidence_ids": [
         "PAPER",
         "SPEC",
         "NATIVE",
         "BUILD",
-        "PA02"
+        "PA02",
+        "SRC",
+        "HISTORY",
+        "CORRESPONDENCE"
       ],
       "reuse_decision": "inherited",
       "change_impact": "M1",
-      "residual_gap": "No accepted formal model with a verified reachable completion trace.",
-      "analytical_disposition": "pending"
+      "residual_gap": "Scoped to the constructive paper trace and implementation witness. Formal reachability and non-vacuity of the selected model remain open.",
+      "analytical_disposition": "scoped_accepted",
+      "full_qualification_disposition": "pending"
     },
     {
       "property_id": "SIAP-FP-02",
       "requirement_id": "FP-02",
       "scope": "Peer authentication",
       "applicable": true,
-      "rationale": "The claim is local credential verification under the issuer and current-tag assumptions. There is no remote channel endpoint.",
+      "rationale": "The local verifier implements the checks in Algorithm 1 steps 5–25. The paper defines no remote peer. A successful honest transition establishes correctness under its premises.",
       "evidence_ids": [
         "PAPER",
         "SPEC",
         "SRC",
-        "PA02"
+        "PA02",
+        "NATIVE",
+        "CORRESPONDENCE"
       ],
       "reuse_decision": "inspection",
       "change_impact": "M1",
-      "residual_gap": "No accepted formal one-sided credential authentication result.",
-      "analytical_disposition": "pending"
+      "residual_gap": "An accepted one-sided credential authentication statement for the local success event is missing.",
+      "analytical_disposition": "pending",
+      "full_qualification_disposition": "pending"
     },
     {
       "property_id": "SIAP-FP-03",
@@ -1097,34 +1150,41 @@
       "requirement_id": "FP-06",
       "scope": "Replay resistance",
       "applicable": true,
-      "rationale": "Theorem 3 requires durable monotonic state and exclusive reservation. Group 007 uses an earlier device record with an advanced tag. Public SIAP ends before durable reservation.",
+      "rationale": "Algorithm 1 steps 5–7 and S07.4 support rejection of an older device when the current tag has advanced. Theorem 3 requires an external nondecreasing floor and exclusive durable reservation.",
       "evidence_ids": [
         "PAPER",
         "SRC",
         "NATIVE",
         "BUILD",
-        "PA02"
+        "PA02",
+        "SPEC",
+        "HISTORY",
+        "CORRESPONDENCE"
       ],
       "reuse_decision": "inherited",
       "change_impact": "M1",
-      "residual_gap": "Formal freshness evidence for the precise core event and accepted correspondence to external state remain open.",
-      "analytical_disposition": "pending"
+      "residual_gap": "Scoped to current-tag rejection. Formal event correspondence and freshness under the declared state assumptions remain open. No durable recovery or grant claim.",
+      "analytical_disposition": "scoped_accepted",
+      "full_qualification_disposition": "pending"
     },
     {
       "property_id": "SIAP-FP-07",
       "requirement_id": "FP-07",
       "scope": "Impersonation resistance",
       "applicable": true,
-      "rationale": "Theorem 2 addresses prediction of an unexposed leaf. The paper distinguishes that event from full credential authentication.",
+      "rationale": "Sections 6.2 and 7.2 explicitly separate the prediction experiment from unauthorized credential acceptance.",
       "evidence_ids": [
         "PAPER",
         "SPEC",
-        "PA02"
+        "PA02",
+        "SRC",
+        "CORRESPONDENCE"
       ],
       "reuse_decision": "inspection",
       "change_impact": "M1",
-      "residual_gap": "No accepted full credential impersonation result.",
-      "analytical_disposition": "pending"
+      "residual_gap": "A result for the complete credential decision is missing. Share the local event definition with FP-02 and keep the conclusions separate.",
+      "analytical_disposition": "pending",
+      "full_qualification_disposition": "pending"
     },
     {
       "property_id": "SIAP-FP-08",
@@ -1243,36 +1303,45 @@
       "requirement_id": "FP-16",
       "scope": "State synchronization and transition safety",
       "applicable": true,
-      "rationale": "Theorem 1 assumes synchronized live state, successful primitives and disjoint buffers. Group 009 verifies counter and paired KID progression through exhaustion.",
+      "rationale": "Theorem 1 and Algorithm 1 steps 26–35 support a synchronized successful successor through index 1024. S07.3 checks clearing and S09.2–3 check paired progression and exhaustion.",
       "evidence_ids": [
         "PAPER",
         "SPEC",
         "SRC",
         "NATIVE",
         "BUILD",
-        "PA02"
+        "PA02",
+        "HISTORY",
+        "CORRESPONDENCE"
       ],
       "reuse_decision": "inherited",
       "change_impact": "M1",
-      "residual_gap": "The conditional paper result and C observations lack an accepted formal transition record.",
-      "analytical_disposition": "pending"
+      "residual_gap": "Scoped to the honest in-memory transition. The full invariant including admissible failure transitions needs an accepted proof.",
+      "analytical_disposition": "scoped_accepted",
+      "full_qualification_disposition": "pending"
     },
     {
       "property_id": "SIAP-FP-17",
       "requirement_id": "FP-17",
       "scope": "Downgrade/profile confusion resistance",
       "applicable": true,
-      "rationale": "The two build profiles have distinct labels, lengths and typed layouts. There is no negotiation event. The applicable question concerns interpretation of stored credentials.",
+      "rationale": "Paper §4.3 and TS §6.2 give disjoint sets of complete file lengths. For stable files the demonstration checks length and transferred count before each decode. A canonical file of one profile cannot meet the other profile’s size predicate.",
       "evidence_ids": [
         "SPEC",
         "SRC",
         "APP",
-        "PA02"
+        "PA02",
+        "PAPER",
+        "LAYOUT",
+        "CORRESPONDENCE",
+        "BUILD",
+        "LOGS"
       ],
       "reuse_decision": "inspection",
       "change_impact": "M2",
-      "residual_gap": "A profile-separation proof or authorized alternative for the record interface is absent.",
-      "analytical_disposition": "pending"
+      "residual_gap": "Scoped to unmodified complete records at Server admission. Prefix decoders require caller framing. Full profile correspondence and independent interchange remain open.",
+      "analytical_disposition": "scoped_accepted",
+      "full_qualification_disposition": "pending"
     },
     {
       "property_id": "SIAP-FP-18",
@@ -1293,39 +1362,44 @@
       "requirement_id": "FP-19",
       "scope": "Credential compromise boundaries",
       "applicable": true,
-      "rationale": "Section 5 sets the issuer trust and custody assumptions. Section 11 explicitly limits the conclusions after loss of the server key.",
+      "rationale": "Sections 5.2–5.3, 7.4–7.5 and 11 separate credential, verifier and issuer custody. Assumption 8 ends the issuer-scoped claim on loss of the root.",
       "evidence_ids": [
         "PAPER",
         "SPEC",
-        "PA02"
+        "PA02",
+        "SRC",
+        "CORRESPONDENCE"
       ],
       "reuse_decision": "inspection",
       "change_impact": "M1",
-      "residual_gap": "An assumption of protected custody is insufficient to verify a compromise-event property.",
-      "analytical_disposition": "pending"
+      "residual_gap": "The custody definition alone does not establish which event claims hold before and after the specified exposures.",
+      "analytical_disposition": "pending",
+      "full_qualification_disposition": "pending"
     },
     {
       "property_id": "SIAP-FP-20",
       "requirement_id": "FP-20",
       "scope": "Key/nonce reuse prevention",
       "applicable": true,
-      "rationale": "Seal metadata uses the current identifier and expiry. The transition advances the counter. Unique issuance, serialized access and persistent monotonic state remain premises.",
+      "rationale": "Sections 3.3 and 10 bind the sealing context to KID and expiry. Distinct honest indices produce distinct context bytes. Assumption 4 requires nonce uniqueness and Theorem 3 counts reservations.",
       "evidence_ids": [
         "PAPER",
         "SPEC",
         "SRC",
-        "PA02"
+        "PA02",
+        "CORRESPONDENCE"
       ],
       "reuse_decision": "inspection",
       "change_impact": "M1",
-      "residual_gap": "No accepted formal reuse-prevention result covering the declared issuance and persistence assumptions.",
-      "analytical_disposition": "pending"
+      "residual_gap": "An accepted argument covering all permitted seal events remains open. Neither the premise nor the count of reservations proves uniqueness across invocations.",
+      "analytical_disposition": "pending",
+      "full_qualification_disposition": "pending"
     }
   ],
   "property_dispositions": {
-    "scoped_accepted": 43,
+    "scoped_accepted": 47,
     "not_applicable": 16,
-    "pending": 11
+    "pending": 7
   },
   "disciplines": [
     {
@@ -1347,7 +1421,7 @@
         "MAINT",
         "PA02"
       ],
-      "assessment": "SIAP-01–03 corrected. Cleanup, concurrency contract and coding review have scoped dispositions. SR-12 and full security sign-off remain pending."
+      "assessment": "SIAP-01 through SIAP-03 corrected. SR-12 covers the remaining integrated review. The register retains its separate analytical and acceptance requirements."
     },
     {
       "discipline": "Native behavior",
@@ -1375,7 +1449,7 @@
         "NATIVE",
         "QSC"
       ],
-      "assessment": "Source ownership and lock scope reviewed under SR-10. AT-11 remains open for concurrent logger execution."
+      "assessment": "SR-10 sets the ownership limits. AT-11 and H-03 share one missing active logger observation. Exclude concurrent setup, disposal and authority-managed state."
     },
     {
       "discipline": "Static analysis",
@@ -1383,7 +1457,7 @@
       "evidence_ids": [
         "ANALYSIS"
       ],
-      "assessment": "CodeQL upload is verified. Review dispositions, coverage of the optional application and Clang diagnostics remain unverified."
+      "assessment": "CodeQL 2.27.7 upload is verified. Recover existing result files and reviewed dispositions. Cover only the unmeasured Server and material changes where required. Clang analyzer dispositions remain outstanding."
     },
     {
       "discipline": "Coverage",
@@ -1409,7 +1483,7 @@
         "BUILD",
         "APP"
       ],
-      "assessment": "Credit only the listed wrapped failures and POSIX interruption outcome. Applicable failure-path completeness remains open."
+      "assessment": "Credit the wrapped failures, POSIX interruption and pending-marker refusal. Reconcile the remaining applicable failure classes and state postconditions with the conformance work. Do not count a new result before measurement."
     },
     {
       "discipline": "Bounded verification",
@@ -1440,18 +1514,21 @@
       "analytical_disposition": "pending",
       "evidence_ids": [
         "PAPER",
-        "SPEC"
+        "SPEC",
+        "CORRESPONDENCE",
+        "NATIVE"
       ],
-      "assessment": "Eight obligations remain unverified. Paper results and source correspondence are recorded individually. No accepted automated model result or authorized alternative is on file."
+      "assessment": "Four restricted engineering claims are supported. All eight full objectives require accepted evidence. No repeat runtime test resolves a proof obligation."
     },
     {
       "discipline": "Platforms and interoperability",
       "analytical_disposition": "scoped_accepted",
       "evidence_ids": [
         "BUILD",
-        "NATIVE"
+        "NATIVE",
+        "LAYOUT"
       ],
-      "assessment": "Both profiles passed on the measured runner classes. Independent record conformance remains open."
+      "assessment": "Retain both profiles across the measured platforms. Source layout and exact file framing reviewed. Independent interchange remains open under AT-15."
     },
     {
       "discipline": "Commercial SDK",
@@ -1465,9 +1542,10 @@
       "discipline": "QSC components",
       "analytical_disposition": "scoped_accepted",
       "evidence_ids": [
-        "QSC"
+        "QSC",
+        "QSC_ID"
       ],
-      "assessment": "Component contracts and references are mapped. Full profile-specific inheritance sign-off remains open."
+      "assessment": "Source identity established for the selected 33-file set against eight references. Profile and build-condition acceptance remains distinct. No new primitive tests."
     }
   ],
   "findings": [
@@ -1528,7 +1606,7 @@
       "requirement_ids": [
         "SR-12"
       ],
-      "decision": "Integrated timing and binary evidence remains open."
+      "decision": "One integrated review of observable statuses, timing and optimized code. Component implementation evidence stays inherited."
     },
     {
       "owner": "Qualification lead",
@@ -1536,21 +1614,17 @@
         "AT-11",
         "AT-15"
       ],
-      "decision": "Reconcile concurrent logging and independent record conformance."
+      "decision": "AT-11 active logger overlap and AT-15 independent record interchange. See minimum_public_evidence for other discipline obligations."
     },
     {
       "owner": "Formal reviewer",
       "requirement_ids": [
-        "FP-01",
         "FP-02",
-        "FP-06",
         "FP-07",
-        "FP-16",
-        "FP-17",
         "FP-19",
         "FP-20"
       ],
-      "decision": "Eight stateful credential objectives require accepted formal evidence or an authorized equivalent. The paper remains conditional design evidence."
+      "decision": "Four formal objectives lack sufficient support for a scoped property disposition. The separate full formal gate covers all eight applicable objectives."
     }
   ],
   "acceptance": {
@@ -1569,11 +1643,13 @@
     "Historical qualification log reconciliation",
     "Separate cross-check of platform counts and job digests",
     "Review of the 17 pending requirements against retained archives and source contracts",
-    "Public GCC 14.2.0 syntax-only checks for the changed Server and consumer translation units in both profiles"
+    "Public GCC 14.2.0 syntax-only checks for the changed Server and consumer translation units in both profiles",
+    "Paper-to-source event mapping with a separate review of premise boundaries and implementation witnesses",
+    "Canonical record offset comparison in both profiles and QSC component Git identity reconciliation"
   ],
   "review_limits": [
     "No vulnerability discovery or cryptanalysis",
-    "No new test, proof or hosted execution",
+    "No new test, automated proof or hosted execution",
     "No commercial edition release decision"
   ],
   "sources_of_truth": {
@@ -1608,7 +1684,11 @@
       "SR-09",
       "SR-10",
       "SR-15",
-      "AT-06"
+      "AT-06",
+      "FP-01",
+      "FP-06",
+      "FP-16",
+      "FP-17"
     ],
     "not_applicable": [
       "AT-07"
@@ -1617,6 +1697,110 @@
       "SR-12",
       "AT-11",
       "AT-15",
+      "FP-02",
+      "FP-07",
+      "FP-19",
+      "FP-20"
+    ],
+    "basis": "Each prior pending item was reassessed. A scoped source or design disposition does not satisfy a separate execution or formal requirement. No previous accepted execution was replaced.",
+    "paper_review": {
+      "previous_register_commit": "ecdced0167c83be9c89a9a083c1d5050799947c7",
+      "input_pending": [
+        "SR-12",
+        "AT-11",
+        "AT-15",
+        "FP-01",
+        "FP-02",
+        "FP-06",
+        "FP-07",
+        "FP-16",
+        "FP-17",
+        "FP-19",
+        "FP-20"
+      ],
+      "new_scoped_accepted": [
+        "FP-01",
+        "FP-06",
+        "FP-16",
+        "FP-17"
+      ],
+      "pending": [
+        "SR-12",
+        "AT-11",
+        "AT-15",
+        "FP-02",
+        "FP-07",
+        "FP-19",
+        "FP-20"
+      ],
+      "basis": "FP-01, FP-06 and FP-16 follow conditional paper arguments and retained observations. FP-17 follows a narrower size predicate for complete evaluation files. All eight applicable FP objectives remain pending at the full formal gate."
+    }
+  },
+  "component_identity": {
+    "source_revision": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+    "source_root": "Source/QSC",
+    "module_ids": "source.json#/cmake_qsc_module_blobs",
+    "additional_blob_ids": {
+      "acp.h": "97b795f42c5fd477e97141a7a9eabeb8cc41f217",
+      "async.h": "431fcba94c55090db4cc12249faaf2d94f0c04ba",
+      "consoleutils.h": "8660e9067545f0897c1cb2197d3caa42735ad2a7",
+      "cpuidex.h": "4753fe3bd1ece901624cc808f9bae0f76f6d9412",
+      "csp.h": "faf7573971c3d73ba37b1f46e52e48d83df04a5f",
+      "fileutils.h": "da6c6230c2d8fb50b09a55d39bc511ecf0c4de2b",
+      "folderutils.h": "ef5c394d4409cdaff65ecf42a199fb87d936296f",
+      "intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+      "memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09",
+      "qsccommon.h": "1c44b7a18d42305be92c91e1afc4b27bdb2efa4a",
+      "rcs.h": "facd835e374c2624b432194932edc60a918c0936",
+      "rdp.h": "b7c5eb5176b77f15e84d6e3782e8c147b478c394",
+      "scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+      "sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d",
+      "stringutils.h": "68facb0c8b926601230c396cca47357320946cb2",
+      "sysutils.h": "7e04a44e2f3fad172baaa67c2c8dc8d83378ec8f",
+      "timestamp.h": "bc9d66afa0f6204f2b06927cf5c30dcc798a0444"
+    },
+    "references": [
+      {
+        "revision": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+        "role": "RCS production"
+      },
+      {
+        "revision": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "role": "SCB source"
+      },
+      {
+        "revision": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+        "role": "SHAKE and cSHAKE hosted core"
+      },
+      {
+        "revision": "4889ff080750cbbe490b18253040201a38863736",
+        "role": "Entropy, utilities and threading source"
+      },
+      {
+        "revision": "4cfb9f39ff06a326bd16cec7f8c167a167b06d47",
+        "role": "SCB execution"
+      },
+      {
+        "revision": "d923cd0b3b4d5afebcb88b12ff06184f298f2c94",
+        "role": "Entropy core execution"
+      },
+      {
+        "revision": "26d325fb419b77cab62e6d7debc021c91b01e0dd",
+        "role": "Utilities supplemental workflow"
+      },
+      {
+        "revision": "eeb97b0a0eca205c946b9e553ff3b14d1cfd12f8",
+        "role": "Threading workflow"
+      }
+    ],
+    "files_per_reference": 33,
+    "different_blobs": 0,
+    "reuse": "full",
+    "scope": "Source identity of 16 CMake module C files, their same-name headers and qsccommon.h only. The result excludes backend selection, compiler and binary equivalence. See qsc_inheritance for component limitations."
+  },
+  "formal_gate": {
+    "analytical_disposition": "pending",
+    "requirement_ids": [
       "FP-01",
       "FP-02",
       "FP-06",
@@ -1626,6 +1810,198 @@
       "FP-19",
       "FP-20"
     ],
-    "basis": "Each prior pending item was reassessed. A scoped source or design disposition does not satisfy a separate execution or formal requirement. No previous accepted execution was replaced."
+    "accepted_lemmas": [],
+    "accepted_equivalent": null,
+    "evidence_ids": [
+      "PAPER",
+      "SPEC",
+      "CORRESPONDENCE"
+    ],
+    "method": "Use one common credential-state account with eight identifiable conclusions, including honest reachability, assumption review and source correspondence. An equivalent method needs a documented rationale and appropriate authority. No key-exchange model or second prover is implied.",
+    "scope": "The core success event returns caller-owned memory. Reservation and grant are external. Paper and source dispositions are distinct from full formal acceptance."
+  },
+  "minimum_public_evidence": {
+    "purpose": "Evidence lower bound for public PA-02 planning only. No dispatch, job count, frozen execution manifest, scope reduction or risk approval.",
+    "target": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
+    "qsc_revision": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+    "existing_results": "hosted.json",
+    "functional_group_lower_bound": 2,
+    "functional_observation_lower_bound": 3,
+    "counting": "One group is a distinct functional objective. An observation is that group in one required configuration. Three assumes identical logger inputs. Additional discipline evidence and any uncovered mandatory cases are outside the count.",
+    "functional_groups": [
+      {
+        "requirement_ids": [
+          "AT-11",
+          "SR-10"
+        ],
+        "subject": "Concurrent use of the initialized logger",
+        "profiles": "One representative with matching logger, platform, QSC threading configuration and compiler settings.",
+        "minimum_observations": 1,
+        "acceptance": "Retain concurrent progress and logger integrity outcomes with reviewed TSan diagnostics. Setup and disposal remain exclusive. No cancellation or authority claim.",
+        "combine_with": [
+          "Concurrency"
+        ],
+        "reuse": [
+          "NATIVE",
+          "HISTORY",
+          "SRC"
+        ]
+      },
+      {
+        "requirement_ids": [
+          "AT-15",
+          "AT-06",
+          "AT-02",
+          "FP-17"
+        ],
+        "subject": "Independent record conformance",
+        "profiles": [
+          256,
+          512
+        ],
+        "minimum_observations": 2,
+        "acceptance": "Independent specification-derived bytes and fields for device, tag and server in both directions. Record sizes, offsets, BE32 index and LE64 expiration must agree. Use the existing Windows profile labels. Check index encodings at 0, 1023 and 1024 without replaying exhaustion. Canonical admission excludes the other profile. No network endpoint.",
+        "combine_with": [
+          "Memory, undefined behavior and leaks",
+          "Coverage",
+          "Platforms and interoperability"
+        ],
+        "reuse": [
+          "SPEC",
+          "LAYOUT",
+          "NATIVE",
+          "APP",
+          "LOGS",
+          "BUILD"
+        ]
+      }
+    ],
+    "additional_evidence": [
+      {
+        "disciplines": [
+          "Memory, undefined behavior and leaks",
+          "Coverage",
+          "Fault handling"
+        ],
+        "requirements": [
+          "AT-01",
+          "AT-02",
+          "AT-03",
+          "AT-09",
+          "AT-10",
+          "AT-13",
+          "AT-15",
+          "SR-03",
+          "SR-08",
+          "SR-09"
+        ],
+        "controls": [
+          "H-02",
+          "H-05"
+        ],
+        "basis": "Instrument only unmet integration obligations including the Server and relevant QSC paths. Combine ASan, UBSan, LSan and coverage when compatible. Require reviewed diagnostics, raw and feasible line and branch reports, 95% and 90% targets, and state and cleanup dispositions for remaining applicable failure paths. Reuse existing failure observations. Section 11 conformance still needs evidence of tree-hash rejection with preserved input records and cleared token. Cover it within the integration evidence."
+      },
+      {
+        "disciplines": [
+          "Concurrency"
+        ],
+        "requirements": [
+          "AT-11",
+          "SR-10"
+        ],
+        "controls": [
+          "H-03"
+        ],
+        "basis": "Separate TSan build shared with AT-11. No second concurrency group."
+      },
+      {
+        "disciplines": [
+          "Static analysis"
+        ],
+        "requirements": [
+          "SR-01",
+          "SR-03",
+          "SR-09",
+          "SR-11",
+          "SR-12"
+        ],
+        "controls": [
+          "H-04"
+        ],
+        "basis": "Obtain existing CodeQL result files and review decisions for the recorded runs. Complete missing Server coverage and Clang analyzer dispositions without a six-configuration replay."
+      },
+      {
+        "disciplines": [
+          "Fuzzing"
+        ],
+        "requirements": [
+          "SR-01",
+          "AT-02"
+        ],
+        "controls": [
+          "H-06"
+        ],
+        "basis": "Accepted record-input evidence with predeclared scope and budget, execution totals, corpus, coverage and outcome dispositions. The 30-minute recommendation per selected target is advisory."
+      },
+      {
+        "disciplines": [
+          "Bounded verification"
+        ],
+        "requirements": [
+          "SR-01",
+          "SR-02",
+          "SR-03",
+          "SR-08",
+          "FP-16"
+        ],
+        "controls": [
+          "H-07"
+        ],
+        "basis": "Selected protocol bounds, ownership and transition evidence with documented assumptions, justified limits and complete property outcomes."
+      },
+      {
+        "disciplines": [
+          "Source review",
+          "Empirical timing",
+          "Binary review"
+        ],
+        "requirements": [
+          "SR-12"
+        ],
+        "controls": [
+          "H-08",
+          "H-09"
+        ],
+        "basis": "An integrated error policy decision, accepted SIAP timing data and an exact optimized binary assessment, each with configuration and assumptions. No inference from component measurements."
+      },
+      {
+        "disciplines": [
+          "Formal protocol"
+        ],
+        "requirements": [
+          "FP-01",
+          "FP-02",
+          "FP-06",
+          "FP-07",
+          "FP-16",
+          "FP-17",
+          "FP-19",
+          "FP-20"
+        ],
+        "controls": [],
+        "basis": "See formal_gate. Match H-10 or H-11 only if the corresponding tool is chosen. The paper does not require eight new runtime tests."
+      }
+    ],
+    "review_only": [
+      "Reuse matching PA-00 controls and finish profile-specific QSC applicability and platform decisions.",
+      "Review the retained CodeQL results, remaining fault and coverage dispositions, findings and formal method.",
+      "Retain verified evidence, final scope, authority and acceptance date. No sign-off inferred."
+    ],
+    "exclude": [
+      "Repeat of the six hosted builds or the two CodeQL matrices",
+      "Historical ISA matrix, native groups 001–013 and seven Server scenarios as standalone repeats",
+      "QSC primitive qualification, generic tool controls already matched, network exchange and commercial execution"
+    ],
+    "residual_conditions": "Mandatory observations outside the two named groups depend on the existing evidence, justified feasibility, prior result recovery and exact selected methods. No final job or runner-minute total is established."
   }
 }
