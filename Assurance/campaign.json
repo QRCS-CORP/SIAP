@@ -2580,6 +2580,217 @@
         ]
       },
       "applicability": "Existing public record handling, bounded state, comparisons and integrated checks remain applicable. Commercial execution, host authority and physical devices remain outside the public decision. No scope or acceptance threshold changed."
+    },
+    "codeql_receipts": {
+      "date": "2026-12-30",
+      "source": "7fd32a20cd69a60abfa608c43edf68ef3119e4e7",
+      "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4",
+      "evidence_ids": [
+        "ANALYSIS",
+        "LOGS"
+      ],
+      "ledger": "hosted.json",
+      "match_on": [
+        "run_id",
+        "job_id"
+      ],
+      "receipt_rule": "Line numbers are one-based in LOGS member logs/{job_id}.log. Use hosted.json jobs for original log byte counts, SHA-256, compiler, image, profile and URLs.",
+      "shared_observation": {
+        "tool": "CodeQL 2.27.7",
+        "configs": 6,
+        "checks": 12,
+        "conclusion": "success",
+        "sarif_exported": true,
+        "uploaded": true,
+        "processing_complete": true,
+        "scanned_c_files_per_invocation": 8,
+        "reported_c_files_per_invocation": 11,
+        "scanned_paths": null,
+        "combined_file_coverage": null
+      },
+      "runs": [
+        {
+          "run_id": 51224673341,
+          "check_suite_id": 138401805196,
+          "attempt": 1,
+          "workflow_artifacts_available": 0,
+          "receipts": [
+            {
+              "job_id": 158222921717,
+              "category": "/language:c-cpp/os:macos-latest/profile:256",
+              "processed_utc": "2026-12-23T02:28:21.5717940Z",
+              "lines": {
+                "category": 1307,
+                "sarif_export": 1771,
+                "file_count": 1773,
+                "uploaded": 1779,
+                "processed": 1793,
+                "job_status": 1798
+              }
+            },
+            {
+              "job_id": 158222921156,
+              "category": "/language:c-cpp/os:macos-latest/profile:512",
+              "processed_utc": "2026-12-23T02:26:36.5295510Z",
+              "lines": {
+                "category": 1307,
+                "sarif_export": 1771,
+                "file_count": 1773,
+                "uploaded": 1779,
+                "processed": 1793,
+                "job_status": 1798
+              }
+            },
+            {
+              "job_id": 158222921634,
+              "category": "/language:c-cpp/os:ubuntu-latest/profile:256",
+              "processed_utc": "2026-12-23T02:08:35.6876495Z",
+              "lines": {
+                "category": 1302,
+                "sarif_export": 1767,
+                "file_count": 1769,
+                "uploaded": 1775,
+                "processed": 1791,
+                "job_status": 1796
+              }
+            },
+            {
+              "job_id": 158222921778,
+              "category": "/language:c-cpp/os:ubuntu-latest/profile:512",
+              "processed_utc": "2026-12-23T02:08:21.6002578Z",
+              "lines": {
+                "category": 1302,
+                "sarif_export": 1767,
+                "file_count": 1769,
+                "uploaded": 1775,
+                "processed": 1792,
+                "job_status": 1797
+              }
+            },
+            {
+              "job_id": 158222921752,
+              "category": "/language:c-cpp/os:windows-latest/profile:256",
+              "processed_utc": "2026-12-23T02:09:24.9283809Z",
+              "lines": {
+                "category": 1458,
+                "sarif_export": 2061,
+                "file_count": 2063,
+                "uploaded": 2069,
+                "processed": 2085,
+                "job_status": 2090
+              }
+            },
+            {
+              "job_id": 158222921656,
+              "category": "/language:c-cpp/os:windows-latest/profile:512",
+              "processed_utc": "2026-12-23T02:10:19.4378843Z",
+              "lines": {
+                "category": 1463,
+                "sarif_export": 2066,
+                "file_count": 2068,
+                "uploaded": 2074,
+                "processed": 2090,
+                "job_status": 2095
+              }
+            }
+          ]
+        },
+        {
+          "run_id": 52047349643,
+          "check_suite_id": 140711151450,
+          "attempt": 1,
+          "workflow_artifacts_available": 0,
+          "receipts": [
+            {
+              "job_id": 160929992221,
+              "category": "/language:c-cpp/os:macos-latest/profile:256",
+              "processed_utc": "2026-12-27T03:08:54.4382320Z",
+              "lines": {
+                "category": 1302,
+                "sarif_export": 1766,
+                "file_count": 1768,
+                "uploaded": 1774,
+                "processed": 1788,
+                "job_status": 1793
+              }
+            },
+            {
+              "job_id": 160929992964,
+              "category": "/language:c-cpp/os:macos-latest/profile:512",
+              "processed_utc": "2026-12-27T03:12:26.6931440Z",
+              "lines": {
+                "category": 1298,
+                "sarif_export": 1762,
+                "file_count": 1764,
+                "uploaded": 1770,
+                "processed": 1784,
+                "job_status": 1789
+              }
+            },
+            {
+              "job_id": 160929992368,
+              "category": "/language:c-cpp/os:ubuntu-latest/profile:256",
+              "processed_utc": "2026-12-27T02:58:36.8610584Z",
+              "lines": {
+                "category": 1297,
+                "sarif_export": 1762,
+                "file_count": 1764,
+                "uploaded": 1770,
+                "processed": 1786,
+                "job_status": 1791
+              }
+            },
+            {
+              "job_id": 160929991997,
+              "category": "/language:c-cpp/os:ubuntu-latest/profile:512",
+              "processed_utc": "2026-12-27T02:58:54.9607398Z",
+              "lines": {
+                "category": 1301,
+                "sarif_export": 1766,
+                "file_count": 1768,
+                "uploaded": 1774,
+                "processed": 1790,
+                "job_status": 1795
+              }
+            },
+            {
+              "job_id": 160929992310,
+              "category": "/language:c-cpp/os:windows-latest/profile:256",
+              "processed_utc": "2026-12-27T03:00:44.2349351Z",
+              "lines": {
+                "category": 1464,
+                "sarif_export": 2067,
+                "file_count": 2069,
+                "uploaded": 2075,
+                "processed": 2091,
+                "job_status": 2096
+              }
+            },
+            {
+              "job_id": 160929992279,
+              "category": "/language:c-cpp/os:windows-latest/profile:512",
+              "processed_utc": "2026-12-27T03:00:17.0385144Z",
+              "lines": {
+                "category": 1466,
+                "sarif_export": 2069,
+                "file_count": 2071,
+                "uploaded": 2077,
+                "processed": 2093,
+                "job_status": 2098
+              }
+            }
+          ]
+        }
+      ],
+      "review_status": "pending",
+      "review_record": null,
+      "alert_counts": null,
+      "analytical_disposition": "pending",
+      "decision": "The logs and check records verify processing. The retained package has no SARIF payload, and neither the Actions summaries nor the available repository records supply reviewer outcomes. File counts cannot be added across jobs or attributed to named source files.",
+      "recovery": "Retain a dated, reviewed Code Scanning record or equivalent decision tied to this revision, both run IDs and all six categories per run. Identify the responsible reviewer, counts by disposition and any unresolved decisions. A single record may cover both runs if it traces the two sets of uploads. A current branch total alone is insufficient.",
+      "new_jobs": 0,
+      "rerun_authorized": false,
+      "reference": "review.md#codeql-processing-and-review"
     }
   },
   "component_identity": {
@@ -2849,5 +3060,487 @@
     "private_executions": 0,
     "retention_status": "verified",
     "evidence_id": "CONFORMANCE"
+  },
+  "residual_execution_manifest": {
+    "campaign_id": "SIAP-PA",
+    "date": "2026-12-30",
+    "frozen": true,
+    "scope": "Only the residual public SIAP evidence identified by the retained qualification review. Scope and acceptance criteria frozen. Execution blocked.",
+    "register_commit": "3bd204e73dac787d1f3a0954063efa08566c7e5f",
+    "register_sha256": "ea3cafdccb0c9fb9a875ffc640911d23a894f26055c6b81098e258c89ceb88fb",
+    "source_tree": "e3ea480bb4905530121b960395dd75005c637122",
+    "baseline": {
+      "siap": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
+      "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4"
+    },
+    "profiles": [
+      256,
+      512
+    ],
+    "inputs_sha256": {
+      "CMakeLists.txt": "6da82f273a301e167de2e2b3a3049fb18024e2b0cda90c76ce3d3f5a6362c3b7",
+      "Assurance/source.json": "d7e21c1f1a2d85d3a81d9f689a7b6faa58a22cb6d2eb9864d045f5308e7a73d4",
+      "Assurance/hosted.json": "d2daeb6910c4ff6bf26010d2330d3e455330e847472acb2495b09ab4b2bb92ed"
+    },
+    "prior_run_id": 52842827524,
+    "prior_manifest_sha256": "92cdc259c4416c2a25964695226adf33c99b6b31a06eb90eaa297b15e7b0e3b0",
+    "execution_status": "blocked",
+    "job_count": 6,
+    "ready_jobs": 0,
+    "private_jobs": 0,
+    "workflow": null,
+    "dispatch_authorized": false,
+    "dispatched": false,
+    "resource_budget": {
+      "maximum_attempts_per_job": 1,
+      "maximum_runner_minutes": 225,
+      "authorized_runner_minutes": 0,
+      "basis": "Planning ceilings only. One bounded public allocation per distinct output, with the two stored-input allowances and 15 minutes of overhead in one allocation. No reservation, approval or prediction of sufficiency. Stop at the cap."
+    },
+    "counting_rule": "The six rows are blocked allocations, not observed runs. Test IDs denote evidence labels within existing properties. Multiple labels may describe one observation. Both profiles share each allocation. Attribute outputs separately unless documented equivalence supports reuse. No automatic matrix, retries or additional jobs.",
+    "readiness": "Use only standard GitHub-hosted runners in public SIAP. Tool versions and runners in these rows are planned compatibility constraints, not measured versions. Match the cited controls and versions, residual-only inputs, artifact contracts and limits before any authorization. Unknown commands and tools remain null. No workflow consumes this object. A future binding requires separate approval and integrity review against this digest. Never dispatch the completed plan for these rows.",
+    "reuse": "Subtract any matching recovered result before execution. Do not rerun an accepted observation for convenience or for an aggregate total. If a gap cannot be isolated or an input changes, stop for disposition. No implicit fallback, scope extension or lower acceptance criterion.",
+    "evidence_rule": "Keep one primary record per actual run, attempt, job, case and configuration. Preserve original archives outside Git with SHA-256, sizes, logs, exact versions, exit status and observed outcomes. A missing or inconclusive result remains open.",
+    "exclusions": [
+      "Repeat of the six hosted builds or the two CodeQL matrices",
+      "Historical ISA matrix, native groups 001–013 and seven Server scenarios as standalone repeats",
+      "QSC primitive qualification, generic tool controls already matched, network exchange and commercial execution",
+      "All three completed PA-02 jobs and their AT-11 and AT-15 cases. AT-15 is a retained input to the coverage decision only.",
+      "New platform, profile, primitive, protocol, physical-device, host-authority or private SDK work."
+    ],
+    "non_execution": {
+      "historical_codeql": {
+        "record": "reconciliation.codeql_receipts",
+        "run_ids": [
+          51224673341,
+          52047349643
+        ],
+        "status": "pending",
+        "jobs": 0
+      },
+      "formal": {
+        "record": "formal_gate",
+        "property_ids": [
+          "SIAP-FP-01",
+          "SIAP-FP-02",
+          "SIAP-FP-06",
+          "SIAP-FP-07",
+          "SIAP-FP-16",
+          "SIAP-FP-17",
+          "SIAP-FP-19",
+          "SIAP-FP-20"
+        ],
+        "required_records": 1,
+        "accepted_full_objectives": 0,
+        "jobs": 0,
+        "decision": "One proof record or approved equivalent with eight distinct conclusions, reachability, assumptions and implementation correspondence. No runtime substitutes or key-exchange model."
+      },
+      "acceptance": {
+        "record": "acceptance",
+        "jobs": 0,
+        "decision": "Scoped engineering acceptance stands. Resolve required evidence and findings, then obtain a separate section 5 decision."
+      }
+    },
+    "jobs": [
+      {
+        "job_id": "integration",
+        "basis": "execution_manifest.unscheduled_evidence[0]",
+        "owner": "Integration reviewer",
+        "property_ids": [
+          "SIAP-AT-01",
+          "SIAP-AT-02",
+          "SIAP-AT-03",
+          "SIAP-AT-09",
+          "SIAP-AT-10",
+          "SIAP-AT-13",
+          "SIAP-SR-03",
+          "SIAP-SR-08",
+          "SIAP-SR-09"
+        ],
+        "test_ids": [
+          "AT-03-tree-outcome",
+          "SR-08-state-preservation",
+          "integrated-diagnostics",
+          "feasible-coverage"
+        ],
+        "baseline": {
+          "siap": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
+          "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4"
+        },
+        "runner": "ubuntu-24.04",
+        "architecture": "x86_64",
+        "profiles": [
+          256,
+          512
+        ],
+        "tool_version": {
+          "clang": "18.1.3",
+          "llvm": "18.1.3",
+          "configuration": "Release"
+        },
+        "command": null,
+        "expected": "One shared integration record with separate results per profile. AT-03 and SR-08 consume the same missing outcome. Credit existing file, wrapping, logger and conformance observations once.",
+        "acceptance_criteria": "Require siap_error_token_tree_invalid with device and tag unchanged and writable token cleared. Retain integrated ASan, UBSan and LSan results, reviewed diagnostics, state and cleanup decisions on uncovered applicable paths, and raw and feasible production line and branch counts with exclusion reasons. Require 95% feasible lines and 90% feasible branches. Do not sum overlapping exports or remove reachable code.",
+        "resource_limits": {
+          "timeout_minutes": 30,
+          "maximum_attempts": 1,
+          "artifact_retention_days": 30
+        },
+        "artifact_paths": [
+          "evidence/integration/provenance.json",
+          "evidence/integration/transcript.log",
+          "evidence/integration/disposition.json",
+          "evidence/integration/SHA256SUMS",
+          "evidence/integration/diagnostics.log",
+          "evidence/integration/state.json",
+          "evidence/integration/coverage-raw.json",
+          "evidence/integration/coverage-feasible.json",
+          "evidence/integration/exclusions.json"
+        ],
+        "dependencies": [
+          "H-01",
+          "H-02",
+          "H-05",
+          "H-12",
+          "H-13"
+        ],
+        "rerun_rationale": "Missing integrated authentication, Server and relevant QSC diagnostics, feasible denominators and selected failure postconditions. The native and PA-02 drivers already have verdicts.",
+        "evidence_ids": [
+          "PA00",
+          "RECONCILIATION",
+          "SPEC",
+          "NATIVE",
+          "APP",
+          "LOGS",
+          "CONFORMANCE",
+          "QSC_ID",
+          "CONFIGURATION"
+        ],
+        "readiness_blocker": "No residual-only driver, validated joint instrumentation or reconciled coverage denominator. No repeat of SIAPCore or PA-02.",
+        "execution_status": "blocked",
+        "run_id": null,
+        "actual_job_id": null,
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "static-delta",
+        "basis": "execution_manifest.unscheduled_evidence[1]",
+        "owner": "Static analysis reviewer",
+        "property_ids": [
+          "SIAP-SR-01",
+          "SIAP-SR-03",
+          "SIAP-SR-09",
+          "SIAP-SR-11",
+          "SIAP-SR-12"
+        ],
+        "test_ids": [
+          "server-maintenance-delta",
+          "clang-product-disposition"
+        ],
+        "baseline": {
+          "siap": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
+          "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4"
+        },
+        "runner": "ubuntu-24.04",
+        "architecture": "x86_64",
+        "profiles": [
+          256,
+          512
+        ],
+        "tool_version": {
+          "codeql": "2.27.7",
+          "clang_analyzer": "18.1.3"
+        },
+        "command": null,
+        "expected": "Reviewed coverage inventory for the missing scope and Clang product record. Reconcile matching prior reports first.",
+        "acceptance_criteria": "Map reviewed diagnostics to source, tool, checker configuration and profiles. Require a disposition for each applicable result and document any exclusions. Keep historic review independent. Do not treat a successful upload as a verdict.",
+        "resource_limits": {
+          "timeout_minutes": 30,
+          "maximum_attempts": 1,
+          "artifact_retention_days": 30
+        },
+        "artifact_paths": [
+          "evidence/static-delta/provenance.json",
+          "evidence/static-delta/transcript.log",
+          "evidence/static-delta/disposition.json",
+          "evidence/static-delta/SHA256SUMS",
+          "evidence/static-delta/scope.json",
+          "evidence/static-delta/analyst-record.json"
+        ],
+        "dependencies": [
+          "H-01",
+          "H-04",
+          "H-12",
+          "H-13"
+        ],
+        "rerun_rationale": "Only previously unmeasured optional Server and applicable maintenance coverage, plus the absent Clang analyzer product disposition. No historic CodeQL job is eligible.",
+        "evidence_ids": [
+          "PA00",
+          "RECONCILIATION",
+          "ANALYSIS",
+          "LOGS",
+          "MAINT",
+          "CONFIGURATION"
+        ],
+        "readiness_blocker": "Confirm remaining delta against any recovered records and H-04 checker compatibility. No validated entry point limited to missing scope.",
+        "execution_status": "blocked",
+        "run_id": null,
+        "actual_job_id": null,
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "record-input",
+        "basis": "execution_manifest.unscheduled_evidence[2]",
+        "owner": "Input review lead",
+        "property_ids": [
+          "SIAP-SR-01",
+          "SIAP-AT-02"
+        ],
+        "test_ids": [
+          "AT-02-stored-input-evidence"
+        ],
+        "baseline": {
+          "siap": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
+          "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4"
+        },
+        "runner": "ubuntu-24.04",
+        "architecture": "x86_64",
+        "profiles": [
+          256,
+          512
+        ],
+        "tool_version": {
+          "llvm": "18.1.3"
+        },
+        "command": null,
+        "expected": "One consolidated public stored-record evidence set, with attributable profile results. No network, SDK or separate fixture job.",
+        "acceptance_criteria": "Account for the prior budget, actual duration, execution totals, corpus identity, coverage and review of outcomes for each included configuration. Require full budget completion and disposition of all material outcomes.",
+        "resource_limits": {
+          "timeout_minutes": 75,
+          "maximum_attempts": 1,
+          "artifact_retention_days": 30,
+          "planned_input_minutes_per_profile": 30
+        },
+        "artifact_paths": [
+          "evidence/record-input/provenance.json",
+          "evidence/record-input/transcript.log",
+          "evidence/record-input/disposition.json",
+          "evidence/record-input/SHA256SUMS",
+          "evidence/record-input/budget.json",
+          "evidence/record-input/totals.json",
+          "evidence/record-input/corpus-manifest.json",
+          "evidence/record-input/coverage.json"
+        ],
+        "dependencies": [
+          "H-01",
+          "H-06",
+          "H-12",
+          "H-13"
+        ],
+        "rerun_rationale": "Stored-record input remains applicable. The retained layout and length assertions have no campaign totals.",
+        "evidence_ids": [
+          "PA00",
+          "RECONCILIATION",
+          "SPEC",
+          "LAYOUT",
+          "CONFORMANCE"
+        ],
+        "readiness_blocker": "H-06 configuration and input scope must match an accepted control and the budget before any dispatch.",
+        "execution_status": "blocked",
+        "run_id": null,
+        "actual_job_id": null,
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "bounded",
+        "basis": "execution_manifest.unscheduled_evidence[3]",
+        "owner": "Bounded verification reviewer",
+        "property_ids": [
+          "SIAP-SR-01",
+          "SIAP-SR-02",
+          "SIAP-SR-03",
+          "SIAP-SR-08",
+          "SIAP-FP-16"
+        ],
+        "test_ids": [
+          "SR-02-bounds",
+          "SR-03-ownership",
+          "SR-08-transition"
+        ],
+        "baseline": {
+          "siap": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
+          "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4"
+        },
+        "runner": "ubuntu-24.04",
+        "architecture": "x86_64",
+        "profiles": [
+          256,
+          512
+        ],
+        "tool_version": {
+          "cbmc": "6.6.0"
+        },
+        "command": null,
+        "expected": "One property-indexed bounded record. FP-16 can cite it as supporting evidence only.",
+        "acceptance_criteria": "Record justified bounds, assumptions and unwinding sufficiency with complete verdicts for the selected obligations. Unknown, incomplete and timed-out outcomes carry no pass credit.",
+        "resource_limits": {
+          "timeout_minutes": 30,
+          "maximum_attempts": 1,
+          "artifact_retention_days": 30
+        },
+        "artifact_paths": [
+          "evidence/bounded/provenance.json",
+          "evidence/bounded/transcript.log",
+          "evidence/bounded/disposition.json",
+          "evidence/bounded/SHA256SUMS",
+          "evidence/bounded/bounds.json",
+          "evidence/bounded/verdicts.json"
+        ],
+        "dependencies": [
+          "H-01",
+          "H-07",
+          "H-12",
+          "H-13"
+        ],
+        "rerun_rationale": "Selected bounds, ownership and state obligations lack bounded verdicts. Existing lifecycle witnesses remain credited.",
+        "evidence_ids": [
+          "PA00",
+          "RECONCILIATION",
+          "SPEC",
+          "REVIEW",
+          "NATIVE",
+          "FORMAL_DECISIONS"
+        ],
+        "readiness_blocker": "Product bounds, obligations, unwinding justification and configuration match to H-07 are unconfirmed.",
+        "execution_status": "blocked",
+        "run_id": null,
+        "actual_job_id": null,
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "timing",
+        "basis": "execution_manifest.unscheduled_evidence[4]",
+        "owner": "Analytical reviewer",
+        "property_ids": [
+          "SIAP-SR-12"
+        ],
+        "test_ids": [
+          "SR-12-empirical-record"
+        ],
+        "baseline": {
+          "siap": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
+          "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4"
+        },
+        "runner": "ubuntu-24.04",
+        "architecture": "x86_64",
+        "profiles": [
+          256,
+          512
+        ],
+        "tool_version": {
+          "gcc": "13.3.0",
+          "timing_tool": null
+        },
+        "command": null,
+        "expected": "One isolated SIAP timing evidence set, with distinct configuration records and controls.",
+        "acceptance_criteria": "Require an accepted prior threshold, sample floor, repetitions, controls, observed counts and reviewed statistics for the exact build. Inconclusive or incomplete data cannot establish the claim.",
+        "resource_limits": {
+          "timeout_minutes": 30,
+          "maximum_attempts": 1,
+          "artifact_retention_days": 30
+        },
+        "artifact_paths": [
+          "evidence/timing/provenance.json",
+          "evidence/timing/transcript.log",
+          "evidence/timing/disposition.json",
+          "evidence/timing/SHA256SUMS",
+          "evidence/timing/criteria.json",
+          "evidence/timing/controls.json",
+          "evidence/timing/measurements.json"
+        ],
+        "dependencies": [
+          "H-01",
+          "H-08",
+          "H-12",
+          "H-13"
+        ],
+        "rerun_rationale": "The SR-12 source decision is complete. Product measurements are absent.",
+        "evidence_ids": [
+          "PA00",
+          "RECONCILIATION",
+          "PA04",
+          "CONFIGURATION",
+          "QSC_ID"
+        ],
+        "readiness_blocker": "Missing approved statistical criteria and matching H-08 product configuration. The cited compiler belongs to the shared control.",
+        "execution_status": "blocked",
+        "run_id": null,
+        "actual_job_id": null,
+        "retention_status": "pending"
+      },
+      {
+        "job_id": "optimized-image",
+        "basis": "execution_manifest.unscheduled_evidence[4]",
+        "owner": "Analytical reviewer",
+        "property_ids": [
+          "SIAP-SR-12"
+        ],
+        "test_ids": [
+          "SR-12-optimized-record"
+        ],
+        "baseline": {
+          "siap": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
+          "qsc": "afa3f060f58397181ecb115b35e7ce38d414e0d4"
+        },
+        "runner": "ubuntu-24.04",
+        "architecture": "x86_64",
+        "profiles": [
+          256,
+          512
+        ],
+        "tool_version": {
+          "binary_tool": null,
+          "solver": null
+        },
+        "command": null,
+        "expected": "One review package with a separate identity and verdict per distinct optimized product image.",
+        "acceptance_criteria": "Require image digests, compiler, flags, ISA, tool and solver versions, scope, assumptions and conclusive reviewed outcomes bound to the same images. No cross-ISA credit.",
+        "resource_limits": {
+          "timeout_minutes": 30,
+          "maximum_attempts": 1,
+          "artifact_retention_days": 30
+        },
+        "artifact_paths": [
+          "evidence/optimized-image/provenance.json",
+          "evidence/optimized-image/transcript.log",
+          "evidence/optimized-image/disposition.json",
+          "evidence/optimized-image/SHA256SUMS",
+          "evidence/optimized-image/images.json",
+          "evidence/optimized-image/assumptions.json",
+          "evidence/optimized-image/verdicts.json"
+        ],
+        "dependencies": [
+          "H-01",
+          "H-09",
+          "H-12",
+          "H-13"
+        ],
+        "rerun_rationale": "No exact optimized SIAP image has a retained assessment. Source inspection and timing records cannot supply this verdict.",
+        "evidence_ids": [
+          "PA00",
+          "RECONCILIATION",
+          "PA04",
+          "CONFIGURATION",
+          "QSC_ID"
+        ],
+        "readiness_blocker": "The recorded H-09 i386 ELF32 control cannot qualify x86-64. No accepted matching configuration, solver or exact image record exists.",
+        "execution_status": "blocked",
+        "run_id": null,
+        "actual_job_id": null,
+        "retention_status": "pending"
+      }
+    ],
+    "digest_rule": "SHA-256 of this residual_execution_manifest object without its own sha256 member, UTF-8 JSON with sorted keys, compact separators, literal Unicode and no trailing line break.",
+    "sha256": "20d01417ccf7cbff0237058258b8b43e34537383ebaf7740c33af5b8d6b63f3f"
   }
 }

@@ -66,6 +66,9 @@
     "engineering_audit": "closed",
     "disposition": "scoped_accepted",
     "full_qualification": "blocked",
-    "full_qualification_review": "campaign.json#/reconciliation/full_qualification_review"
+    "full_qualification_review": "campaign.json#/reconciliation/full_qualification_review",
+    "codeql_receipts": "campaign.json#/reconciliation/codeql_receipts",
+    "residual_execution_manifest": "campaign.json#/residual_execution_manifest",
+    "residual_review": "review.md#residual-public-execution-manifest"
   }
 }

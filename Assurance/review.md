@@ -235,7 +235,20 @@ Under specification §§8–9 and 11, Table 12 and Annex A.12, the missing KHash
 
 #### Static and formal records
 
-The [push](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673341) and [scheduled](https://github.com/QRCS-CORP/SIAP/actions/runs/52047349643) summaries and twelve retained job logs establish six configurations twice at the same revision. Both summaries list no attached workflow artifact. The [manual analysis](../.github/workflows/codeql-analysis.yml) uses the [default Server-off setting](../CMakeLists.txt#L68). The CodeQL review record remains a recovery question. Upload success and workflow annotations cannot establish review of the results. Neither matrix needs a replay to establish its completion.
+##### CodeQL processing and review
+
+Both CodeQL runs used SIAP `7fd32a2`, QSC `afa3f06` and CodeQL 2.27.7. Each covered the same six combinations of Ubuntu, macOS and Windows with RCS-256 and RCS-512.
+
+| Run | Check suite | Completed uploads | Attached workflow artifacts | Reviewed result |
+|---|---|---:|---:|---|
+| [Push 51224673341](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673341) | 138401805196 | 6 of 6 | 0 | Unavailable |
+| [Scheduled 52047349643](https://github.com/QRCS-CORP/SIAP/actions/runs/52047349643) | 140711151450 | 6 of 6 | 0 | Unavailable |
+
+Each retained log records SARIF export, upload and completed processing. Each reports **8 of 11 C files scanned**. The counts identify neither the files nor their union. The [manual analysis](../.github/workflows/codeql-analysis.yml) uses the [default Server-off setting](../CMakeLists.txt#L68). The optional Server and applicable maintenance changes still need coverage evidence.
+
+The [register](campaign.json) records the log lines, categories and processing times under `reconciliation.codeql_receipts`. Match each job ID to the [original ledger](hosted.json) for its log digest. The logs contain no SARIF payload or review decision. GitHub check summaries and artifact inventories supply no alert totals. **The review disposition for each of the 12 uploads remains pending. Alert counts are unknown.** A dated reviewer record covering both sets of six categories can settle this item without a replay. It must identify the revision, outcomes and unresolved decisions. A current branch total cannot establish historical review.
+
+##### Formal records
 
 The formal review retained the following distinctions under the adopted template. The [formal decisions](#challenge-review-and-full-formal-decision) and all eight original property IDs remain in force.
 
@@ -247,6 +260,25 @@ The formal review retained the following distinctions under the adopted template
 | FP-19 and FP-20 | Event-specific exposure guarantees and a justification of uniqueness for all in-scope seal events. Custody conditions and distinct successor contexts alone establish neither. |
 
 There is no network peer, key exchange, session dispatch or transport failure path in this edition. A network interoperability campaign and key-exchange model are inapplicable. The logger contract assigns exclusive setup and disposal to its caller. Existing concurrency credit covers active use. The commercial SDK, production authority, host enforcement and physical devices remain outside the public decision. Full acceptance still requires review of the evidence above, disposition of resulting findings and a separate authority decision under QRCS-PSAAS 1.1 §5.
+
+### Residual public execution manifest
+
+The [register](campaign.json) contains the single residual plan under `residual_execution_manifest`. Its SHA-256 is `20d01417ccf7cbff0237058258b8b43e34537383ebaf7740c33af5b8d6b63f3f`. It uses the [reviewed revision](https://github.com/QRCS-CORP/SIAP/tree/4c10dacb91262f3f6e25d810a8532cb102c86c8a) and QSC `afa3f06`. The source tree, tests and CMake input match the [accepted register revision](https://github.com/QRCS-CORP/SIAP/tree/3bd204e73dac787d1f3a0954063efa08566c7e5f). The original three-job plan and [completed run](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) remain historical records.
+
+**Scope frozen. Dispatch blocked.** Five evidence areas require six distinct outputs across seven pending disciplines. The integration row combines diagnostics and coverage. SR-12 separates isolated timing from the optimized image review. Each row accounts for both profiles within one allocation. Retain distinct outcomes where profiles differ. The minute limits are planning ceilings for the public runner, with zero minutes authorized.
+
+| Job ID | Missing evidence only | Maximum minutes |
+|---|---|---:|
+| `integration` | Integrated diagnostics, feasible coverage, remaining failure effects and the single [AT-03 and SR-08 outcome](#coverage-and-fault-attribution) | 30 |
+| `static-delta` | Unmeasured Server and maintenance scope plus the missing Clang analyzer record | 30 |
+| `record-input` | Stored-record corpus, budget, execution totals, coverage and outcome decisions | 75 |
+| `bounded` | Selected bounds, ownership and state verdicts with justified assumptions | 30 |
+| `timing` | Isolated product measurements with predeclared criteria and matching controls | 30 |
+| `optimized-image` | Configuration-specific assessment tied to the exact optimized images | 30 |
+
+No residual workflow or driver is bound to this plan. Each entry identifies the missing inputs. Reconcile any matching evidence before binding a command. A recovered result removes the corresponding work. Treat an unmatched control, insufficient budget or inseparable repeat as a blocker. The [prior workflow](../.github/workflows/siap-pa02.yml) covers completed cases only.
+
+[Historical CodeQL review](#codeql-processing-and-review), one shared [formal record](#formal-records) with eight conclusions and the final authority decision have no execution allocation. The scoped engineering decision stands. Full qualification remains blocked.
 
 ## Dependency evidence
 
