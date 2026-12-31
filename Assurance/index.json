@@ -10,7 +10,7 @@
     },
     {
       "path": "review.md",
-      "role": "Change history, source contracts, test limits and maintenance observations"
+      "role": "Source review, change impact, retained assertion outcomes, paper correspondence and scope of each decision"
     },
     {
       "path": "source.json",
@@ -51,5 +51,14 @@
     "run_id": 52842827524,
     "status": "complete",
     "retained_archive": "campaign.json#/evidence/CONFORMANCE/retention"
+  },
+  "assessment": {
+    "stage": "SIAP-PA-04",
+    "status": "complete",
+    "review": "review.md#pa-04-evidence-review",
+    "decision": "README.md#engineering-disposition",
+    "record": "campaign.json#/reconciliation/pa04",
+    "authority": "campaign.json#/acceptance",
+    "wider_obligations": "campaign.json#/blockers"
   }
 }

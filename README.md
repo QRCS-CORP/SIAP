@@ -15,6 +15,8 @@
 >
 > SIAP combines an encrypted tree of one-time authentication tokens with a passphrase, providing a certificate-independent mechanism for credential verification and controlled token consumption.
 
+**Both SIAP profiles passed the native suite on Linux, macOS and Windows.** The Windows runs also completed all 1,024 credential transitions and rejected the exhausted credential. Both profiles matched independent record fixtures in the [public conformance run](Assurance/README.md#public-conformance-results).
+
 ## Public Proof-of-Concept Edition
 
 This repository contains the **public proof-of-concept implementation of SIAP**, published by Quantum Resistant Cryptographic Solutions Corporation (QRCS) for cryptographic transparency, independent research, technical evaluation and protocol verification.
@@ -227,7 +229,7 @@ The scalar build uses no enhanced ISA flags. AVX, AVX2 and AVX-512 builds must u
 
 The [hosted build](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225) passed RCS-256 and RCS-512 on Linux, macOS and Windows at [SIAP `7fd32a2`](https://github.com/QRCS-CORP/SIAP/commit/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) with [QSC `afa3f06`](https://github.com/QRCS-CORP/QSC/commit/afa3f060f58397181ecb115b35e7ce38d414e0d4). All six jobs passed the native CTest suite. The four POSIX jobs also passed all seven Server scenarios. Each Windows solution build passed ten enabled groups and skipped the three GNU linker cases.
 
-The [assurance report](Assurance/README.md) records the source review, CodeQL scope, retained results and outstanding qualification requirements.
+The [assurance report](Assurance/README.md) links each engineering conclusion to the reviewed source, design assumptions and retained results. It distinguishes the public evaluation from full qualification and commercial release.
 
 ## Documentation
 

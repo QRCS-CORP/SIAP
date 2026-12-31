@@ -82,12 +82,35 @@ The baseline review verified the original hosted archive manifest, 18 job log di
 | DR-10 | Scoped | Sections 4–8 of the specification and the paper’s assumptions 1–8 map to the profile labels, fixed fields, checked seal and successor state. The dependency reports cover component contracts. Unique issuance, a trusted issuer, current persistent state and exclusive mutation remain external premises. |
 | SR-09 | Scoped | The enrollment path preserves failure status and the cleanup sequence. Logging uses the first failed stage. The synchronous API has no cancellation handle. |
 | SR-10 | Scoped | [Logger operations](../Source/SIAP/logger.c#L175) for existence, printing, reading, reset, size and writing each use a lock and unlock pair. The [lifecycle contract](../Source/SIAP/logger.h#L112) requires externally serialized initialization and disposal. AT-11 tracks concurrent execution separately. |
-| SR-12 | Pending | QSC comparison contracts and component evidence do not supply SIAP-specific timing observations or a compiled-code disposition. |
+| SR-12 | Scoped | [Comparison and error handling](#sr-12-comparison-and-error-handling) covers source-level comparison lengths, index selection, status reporting and output handling. |
 | SR-15 | Scoped | Existing notices match. The changed blocks follow the project control-flow and documentation conventions. The record comments agree with declarations. Tests still use direct sequential calls. |
 | AT-06 | Scoped | [Group 007](../Tests/siaptest.c#L424) checks a mismatched identifier. The [file reader](../Source/Server/appsrv.c#L348) requires exact sizes and each record class differs in size across profiles. Four POSIX logs show rejection of altered device file lengths. AT-15 subsequently checked both profile lengths for each record class. The library codecs accept fixed prefixes. |
 | AT-07 | Inapplicable | SIAP has no session handle, peer message stream or cross-session dispatch. This matches FP-18. The caller owns distinct credential records. This decision gives no multi-credential execution credit. |
 | AT-11 | Scoped | [Group 010](../Tests/siaptest.c#L594) covers sequential lifecycle. The new [logger job](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553758) covers concurrent writes between exclusive setup and disposal. |
 | AT-15 | Scoped | [Independent fixtures](Campaign/records.c) matched both profiles in both directions. The [Server reader](Campaign/framing.c) distinguished all three file classes by profile length. There is no peer transport in this edition. |
+
+### PA-04 evidence review
+
+**30 December 2026 · Public RCS-256 and RCS-512 · Internal engineering review.** The criteria below come from the existing specification, paper and native assertions. The review traces the results back to the measured code and limits each conclusion to the evidence available. No new test, proof or repair contributed to these decisions.
+
+The [Windows RCS-256](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225/job/158222921349) and [Windows RCS-512](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225/job/158222922196) solution logs at `7fd32a2` both report **PASS** for 01.01.007, 008 and 009. The assertion IDs identify the conditions inside those groups. The log records a single verdict per group. The library implementation files, regression driver and build settings match the reviewed revision. The edited status text and Server diagnostics receive inspection credit only.
+
+| Retained group | Criterion and observed result | Evidence boundary |
+|---|---|---|
+| [007](../Tests/siaptest.c#L438) | S07.2 checked the first token against the issuer derivation and both KIDs at index 1. S07.3 reopened the updated tree and found its first leaf zeroed. S07.4 returned `siap_error_identity_mismatch` and a zero token for the stale device. | The expected token comes from the same library. The erasure check covers the updated plaintext. |
+| [008](../Tests/siaptest.c#L483) | S08.2 returned `siap_error_passphrase_unrecognized`, preserved both records byte for byte and cleared the token. S08.3 returned `siap_error_decryption_failure` for the altered MAC and checked a zero token. S08.4 returned `siap_error_key_expired`. | Only S08.2 compared both records. S08.4 asserted status alone. MAC rejection and the separate tree-digest check occur at different stages. |
+| [009](../Tests/siaptest.c#L520) | S09.2 completed all 1,024 advances with matching KIDs and the expected next index. S09.3 returned `siap_error_token_not_created` and a zero token at exhaustion. | One lifecycle per group. The driver inspected counters and outputs. It captured no seal key or nonce values. |
+| [011](../Tests/siaptest.c#L690) | The historical SIAP-08 public-core logs report **PASS** in both profiles across four Linux builds. S11.2 requires denial, unchanged records and a zero token under selected allocation failures. S11.3 requires a successful retry. | Both Windows solution logs mark 011 **SKIP**. GNU wrapping and the older dependency configuration apply to the historical observations only. |
+
+The [execution ledger](hosted.json) records the primary job log sizes and hashes. The [register](campaign.json) identifies the retained archives, the four historical public-core records and the exact literature editions. These results are reused across claims without adding observations.
+
+#### SR-12 comparison and error handling
+
+**Criterion.** Paper §8.6 and Algorithm 1 steps 14 and 24 require verifier and token comparison in constant time with respect to secret values. This inspection checks whether SIAP passes complete, fixed-width fields to QSC’s documented constant-time comparison API. Specification §§9.1 and 10.3–10.4 separate the local library status from the application’s outward response. For a valid output buffer, Annex A.12 requires a zero token on failure and publication only after success.
+
+**Source decision.** Both profiles use the pinned [QSC comparison contract](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Source/QSC/intutils.h#L660). The [nonzero hash check](../Source/SIAP/server.c#L71), [verifier](../Source/SIAP/server.c#L224), [tree digest](../Source/SIAP/server.c#L710), [selected leaf](../Source/SIAP/server.c#L252) and [direct hash check](../Source/SIAP/server.c#L680) use profile-sized comparisons and interpret zero as equality. The implementation checks the counter from the record KID against 1,024 before indexing the tree. Verification outcomes select distinct status paths. [Authentication](../Source/SIAP/server.c#L194) clears the writable token first and confines updates to a candidate until checked resealing succeeds.
+
+The [evaluation Server](../Source/Server/appsrv.c#L466) receives the enum and can replace success with a file-publication error. It passes the local status to a [best-effort logger](../Source/SIAP/siap.c#L278) using a [fixed description](../Source/SIAP/siap.c#L321). Applications own log access and the non-secret response shown to an untrusted requester. The scoped decision covers these source contracts and the selected outcomes in groups 007–009 and 011. The QSC declaration and functional outcomes supply no SIAP timing statistics or optimized-image verdict.
 
 ### Formal correspondence
 
@@ -99,7 +122,7 @@ The [formal paper](https://qrcscorp.ca/documents/analysis/siap_formal.pdf) and [
 | Core success | Algorithm 1 and specification Annex A.12 | The [caller derives the hash](../Source/SIAP/server.c#L615) before [authentication](../Source/SIAP/server.c#L184). The core checks the current pair, verifies the candidate, [consumes the leaf](../Source/SIAP/siap.c#L235) and [publishes only after resealing](../Source/SIAP/server.c#L261). The caller owns the buffers and serializes access. |
 | Reservation and grant | Paper §4.4, assumptions 6–7, Theorem 3 and Remark 1 | An external authority must commit irreversible consumption before use. The demonstration [marks interrupted publication](../Source/Server/appsrv.c#L472). It supplies neither an independent monotonic authority nor an access decision. |
 
-Four **scoped engineering conclusions** follow. The first three use the paper and the recorded native assertions. The fourth follows from the specification and the actual file reader.
+The first four decisions establish a reachable example, stale-record rejection, advancement and file framing. PA-04 applies the same event definitions to the other four applicable properties below.
 
 | ID | Supported conclusion | Limit |
 |---|---|---|
@@ -108,18 +131,47 @@ Four **scoped engineering conclusions** follow. The first three use the paper an
 | FP-16 | For a synchronized live pair at `i < 1024`, Theorem 1 and steps 26–35 yield a sealed pair at `i + 1`. [S07.3](../Tests/siaptest.c#L451) checks erasure. [S09.2–3](../Tests/siaptest.c#L525) check all advances and rejection at 1,024. | This covers the successful in-memory transition. S08.2 and S11.2 supply selected failure observations. Full transition and failure invariants still require formal acceptance. |
 | FP-17 | For stable, complete files the sets of allowed lengths are disjoint across profiles. The [Server](../Source/Server/appsrv.c#L348) requires exact size and complete transfer before decoding each record. No unchanged canonical file can satisfy the other profile’s size check. | Applies only at this boundary. The [prefix codecs](../Source/SIAP/siap.c#L66) rely on callers for framing. AT-15 confirms this length check in both builds. |
 
-The retained submission does not support engineering acceptance of the following four claims. They remain open in the property inventory.
+#### FP-02 local credential authentication
 
-| ID | What the paper establishes | Unresolved claim |
-|---|---|---|
-| FP-02 | Algorithm 1 steps 5–25 describe local verification. Section 11 excludes remote endpoint authentication. | A correspondence between local success and an authorized credential under stated issuer and state assumptions. |
-| FP-07 | Theorem 2 bounds prediction of an unexposed leaf. Sections 6.2 and 7.2 expressly distinguish that experiment from credential acceptance. | Impersonation resistance for the complete credential decision. This can share the FP-02 event definition. |
-| FP-19 | Sections 5.2–5.3, 7.4–7.5 and 11 distinguish device, tag and issuer custody. Assumption 8 ends the issuer-scoped assurance claim upon compromise. | Which event guarantees hold under each declared exposure and its timing. A custody premise alone cannot establish those guarantees. |
-| FP-20 | Sections 3.3 and 10 and [seal metadata](../Source/SIAP/server.c#L83) identify distinct context bytes on honest index progression. | Assumption 4 presupposes nonce uniqueness. Theorem 3 counts reservations. A conclusion about every permitted sealing invocation requires its own justification. |
+**Criterion and decision.** Accept the following necessary conditions for a successful local call under paper §4.2, specification §§8.1–8.3 and Annex A.12. Assume an honestly provisioned identity, trusted issuer key and clock, authoritative current tag, correctly derived input hash, conforming QSC operations and exclusive access to disjoint buffers.
 
-**Decision on the submission, 30 December 2026.** The internal engineering review considered all eight applicable objectives and withheld full formal credit for each. In the [register](campaign.json), `rejected` describes the sufficiency of the retained submission. It implies neither a counterexample nor a product failure. The four scoped engineering conclusions stand. The four remaining formal claims and SR-12 are tracked separately from the two completed functional requirements.
+The [only assignment of success](../Source/SIAP/server.c#L267) requires matching KIDs, valid time and an in-range index. The [remaining path](../Source/SIAP/server.c#L222) requires a matching verifier, authenticated opening, matching tree digest and equality between the selected leaf and the issuer-derived token. The core advances and reseals the candidate before copying either successor and the token to the caller. The failure paths leave the caller’s records in place. Group 007 supplies a successful witness and group 009 exercises the full progression.
 
-QRCS-PSAAS-1.1 §§4–5 and the incorporated §§6.2–6.3 require explicit statements, assumptions, reachable completion, proof outcomes and correspondence. A single account of the credential state can support all eight conclusions. An alternative method requires a rationale and acceptance authority. No new key-exchange model, second prover or repeated lifecycle run follows from these requirements.
+This establishes which checks a local success necessarily passed. The issuer-to-credential relationship is a provisioning premise. The core authenticates no remote endpoint or human identity and grants no access. A universal proof of authorized origin remains outside this decision.
+
+#### FP-07 credential rejection and leaf prediction
+
+**Criterion and decision.** For the FP-02 event, require denial of the stale device, wrong derived factor, altered MAC and expired record in groups 007 and 008. Both profiles met those assertions with the output and state checks recorded above. The altered MAC case supplies evidence only for authenticated opening.
+
+Paper §§6.2 and 7.2, Theorem 2, give a separate design result under assumption 1. With a secret base key, distinct non-target observations, an unexposed target KID, no target-dependent leakage and at most `q` distinct guesses, the paper bounds leaf prediction by the keyed cSHAKE distinguishing advantage plus `min(1, q / 2^λ)` for a λ-bit leaf. This narrower experiment supplies no probability bound for unauthorized credential acceptance. The scoped decision credits the stated conditional argument and the recorded denials separately.
+
+#### FP-19 custody and exposure
+
+**Criterion and decision.** Apply paper §§5.2–5.3, 7.4–7.5 and 11 and specification §10.4 to each event. The supported conclusion identifies which premises must hold and when a claim ceases to apply.
+
+| Event or material | Consequence for the engineering claim |
+|---|---|
+| Sealed device alone | The paper’s §7.4.1 ciphertext-only argument depends on the assumed passphrase distribution, derived schedule, metadata binding and RCS conditions. It supplies no concrete strength estimate for a human-selected passphrase. |
+| Verifier tag, alone or together with the device | The [tag generator](../Source/SIAP/server.c#L478) stores the KID, tree digest and derived verifier. The verifier is separate from the sealing precursor. The tag requires protection. Disclosure of the matching commitment places the combined case outside the ciphertext-only argument. |
+| After a successful advance | S07.3 establishes removal of the consumed leaf from the updated plaintext tree. The result covers neither retained copies nor earlier outputs. |
+| Loss of the issuer base key | Assumption 8 ends the authentication claim for credentials under that key. No forward secrecy for prior leaves or recovery guarantee follows from local erasure. |
+| Rollback or loss of exclusive ownership | A restored or forked authority invalidates assumption 6. Concurrent unfenced updates invalidate assumption 7. The external operator owns recovery and any subsequent grant. |
+
+These are custody limits on the supported events. The paper supplies no general, time-indexed proof of security after disclosure.
+
+#### FP-20 sealing context progression
+
+**Criterion and decision.** Under paper §§3.3, 4.1–4.4 and 7.1 and specification §§7.1–7.3, consider one unique device identity, one honest issuance, fixed profile, one seal per state and serialized forward progress without rollback. The initial KID ends in `BE32(0)`. [Advancement](../Source/SIAP/siap.c#L235) writes `BE32(i + 1)` before [resealing](../Source/SIAP/server.c#L258). The largest successor is 1,024. Every index from 0 through 1,024 has a distinct four-byte encoding in the same field.
+
+The [metadata encoder](../Source/SIAP/server.c#L83) concatenates the seal label, KID and little-endian expiry. [Sealing](../Source/SIAP/server.c#L133) prefixes the server salt for derivation and supplies the metadata as RCS initialization information. Different index bytes therefore give distinct derivation contexts across the 1,025 states of a complete honest lifecycle. Groups 007 and 009 witness the counter transitions.
+
+Distinct inputs do not prove distinct derived outputs. Assumption 4 requires nonce uniqueness for a fixed key. Theorem 3 counts irreversible reservations, whereas the caller can invoke sealing separately. The conclusion excludes repeat seals, retries at the same state, duplicate issuance and rollback. Key and nonce uniqueness across all invocations remains unproved.
+
+#### Challenge review and full formal decision
+
+A second internal review checked the group-level verdicts against the assertion bodies, the comparison contract against the callable API and the paper’s assumptions against each published claim. It separated local success from authorization, prediction from credential acceptance, erasure from post-compromise protection and context progression from output uniqueness. No new finding or repair arose from the assessment.
+
+The [register](campaign.json) preserves the earlier decision on all eight applicable formal objectives. **Zero receive full formal credit.** The `rejected` value applies to the sufficiency of the submission for that gate. No product failure was inferred. Full formal credit requires accepted statements, assumptions, a reachable witness, proof outcomes and source correspondence under QRCS-PSAAS 1.1 §§4–5. SIAP has no key exchange. No new proof or alternative method is attributed to this review.
 
 ### Record conformance
 
@@ -155,16 +207,16 @@ The [ledger](hosted.json) records all nine passing verdicts by test ID. The [reg
 
 ### Other qualification gates
 
-| Evidence | Minimum outstanding decision or result |
-|---|---|
-| Integrated memory, fault and coverage | The measured paths have instrumented results. Full qualification requires applicable path and fault dispositions and feasible production coverage against the 95% line and 90% branch targets. Retain the wrapped failures and POSIX interruption observations. |
-| Specification §11 | Independent byte layout checks are complete. The separate tree-hash rejection and state-preservation outcome remains unverified. Durable authority recovery is external. |
-| Static analysis | Recover result files and reviewed dispositions for the two recorded CodeQL runs before considering more execution. The optional Server was off. Address the uncovered application and relevant source delta, and retain a reviewed Clang analyzer report. |
-| Input and bounded evidence | Record-input fuzzing lacks an accepted budget and result record. Declare scope and budget before measurement. The 30-minute recommendation per selected target is advisory. Bounded verification needs justified protocol bounds and completed property outcomes. |
-| SR-12 | The [core](../Source/SIAP/server.c#L184) returns distinct statuses and the [demo](../Source/Server/appsrv.c#L488) logs a status description. The selected token-output assertions leave the error policy, integrated timing and exact optimized binary assessments open. Count these once under SR-12. |
-| Formal and governance | Resolve the eight formal objectives above. Match applicable PA-00 controls, reconcile QSC build conditions, complete the findings review, verify the final evidence and record authority and date. No waiver is on file. |
+The [register](campaign.json) preserves the wider QRCS-PSAAS 1.1 §5 obligations. These limits apply to full qualification. They leave the frozen public execution set complete.
 
-The [register](campaign.json) identifies each outstanding obligation separately. The public execution set is complete. No additional platform, primitive, protocol or commercial jobs are scheduled.
+| Gate | Evidence boundary |
+|---|---|
+| Integrated diagnostics, faults and coverage | Individual driver results and selected failures are available. Whole-product diagnostics, applicable fault dispositions and justified feasible coverage against the 95% line and 90% branch targets remain unestablished. |
+| Specification §11 | The separate tree-digest rejection with unchanged records and cleared token lacks a retained result. Durable authority recovery is external. |
+| Static analysis | Both CodeQL uploads lack reviewed alert dispositions. The optional Server and subsequent changes are outside the recorded analyses. A reviewed Clang analyzer report is also absent. |
+| Input and bounded verification | The record-input budget and completed fuzzing evidence, and selected bounded properties with their assumptions and outcomes, remain unverified. |
+| Timing and binary evidence | The [SR-12 inspection](#sr-12-comparison-and-error-handling) carries no empirical timing or exact optimized-image credit. |
+| Formal and governance | The [formal decision](#challenge-review-and-full-formal-decision) covers eight objectives. Full qualification also requires applicable PA-00 controls, QSC build-condition reconciliation, final evidence and finding dispositions, and acceptance authority. |
 
 ## Dependency evidence
 

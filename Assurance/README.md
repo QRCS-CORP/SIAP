@@ -1,8 +1,12 @@
 # SIAP public assurance
 
-**All three public conformance jobs passed on 30 December 2026.** Both SIAP profiles matched independent record fixtures. The Server file reader distinguished the two profiles for every record class. Two concurrent writers completed 128 intact log entries. The [first attempt](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) accounts for the complete frozen execution set.
+**SIAP-PA-04 · 30 December 2026**
+
+The technical review is complete for the public evaluation edition. The [register](campaign.json) records **54 scoped engineering conclusions and 16 inapplicable requirements**. All 70 properties have a disposition. The reviewer recommends scoped acceptance by the project owner. Full QRCS-PSAAS 1.1 qualification remains withheld.
 
 ## Public conformance results
+
+**All three public conformance jobs passed on 30 December 2026.** Both SIAP profiles matched independent record fixtures. The Server file reader distinguished the two profiles for every record class. Two concurrent writers completed 128 intact log entries. The [first attempt](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) accounts for the complete frozen execution set.
 
 | Job | Observed result | Retained evidence |
 |---|---|---|
@@ -20,6 +24,7 @@ The three jobs produced **nine passing observations across five distinct checks*
 | Original build and analysis source | [SIAP `7fd32a20cd69a60abfa608c43edf68ef3119e4e7`](https://github.com/QRCS-CORP/SIAP/tree/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) |
 | QSC dependency for both revisions | [QSC `afa3f060f58397181ecb115b35e7ce38d414e0d4`](https://github.com/QRCS-CORP/QSC/tree/afa3f060f58397181ecb115b35e7ce38d414e0d4) |
 | Design references | QRCS-SIAP-TS, protocol 1.0a, editorial revision 1.3, and the formal analysis revised 7 December 2026. See the [literature directory](../README.md#documentation). |
+| Project owner and review | QRCS owns the acceptance decision. Codex performed the source and evidence review with separate technical cross-checks. The [challenge review](review.md#challenge-review-and-full-formal-decision) records the limits of that internal assessment. |
 | Review boundary | Native library, optional Server, regression and conformance drivers, and build inputs. Deployment, commercial bindings and release approval are separate. |
 
 ## Retained execution results
@@ -44,7 +49,7 @@ The issuer provisions a device identity and 1,024 leaves. The verifier retains t
 
 A verifier needs a trusted clock, unique provisioning, protected server material, a current authoritative tag and serialized access to each credential. The caller owns persistence, rollback protection, interrupted-write recovery and any access decision. The demonstration refuses to continue with an outstanding write marker. It supplies no production authority. The core provides no network session or key exchange.
 
-The formal paper treats transition correctness and stale-index rejection under explicit assumptions. Its replay argument depends on monotonic authoritative state. The native tests observe rejection of an older device against a newer tag. They do not establish recovery after restoring both records. The review credits the paper as design evidence. No machine-checked SIAP proof, independent certification, vulnerability assessment or cryptanalysis is claimed.
+The [formal correspondence](review.md#formal-correspondence) distinguishes issuance, successful local verification and an external grant. The paper supports design reasoning under its stated assumptions. The [review of retained results](review.md#pa-04-evidence-review) ties the native group verdicts to their individual assertions.
 
 ## Qualification decision
 
@@ -57,15 +62,25 @@ The formal paper treats transition correctness and stale-index rejection under e
 
 ### Engineering disposition
 
-The [70-item register](campaign.json) records **49 scoped acceptances, 16 inapplicable requirements and five outstanding claims**. The current results resolve both outstanding functional requirements in the frozen public set. All three public jobs in that set are complete.
+The five PA-04 decisions apply to both profiles. They use the QRCS Assurance Project Template dated 30 December 2026. The [source review](review.md) describes the criteria, observations and limits.
 
-SR-12 covers the observable error, timing and compiled-code assessment. FP-02, FP-07, FP-19 and FP-20 concern credential authentication, impersonation, compromise boundaries and sealing uniqueness. The [paper review](review.md#formal-correspondence) supports narrower conclusions for FP-01, FP-06, FP-16 and FP-17. Full QRCS-PSAAS-1.1 qualification requires the [additional evidence](review.md#other-qualification-gates) listed separately. This publication records internal engineering results for the public evaluation edition.
+| Requirement | Supported conclusion |
+|---|---|
+| [SR-12](review.md#sr-12-comparison-and-error-handling) | The native verifier uses fixed-length comparisons for the profile. Selected failure cases confirm the specified status and output handling. |
+| [FP-02](review.md#fp-02-local-credential-authentication) | Local success requires a current matching credential pair, factor and issuer checks, authenticated opening and successful resealing under the stated trust assumptions. |
+| [FP-07](review.md#fp-07-credential-rejection-and-leaf-prediction) | Both profiles rejected stale, incorrect-factor, altered-MAC and expired inputs. The paper’s prediction bound applies only to an unexposed leaf. |
+| [FP-19](review.md#fp-19-custody-and-exposure) | The review identifies custody requirements and when issuer, erasure and monotonic-state claims cease to apply. |
+| [FP-20](review.md#fp-20-sealing-context-progression) | Issuance and the 1,024 successful advances use distinct sealing contexts under one seal per state and forward-only progression. |
+
+The original 17 open items now have 16 scoped conclusions and one applicability decision. AT-07 concerns cross-session dispatch. Public SIAP has no sessions.
+
+The [full qualification gates](review.md#other-qualification-gates) retain their original thresholds. Seven of the 16 disciplines still lack a decision on required evidence. The eight applicable formal objectives have no accepted proof or approved equivalent. Owner acceptance, risk disposition and commercial release are separate decisions. No additional execution was scheduled.
 
 ## Verification and records
 
 The [catalogue](index.json) links the frozen plan and the [execution ledger](hosted.json). The ledger identifies each job, archive digest, driver result and source revision. The original plan retains its pre-dispatch values. The ledger records the actual outcomes.
 
-QRCS retained the three original artifact ZIPs, job logs and manifests outside Git. All three GitHub archive digests and 45 internal file checksums matched. The evidence bundle digest is recorded under `evidence.CONFORMANCE` in the [register](campaign.json). GitHub artifact access depends on retention and account permissions.
+QRCS retained the primary archives outside Git. The PA-04 review matched the SHA-256 digests and sizes of both archives, all 21 job logs and three original artifact ZIPs. It verified the 27 and 17 archive entries, 45 artifact payloads and five coverage exports. The [register](campaign.json) identifies each bundle under `evidence.LOGS` and `evidence.CONFORMANCE.retention`. GitHub artifact access depends on retention and account permissions.
 
 To verify this publication, use a checkout with Git line endings preserved and run the following command at the repository root.
 
