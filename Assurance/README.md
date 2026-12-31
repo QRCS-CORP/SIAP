@@ -78,7 +78,7 @@ Of the 17 requirements referred for reconciliation, 16 received scoped acceptanc
 
 **Full QRCS-PSAAS 1.1 qualification remains blocked.** Eight disciplines have scoped support, seven lack required evidence and one covers the separate SDK. The [retained evidence review](review.md#other-qualification-gates) groups the remaining evidence by requirement. It credits the existing [fault handling results](review.md#coverage-and-fault-attribution) and [component and tool matches](review.md#configuration-and-control-decisions). The eight applicable formal objectives retain their scoped conclusions. No full proof or approved equivalent was recovered. The original acceptance, thresholds and frozen execution plan stand.
 
-The [residual public manifest](review.md#residual-public-execution-manifest) defines six proposed jobs for the remaining evidence. All six are blocked. No run is authorized. The [CodeQL review](review.md#codeql-processing-and-review) verifies processing for all 12 uploads. The historical reviewer decisions remain outstanding and require no repeat jobs.
+The [residual public manifest](review.md#residual-public-execution-manifest) defines six proposed jobs for the remaining evidence. The [staged job definitions](review.md#staged-public-jobs) remain disabled. No run is authorized. The [CodeQL review](review.md#codeql-processing-and-review) verifies processing for all 12 uploads. The historical reviewer decisions remain outstanding and require no repeat jobs.
 
 ## Verification and records
 
@@ -92,7 +92,7 @@ To verify this publication, use a checkout with Git line endings preserved and r
 sha256sum -c Assurance/SHA256SUMS
 ```
 
-The checksum file covers all 43 other tracked files at publication. The [source inventory](source.json) preserves the original measurement. To check a baseline file independently, use its original Git bytes.
+The checksum file covers all 47 other tracked files at publication. The [source inventory](source.json) preserves the original measurement. To check a baseline file independently, use its original Git bytes.
 
 ```sh
 git show 7fd32a20cd69a60abfa608c43edf68ef3119e4e7:Source/SIAP/server.c | sha256sum

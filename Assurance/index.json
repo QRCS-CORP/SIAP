@@ -39,7 +39,7 @@
     "root": "repository",
     "line_endings": "Git blob bytes",
     "verification": "sha256sum -c Assurance/SHA256SUMS",
-    "entries": 43,
+    "entries": 47,
     "scope": "All other tracked files at publication"
   },
   "reviewed_source": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
@@ -69,6 +69,11 @@
     "full_qualification_review": "campaign.json#/reconciliation/full_qualification_review",
     "codeql_receipts": "campaign.json#/reconciliation/codeql_receipts",
     "residual_execution_manifest": "campaign.json#/residual_execution_manifest",
-    "residual_review": "review.md#residual-public-execution-manifest"
+    "residual_review": "review.md#residual-public-execution-manifest",
+    "runner_preparation": "review.md#staged-public-jobs",
+    "staged_workflow": "Campaign/residual.yml",
+    "receipt_checker": "Campaign/residual.py",
+    "tree_observation": "Campaign/tree_result.c",
+    "progression_model": "Campaign/progression.c"
   }
 }

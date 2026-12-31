@@ -276,9 +276,28 @@ The [register](campaign.json) contains the single residual plan under `residual_
 | `timing` | Isolated product measurements with predeclared criteria and matching controls | 30 |
 | `optimized-image` | Configuration-specific assessment tied to the exact optimized images | 30 |
 
-No residual workflow or driver is bound to this plan. Each entry identifies the missing inputs. Reconcile any matching evidence before binding a command. A recovered result removes the corresponding work. Treat an unmatched control, insufficient budget or inseparable repeat as a blocker. The [prior workflow](../.github/workflows/siap-pa02.yml) covers completed cases only.
+The frozen register has no active workflow or approved command. Each entry identifies the missing inputs. Reconcile any matching evidence before binding a command. A recovered result removes the corresponding work. Treat an unmatched control, insufficient budget or inseparable repeat as a blocker. The [prior workflow](../.github/workflows/siap-pa02.yml) covers completed cases only.
 
 [Historical CodeQL review](#codeql-processing-and-review), one shared [formal record](#formal-records) with eight conclusions and the final authority decision have no execution allocation. The scoped engineering decision stands. Full qualification remains blocked.
+
+#### Staged public jobs
+
+The [six-job template](Campaign/residual.yml) is outside the GitHub Actions workflow directory. All jobs are disabled. The frozen [register](campaign.json) remains authoritative. It assigns zero runner minutes and contains no execution commands for these jobs. The template has no switch that authorizes a run.
+
+| Frozen job | Prepared contribution | Limit |
+|---|---|---|
+| `integration` | [One tree-state observation](Campaign/tree_result.c) per profile checks the exact status, all fields of both records and the entire token output. The draft keeps the two raw coverage exports separate. | This observation alone cannot establish integrated diagnostics, optional Server coverage, remaining failure cases or feasible coverage totals. |
+| `static-delta` | Check the registered scope and analyst record files. | Historical CodeQL decisions stay pending. No analyzer runs or product verdicts are included. |
+| `record-input` | Check the registered budget, totals, corpus inventory and coverage files. | No input campaign is bound or credited. |
+| `bounded` | The [single-step model](Campaign/progression.c) calls the pinned counter transition. It represents each starting index from 0 through 1,024 and observes caller ownership of the requested intervals, order and logical successor. | The reachable model is loop-free. The abstract QSC calls assume load, store and erase semantics. No physical erasure, complete ownership, persistence or full FP-16 result follows. Tool compatibility and proof outcomes remain unverified. |
+| `timing` | Check the registered criteria, controls and measurement files. | No product measurements or accepted statistical criteria are supplied. |
+| `optimized-image` | Check the registered image inventory, assumptions and verdict files. | No image assessment is supplied. The retained ELF32 control gives no x86-64 credit. |
+
+The [read-only checker](Campaign/residual.py) takes the frozen job ID and timeout in minutes. Its optional `--bundle` argument names an already unpacked job directory outside Git. The checker requires the exact registered file set and a flat `SHA256SUMS` list covering every other file. It checks JSON structure and attribution. It cannot establish authenticity, scientific sufficiency or reviewer approval.
+
+The intake format uses `provenance.json` for repository, manifest SHA-256, job ID, baseline, profiles, positive run and job identifiers, attempt, runner, architecture and tool versions. Historical run and job IDs are excluded. The `disposition.json` record identifies the job, ordered property and evidence labels and separate 256 and 512 profile entries. These are proposed record fields for the staged checker. No placeholder result, archive, workflow run or qualification credit was created.
+
+**Static review only.** The six IDs, two profiles, 12 observation labels, 43 distinct paths, job limits and both manifest digests were compared with the register. The review checked YAML structure, shell syntax, Python syntax, C grammar and referenced declarations. No build, hosted preflight, driver, proof or bundle check ran. The partial contributions lack complete packages. No evidence producer or upload is enabled. All six jobs remain blocked.
 
 ## Dependency evidence
 

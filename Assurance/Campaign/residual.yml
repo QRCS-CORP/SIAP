@@ -1,0 +1,286 @@
+# Staging only. No Actions registration, product binding or execution authorization.
+# Jobs remain explicitly disabled even if the file is moved. No workflow input unlocks them.
+name: SIAP residual public evidence
+'on':
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: siap-public-residual
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  integration:
+    name: SIAP / integration
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check immutable inputs and the integration contract
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = QRCS-CORP/SIAP
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RUNNER_ARCH" = X64
+          test "$(git rev-parse HEAD:Source)" = e3ea480bb4905530121b960395dd75005c637122
+          sha256sum --quiet -c Assurance/SHA256SUMS
+          python3 -I -B Assurance/Campaign/residual.py integration 30
+      - name: Checkout the frozen public SIAP baseline
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: QRCS-CORP/SIAP
+          ref: 4c10dacb91262f3f6e25d810a8532cb102c86c8a
+          persist-credentials: false
+          path: _baseline
+      - name: Checkout the frozen QSC dependency
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: QRCS-CORP/QSC
+          ref: afa3f060f58397181ecb115b35e7ce38d414e0d4
+          persist-credentials: false
+          path: _deps/QSC
+      - name: Require a reviewed binding before product work
+        run: |
+          set -euo pipefail
+          test "$(git -C _baseline rev-parse HEAD)" = 4c10dacb91262f3f6e25d810a8532cb102c86c8a
+          test "$(git -C _baseline rev-parse HEAD:Source)" = e3ea480bb4905530121b960395dd75005c637122
+          test "$(git -C _deps/QSC rev-parse HEAD)" = afa3f060f58397181ecb115b35e7ce38d414e0d4
+          cmp CMakeLists.txt _baseline/CMakeLists.txt
+          jq -e '.residual_execution_manifest | .dispatch_authorized == true and
+            .dispatched == false and .resource_budget.authorized_runner_minutes > 0 and
+            ([.jobs[] | select(.job_id == "integration" and .command != null)] | length == 1)' \
+            Assurance/campaign.json >/dev/null
+      - name: Isolated functional contribution for AT-03 and SR-08
+        run: |
+          set -euo pipefail
+          clang-18 --version | grep -F 'clang version 18.1.3'
+          llvm-cov-18 --version | grep -F '18.1.3'
+          llvm-profdata-18 merge --version | grep -F '18.1.3'
+          out="$GITHUB_WORKSPACE/evidence/integration"
+          mkdir -p evidence
+          mkdir "$out"
+          work=$(mktemp -d "$RUNNER_TEMP/siap-state.XXXXXXXX")
+          qsc="$GITHUB_WORKSPACE/_deps/QSC"
+          src="$GITHUB_WORKSPACE/_baseline"
+          flags='-fprofile-instr-generate -fcoverage-mapping -fno-omit-frame-pointer'
+          function record_tree_state() {
+            local profile="$1"
+            shift
+            local build="$work/build-$profile"
+            local log="$work/verdict-$profile"
+            cmake -S "$src" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_C_COMPILER=clang-18 -DCMAKE_C_FLAGS="$flags" \
+              -DBUILD_TESTING=OFF -DSIAP_BUILD_SERVER=OFF -DQSC_ROOT="$qsc" -DSIAP_PROFILE="$profile"
+            cmake --build "$build" --target siap --parallel 2 --verbose
+            clang-18 -O3 -std=gnu11 -DNDEBUG -pthread -Wall -Wextra -Wpedantic -Werror \
+              -fprofile-instr-generate -fcoverage-mapping -fno-omit-frame-pointer "$@" \
+              -I"$src/Source/SIAP" -I"$qsc/Source/QSC" Assurance/Campaign/tree_result.c \
+              "$build/libsiap.a" "$build/libsiap_qsc.a" -lm -o "$build/tree_result"
+            mkdir "$build/home"
+            HOME="$build/home" LLVM_PROFILE_FILE="$build/result.profraw" "$build/tree_result" | tee "$log"
+            test "$(grep -cE '^\[(PASS|FAIL|SKIP)\]' "$log")" = 1
+            grep -Fx "SIAP RCS-$profile tree-state contract" "$log"
+            grep -Fx '[PASS] AT-03/SR-08 Tree rejection preserved both records and cleared the token.' "$log"
+            llvm-profdata-18 merge -sparse "$build/result.profraw" -o "$build/result.profdata"
+            llvm-cov-18 export "$build/tree_result" -instr-profile="$build/result.profdata" > "$work/$profile.json"
+          }
+          {
+            record_tree_state 256
+            record_tree_state 512 -DSIAP_EXTENDED_ENCRYPTION
+          } > "$out/transcript.log" 2> "$out/diagnostics.log"
+          jq -n --rawfile p256 "$work/verdict-256" --rawfile p512 "$work/verdict-512" \
+            '{"256":$p256,"512":$p512}' > "$out/state.json"
+          jq -s '{"256":.[0],"512":.[1]}' "$work/256.json" "$work/512.json" > "$out/coverage-raw.json"
+      - name: Check complete integration receipts only
+        run: |
+          set -euo pipefail
+          python3 -I -B Assurance/Campaign/residual.py integration 30 --bundle evidence/integration
+
+  static-delta:
+    name: SIAP / static-delta
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check immutable inputs and the static-delta contract
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = QRCS-CORP/SIAP
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RUNNER_ARCH" = X64
+          test "$(git rev-parse HEAD:Source)" = e3ea480bb4905530121b960395dd75005c637122
+          sha256sum --quiet -c Assurance/SHA256SUMS
+          python3 -I -B Assurance/Campaign/residual.py static-delta 30
+      # Receipt validation only. No product step or evidence source is bound.
+      - name: Check complete static-delta receipts only
+        run: |
+          set -euo pipefail
+          python3 -I -B Assurance/Campaign/residual.py static-delta 30 --bundle evidence/static-delta
+
+  record-input:
+    name: SIAP / record-input
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check immutable inputs and the record-input contract
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = QRCS-CORP/SIAP
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RUNNER_ARCH" = X64
+          test "$(git rev-parse HEAD:Source)" = e3ea480bb4905530121b960395dd75005c637122
+          sha256sum --quiet -c Assurance/SHA256SUMS
+          python3 -I -B Assurance/Campaign/residual.py record-input 75
+      # Receipt validation only. No product step or evidence source is bound.
+      - name: Check complete record-input receipts only
+        run: |
+          set -euo pipefail
+          python3 -I -B Assurance/Campaign/residual.py record-input 75 --bundle evidence/record-input
+
+  bounded:
+    name: SIAP / bounded
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check immutable inputs and the bounded contract
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = QRCS-CORP/SIAP
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RUNNER_ARCH" = X64
+          test "$(git rev-parse HEAD:Source)" = e3ea480bb4905530121b960395dd75005c637122
+          sha256sum --quiet -c Assurance/SHA256SUMS
+          python3 -I -B Assurance/Campaign/residual.py bounded 30
+      - name: Checkout the frozen public SIAP baseline
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: QRCS-CORP/SIAP
+          ref: 4c10dacb91262f3f6e25d810a8532cb102c86c8a
+          persist-credentials: false
+          path: _baseline
+      - name: Checkout the frozen QSC dependency
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: QRCS-CORP/QSC
+          ref: afa3f060f58397181ecb115b35e7ce38d414e0d4
+          persist-credentials: false
+          path: _deps/QSC
+      - name: Require a reviewed binding before product work
+        run: |
+          set -euo pipefail
+          test "$(git -C _baseline rev-parse HEAD)" = 4c10dacb91262f3f6e25d810a8532cb102c86c8a
+          test "$(git -C _baseline rev-parse HEAD:Source)" = e3ea480bb4905530121b960395dd75005c637122
+          test "$(git -C _deps/QSC rev-parse HEAD)" = afa3f060f58397181ecb115b35e7ce38d414e0d4
+          cmp CMakeLists.txt _baseline/CMakeLists.txt
+          jq -e '.residual_execution_manifest | .dispatch_authorized == true and
+            .dispatched == false and .resource_budget.authorized_runner_minutes > 0 and
+            ([.jobs[] | select(.job_id == "bounded" and .command != null)] | length == 1)' \
+            Assurance/campaign.json >/dev/null
+      - name: Single-step progression under the declared QSC contracts
+        run: |
+          set -euo pipefail
+          cbmc --version | grep -E '^6[.]6[.]0([[:space:]]|$)'
+          out="$GITHUB_WORKSPACE/evidence/bounded"
+          mkdir -p evidence
+          mkdir "$out"
+          work=$(mktemp -d "$RUNNER_TEMP/siap-step.XXXXXXXX")
+          function record_progression() {
+            local profile="$1"
+            shift
+            printf 'SIAP RCS-%s single-step progression\n' "$profile"
+            cbmc -I _baseline/Source/SIAP -I _deps/QSC/Source/QSC "$@" \
+              Assurance/Campaign/progression.c _baseline/Source/SIAP/siap.c \
+              --function main --unwind 1 --unwinding-assertions --json-ui > "$work/$profile.json"
+            jq -e --rawfile source Assurance/Campaign/progression.c '
+              [$source | split("\n")[] | select(contains("__CPROVER_assert(")) | split("\"")[1]] as $required |
+              [.[] | .result[]?] as $outcomes |
+              ($required | length > 0) and
+              (($required - [$outcomes[].description]) | length == 0) and
+              all($outcomes[]; (.status | ascii_upcase) == "SUCCESS") and
+              any(.[]; ((.cProverStatus // "") | ascii_upcase) == "SUCCESS")' "$work/$profile.json" > /dev/null
+            printf 'Profile %s supplied all named progression results.\n' "$profile"
+          }
+          {
+            record_progression 256
+            record_progression 512 -DSIAP_EXTENDED_ENCRYPTION
+          } > "$out/transcript.log" 2>&1
+          jq -s '{"256":.[0],"512":.[1]}' "$work/256.json" "$work/512.json" > "$out/verdicts.json"
+          jq -n '{steps:1,first_index:0,last_index:1024,unwind:1,
+            scope:"One loop-free transition on an exclusively owned synthetic record",
+            assumptions:["Logical BE32 read and write","Observe the requested erase interval only"]}' \
+            > "$out/bounds.json"
+      - name: Check complete bounded receipts only
+        run: |
+          set -euo pipefail
+          python3 -I -B Assurance/Campaign/residual.py bounded 30 --bundle evidence/bounded
+
+  timing:
+    name: SIAP / timing
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check immutable inputs and the timing contract
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = QRCS-CORP/SIAP
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RUNNER_ARCH" = X64
+          test "$(git rev-parse HEAD:Source)" = e3ea480bb4905530121b960395dd75005c637122
+          sha256sum --quiet -c Assurance/SHA256SUMS
+          python3 -I -B Assurance/Campaign/residual.py timing 30
+      # Receipt validation only. No product step or evidence source is bound.
+      - name: Check complete timing receipts only
+        run: |
+          set -euo pipefail
+          python3 -I -B Assurance/Campaign/residual.py timing 30 --bundle evidence/timing
+
+  optimized-image:
+    name: SIAP / optimized-image
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check immutable inputs and the optimized-image contract
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = QRCS-CORP/SIAP
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$RUNNER_ARCH" = X64
+          test "$(git rev-parse HEAD:Source)" = e3ea480bb4905530121b960395dd75005c637122
+          sha256sum --quiet -c Assurance/SHA256SUMS
+          python3 -I -B Assurance/Campaign/residual.py optimized-image 30
+      # Receipt validation only. No product step or evidence source is bound.
+      - name: Check complete optimized-image receipts only
+        run: |
+          set -euo pipefail
+          python3 -I -B Assurance/Campaign/residual.py optimized-image 30 --bundle evidence/optimized-image
