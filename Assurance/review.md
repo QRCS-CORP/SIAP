@@ -282,22 +282,47 @@ The frozen register has no active workflow or approved command. Each entry ident
 
 #### Staged public jobs
 
-The [six-job template](Campaign/residual.yml) is outside the GitHub Actions workflow directory. All jobs are disabled. The frozen [register](campaign.json) remains authoritative. It assigns zero runner minutes and contains no execution commands for these jobs. The template has no switch that authorizes a run.
+**Execution remains disabled.** The [six definitions](Campaign/residual.yml) sit outside the active workflow directory. Every job has a literal false condition. The [frozen register](campaign.json) still records zero authorized minutes, no approved commands, no private work and no dispatch. Its residual digest remains `20d01417ccf7cbff0237058258b8b43e34537383ebaf7740c33af5b8d6b63f3f`. This preparation does not amend the scoped owner decision.
 
-| Frozen job | Prepared contribution | Limit |
+The checker verifies the original hold. The template no longer asks the same frozen bytes to prove a later authorization. A future execution decision must separately identify the reviewed version and frozen digest. The draft does not implement an approval switch. Both profiles share one allocation per job and retain separate outcomes. First attempts only. Previously started observations in the same workflow stop the corresponding job for reconciliation. Completed PA-02 cases remain excluded.
+
+| Job | Settled from retained records or static preparation | Remaining limit |
 |---|---|---|
-| `integration` | [One tree-state observation](Campaign/tree_result.c) per profile checks the exact status, all fields of both records and the entire token output. The draft keeps the two raw coverage exports separate. | This observation alone cannot establish integrated diagnostics, optional Server coverage, remaining failure cases or feasible coverage totals. |
-| `static-delta` | Check the registered scope and analyst record files. | Historical CodeQL decisions stay pending. No analyzer runs or product verdicts are included. |
-| `record-input` | Check the registered budget, totals, corpus inventory and coverage files. | No input campaign is bound or credited. |
-| `bounded` | The [single-step model](Campaign/progression.c) calls the pinned counter transition. It represents each starting index from 0 through 1,024 and observes caller ownership of the requested intervals, order and logical successor. | The reachable model is loop-free. The abstract QSC calls assume load, store and erase semantics. No physical erasure, complete ownership, persistence or full FP-16 result follows. Tool compatibility and proof outcomes remain unverified. |
-| `timing` | Check the registered criteria, controls and measurement files. | No product measurements or accepted statistical criteria are supplied. |
-| `optimized-image` | Check the registered image inventory, assumptions and verdict files. | No image assessment is supplied. The retained ELF32 control gives no x86-64 credit. |
+| `integration` | [One observation](Campaign/tree_result.c) accounts for AT-03 and SR-08. The draft applies the retained diagnostic configuration to the fixture, library and selected QSC units. All nine evidence paths have an assigned producer. | The optional Server is outside this fixture. Material failure effects, diagnostics, feasible coverage and any exclusions still require product evidence and review. |
+| `static-delta` | [Measured](https://github.com/QRCS-CORP/SIAP/tree/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) to [reviewed](https://github.com/QRCS-CORP/SIAP/tree/4c10dacb91262f3f6e25d810a8532cb102c86c8a), only `Source/SIAP/siap.h` and `Source/Server/appsrv.c` changed among the production files, tests, CMake and CodeQL workflow. The H-04 reference compiler matches 18.1.3. | Receipt intake only. No reviewed Server or maintenance result and no matched Clang checker disposition. [Previous CodeQL decisions](#codeql-processing-and-review) stay pending, with no replay allocation. |
+| `record-input` | The H-06 compiler and target match at the version and architecture level. The 75-minute ceiling includes the two existing 30-minute profile allowances and 15 minutes of overhead. | Receipt intake only. Neither a product binding nor accepted equivalence of the target and control is on file. |
+| `bounded` | The [progression model](Campaign/progression.c) covers a single valid step on one caller-owned record. Each of 1,025 possible initial indices is represented. The reachable step is loop-free. All 15 named obligations must appear once per profile with conclusive positive outcomes. All six paths have an assigned producer. | Tool and model compatibility on the selected host is unobserved. The model assumes the QSC load, store and erase contracts. It covers intervals, call order and counter progress only. It supplies no physical erasure, persistence or full FP-16 conclusion. |
+| `timing` | The shared H-08 compiler is identified. Component trials carry no SIAP result. | Receipt intake only. The SIAP statistical decision and matching product record are absent. |
+| `optimized-image` | The shared H-09 record identifies an i386 ELF32 control with an unconfirmed backend. Its scope cannot support the frozen x86-64 claim. | Receipt intake only. Configuration equivalence and an exact-image assessment are absent. |
 
-The [read-only checker](Campaign/residual.py) takes the frozen job ID and timeout in minutes. Its optional `--bundle` argument names an already unpacked job directory outside Git. The checker requires the exact registered file set and a flat `SHA256SUMS` list covering every other file. It checks JSON structure and attribution. It cannot establish authenticity, scientific sufficiency or reviewer approval.
+**Retained control identities.** The following four ZIP digests match the pinned [PA-00 archive register](https://github.com/QRCS-CORP/DKTP/blob/f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae/Assurance/Toolchain/hosted-evidence.json). The credit concerns infrastructure only. H-01, H-12 and H-13 retain existing credit. H-03 has no new work. H-10 and H-11 remain inapplicable.
 
-The intake format uses `provenance.json` for repository, manifest SHA-256, job ID, baseline, profiles, positive run and job identifiers, attempt, runner, architecture and tool versions. Historical run and job IDs are excluded. The `disposition.json` record identifies the job, ordered property and evidence labels and separate 256 and 512 profile entries. These are proposed record fields for the staged checker. No placeholder result, archive, workflow run or qualification credit was created.
+| PA-00 archive | File | Observation |
+|---|---|---|
+| 17737521776 | `inventory.txt` | Ubuntu 24.04.5, x86-64, Clang 18.1.3 |
+| 17739257916 | `compiler.txt`, `cpu.txt` | H-04, Clang 18.1.3, x86_64-pc-linux-gnu |
+| 17740235184 | `compiler.txt`, `cpu.txt` | H-06, Clang 18.1.3, x86_64-pc-linux-gnu |
+| 17740611889 | `version.txt`, `package.sha256` | H-07, CBMC 6.6.0, package SHA-256 `8add27e726425984852b1de8ef44c7624e19e6b736a65ee2b8113da27c55a204` |
 
-**Static review only.** The six IDs, two profiles, 12 observation labels, 43 distinct paths, job limits and both manifest digests were compared with the register. The review checked YAML structure, shell syntax, Python syntax, C grammar and referenced declarations. No build, hosted preflight, driver, proof or bundle check ran. The partial contributions lack complete packages. No evidence producer or upload is enabled. All six jobs remain blocked.
+The [HKDS control definition](https://github.com/QRCS-CORP/HKDS/blob/443125862985dd00a0599ebf0f64cac852e6b580/.github/workflows/hkds-pa00-controls.yml) identifies the same package digest. The [control result](https://github.com/QRCS-CORP/HKDS/blob/ad6fac98e06da5fee8167340e68dfce886f76b48/Assurance/Results/52167139929.json) supplies a separate configuration reference. No unknown result receives proof credit. The draft checks the immutable package identity and version before use. No package was installed.
+
+**Raw coverage accounting.** The [ledger](hosted.json) ties profiles 256 and 512 to artifacts 18278791659 and 18278452277 respectively. Both used image 20261129.29.1, Clang and LLVM 18.1.3, CMake 3.31.6 and Ninja 1.13.2. The figures below apply independently to each profile. They cover four SIAP production translation units only. The framing export supplies the denominator. The record driver alone contributed hits for `siap.c`. The independent logger measurement uses a different instrumentation configuration and stays separate.
+
+| Unit | Retained lines | Retained branch outcomes |
+|---|---:|---:|
+| `logger.c` | 0 / 183 | 0 / 78 |
+| `server.c` | 0 / 368 | 0 / 158 |
+| `siap.c` | 94 / 151 | 18 / 50 |
+| `appsrv.c` | 4 / 426 | 3 / 198 |
+| **Per profile** | **98 / 1,128** | **21 / 484** |
+
+These counts describe only the retained record and framing exports. Whole-product feasible coverage remains undetermined. The draft checks segment and branch coordinates before combining file counts. It leaves changed mappings and overlapping hits unresolved. It uses no automatic exclusions, checks the unchanged 95% and 90% targets without rounding and keeps every result pending review.
+
+**Custody and review.** The [checker](Campaign/residual.py) separates contract inspection, capture of the two supported contributions and offline receipt verification. The two drafts associate successful observations with the actual GitHub job, attempt, workflow revision, runner, tool versions and both profiles. They preserve available partial logs on failure. A partial archive cannot satisfy the full inventory. The proposed 30-day hosted retention does not establish durable custody.
+
+For all six jobs the optional `--bundle` input is an existing unpacked directory outside Git. The exact registered file set, flat member digests, profile records and matching run, job, attempt and manifest identities are checked together. The optional original ZIP, independently retained byte count and SHA-256 are a single input set. The checker compares each archived member to its unpacked copy without extracting it. It never attributes reviewer approval. The four jobs with no producer remain on hold and do not request nonexistent bundles.
+
+**Static inspection only.** The draft assigns 15 of 43 paths to two partial contributions. The remaining 28 belong to four unbound jobs. No new test ID, workflow registration, execution, finding, analytical approval or retention credit follows from preparation. No runner, product, build, proof, scanner or receipt checker was executed.
 
 ## Dependency evidence
 

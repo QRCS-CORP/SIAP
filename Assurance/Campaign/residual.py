@@ -49,13 +49,15 @@
  * Contact: contact@qrcscorp.ca
  */"""
 
-DESCRIPTION = "Check an inert SIAP job contract or a separately retained package."
+DESCRIPTION = "Check SIAP readiness and custody records without authorizing execution."
 
 import argparse
 import hashlib
+import os
 import json
 from pathlib import Path
 import re
+from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -110,6 +112,11 @@ def contract(name, minutes):
             "Decision changed")
     for path, value in plan["inputs_sha256"].items():
         require(digest(ROOT / path) == value, "Frozen input changed " + path)
+    original = data["execution_manifest"].copy()
+    fingerprint = original.pop("sha256")
+    prior_json = json.dumps([original, data["jobs"]], sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    require(hashlib.sha256(prior_json.encode()).hexdigest() == fingerprint == plan["prior_manifest_sha256"],
+            "Prior execution manifest mismatch")
     completed = data["execution_results"]
     require(completed["status"] == "complete" and completed["public_run_id"] == plan["prior_run_id"]
             and completed["manifest_sha256"] == plan["prior_manifest_sha256"], "Prior plan mismatch")
@@ -121,6 +128,10 @@ def contract(name, minutes):
     labels = [label for row in jobs for label in row["test_ids"]]
     prior = {label for row in data["jobs"] for label in row["test_ids"]}
     require(len(set(labels)) == len(labels) and prior.isdisjoint(labels), "Duplicate observation")
+    files = [path for row in jobs for path in row["artifact_paths"]]
+    require(len(files) == len(set(files)) and all(
+            Path(p).parent == Path("evidence") / row["job_id"] for row in jobs for p in row["artifact_paths"]),
+            "Invalid artifact assignment")
     job = next(row for row in jobs if row["job_id"] == name)
     limits = job["resource_limits"]
     require(job["command"] is None and job["execution_status"] == "blocked"
@@ -132,6 +143,169 @@ def contract(name, minutes):
             and limits["artifact_retention_days"] == 30, "Resource mismatch")
     ledger = read_json(ROOT / "Assurance/hosted.json")
     return job, {row["id"] for row in ledger["runs"]}, {row["job_id"] for row in ledger["jobs"]}
+
+
+# Verified production counts from the two retained PA-02 packages. The framing export
+# supplies each denominator. Only the record driver contributes hits for siap.c.
+# Each tuple holds total lines, total branch outcomes, covered lines, covered outcomes.
+RETAINED = {
+    "SIAP/logger.c": (183, 78, 0, 0),
+    "SIAP/server.c": (368, 158, 0, 0),
+    "SIAP/siap.c": (151, 50, 94, 18),
+    "Server/appsrv.c": (426, 198, 4, 3),
+}
+
+# Coordinate fingerprints exclude hit counts. The server mapping differs by profile.
+COORDINATES = {
+    "SIAP/logger.c": "91a85eb44bd51d51eb9428260ec797fe16c0104b7f31af4bbcf705eb1cb5941a",
+    "SIAP/server.c@256": "02ccba42cd40b0a021f533771ec22eb298413e6526a3111811c9b1c0c4fa64a0",
+    "SIAP/server.c@512": "ab930a312b2e3427262d1a9cb319d6367bdd1cab59a6839ca7bdb609df17c4ce",
+    "SIAP/siap.c": "a5edfce9105559898b50afe458d8d9d7d9cfce871884295f6ca1c7bdb84d988e",
+    "Server/appsrv.c": "75bfcb72e82fad36ed147a14b0a839c24bc1d8b04775d83d340ed28e1a29087f",
+}
+
+
+def coordinates(unit):
+    """Fingerprint source locations and mapping flags independently of measured hits."""
+    segments = [v[:2] + v[3:] for v in unit["segments"]]
+    edges = [v[:4] + v[6:] for v in unit["branches"]]
+    layout = json.dumps([segments, edges], separators=(",", ":"))
+    return hashlib.sha256(layout.encode()).hexdigest()
+
+
+def production_counts(profile, export):
+    """Account once for each file. Keep ambiguous overlaps and mapping changes unresolved."""
+    require(export["version"] == "2.0.1" and len(export["data"]) == 1, "Unknown coverage layout")
+    counts = dict(RETAINED)
+    seen = set()
+    unresolved = []
+    for unit in export["data"][0]["files"]:
+        path = unit["filename"]
+        if "/Source/" not in path:
+            continue
+        name = path.rsplit("/Source/", 1)[1]
+        if name not in counts:
+            continue
+        require(name not in seen, "Duplicate coverage for " + name)
+        seen.add(name)
+        mapping = COORDINATES.get(name, COORDINATES.get(name + "@" + profile))
+        lines, branches, old_lines, old_edges = counts[name]
+        summary = unit["summary"]
+        totals = (summary["lines"]["count"], summary["branches"]["count"])
+        new_lines = summary["lines"]["covered"]
+        new_edges = summary["branches"]["covered"]
+        if mapping != coordinates(unit) or totals != (lines, branches):
+            unresolved.append(name + " mapping differs")
+            continue
+        require(0 <= new_lines <= lines and 0 <= new_edges <= branches, "Invalid coverage count")
+        if (old_lines and new_lines) or (old_edges and new_edges):
+            unresolved.append(name + " needs location-level reconciliation")
+            continue
+        counts[name] = (lines, branches, old_lines + new_lines, old_edges + new_edges)
+    require("SIAP/server.c" in seen, "Authentication coverage absent")
+    result = {"retained_artifact": {"256": 18278791659, "512": 18278452277}[profile],
+              "unresolved": unresolved, "lines": None, "branches": None,
+              "targets_met": None, "analytical_disposition": "pending"}
+    if not unresolved:
+        lines, branches, covered, taken = map(sum, zip(*counts.values()))
+        result.update(lines={"covered": covered, "count": lines},
+                      branches={"covered": taken, "count": branches},
+                      targets_met=(covered * 100 >= lines * 95 and taken * 100 >= branches * 90))
+    return result
+
+
+def save_record(folder, name, record):
+    """Write a new record once, refusing to replace an earlier observation."""
+    with (folder / name).open("x", encoding="utf-8") as stream:
+        json.dump(record, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
+def check_identity(info, job, prior, prior_jobs):
+    """Check attribution without assigning analytical acceptance."""
+    require(type(info["attempt"]) is int and info["repository"] == "QRCS-CORP/SIAP"
+            and info["manifest_sha256"] == FREEZE and info["job_id"] == job["job_id"]
+            and info["baseline"] == job["baseline"] and info["profiles"] == job["profiles"]
+            and info["attempt"] == 1, "Incorrect provenance")
+    require(all(type(info[k]) is int and info[k] > 0 for k in ("run_id", "actual_job_id"))
+            and info["run_id"] not in prior and info["actual_job_id"] not in prior_jobs,
+            "Missing or historical run identity")
+    require(info["runner"] == job["runner"] and info["architecture"] == job["architecture"],
+            "Runner mismatch")
+    for tool, pin in job["tool_version"].items():
+        actual = info["tool_version"][tool]
+        require(isinstance(actual, str) and actual.strip() and (pin is None or actual == pin),
+                "Missing or incompatible version for " + tool)
+
+
+def seal_observation(job, prior, prior_jobs, metadata):
+    """Package completed state or progression observations only. Never run a command."""
+    name = job["job_id"]
+    require(name in ("integration", "bounded"), "No product capture for this job")
+    folder = ROOT / "evidence" / name
+    require(folder.is_dir() and not folder.is_symlink() and not folder.parent.is_symlink(),
+            "Missing capture directory")
+    expected = {Path(p).name for p in job["artifact_paths"]}
+    produced = {"provenance.json", "disposition.json", "SHA256SUMS"}
+    if name == "integration":
+        produced.update(("coverage-feasible.json", "exclusions.json"))
+    require({p.name for p in folder.iterdir()} == expected - produced and
+            all(p.is_file() and not p.is_symlink() for p in folder.iterdir()), "Unclean capture")
+    env = os.environ
+    require(env["GITHUB_ACTIONS"] == "true" and env["GITHUB_REPOSITORY"] == "QRCS-CORP/SIAP"
+            and env["GITHUB_REF"] == "refs/heads/main" and env["GITHUB_JOB"] == name
+            and env["RUNNER_OS"] == "Linux" and env["RUNNER_ARCH"] == "X64", "Wrong context")
+    host = read_json(metadata)
+    run_id = int(env["GITHUB_RUN_ID"])
+    attempt = int(env["GITHUB_RUN_ATTEMPT"])
+    require(host["name"] == "SIAP / " + name and host["head_sha"] == env["GITHUB_SHA"]
+            and host["run_id"] == run_id and host["run_attempt"] == attempt
+            and job["runner"] in host["labels"], "Hosted job mismatch")
+    require(host["html_url"] == f"https://github.com/QRCS-CORP/SIAP/actions/runs/{run_id}/job/{host['id']}",
+            "Job URL mismatch")
+    info = {"repository": env["GITHUB_REPOSITORY"], "manifest_sha256": FREEZE, "job_id": name,
+            "baseline": job["baseline"], "profiles": job["profiles"], "run_id": run_id,
+            "actual_job_id": host["id"], "attempt": attempt, "workflow_revision": env["GITHUB_SHA"],
+            "runner": job["runner"], "architecture": "x86_64", "image": env["ImageVersion"],
+            "tool_version": read_json(metadata.with_name("versions.json")),
+            "template_sha256": digest(Path(__file__).with_suffix(".yml"))}
+    check_identity(info, job, prior, prior_jobs)
+    require((folder / "transcript.log").stat().st_size > 0, "Empty transcript")
+    if name == "integration":
+        states = read_json(folder / "state.json")
+        raw = read_json(folder / "coverage-raw.json")
+        require(set(states) == set(raw) == {"256", "512"}, "Profile missing")
+        coverage = {}
+        for p in ("256", "512"):
+            require(states[p].splitlines().count("SIAP RCS-" + p + " tree-state contract") == 1
+                    and [s for s in states[p].splitlines() if s.startswith("[")] ==
+                    ["[PASS] AT-03/SR-08 Tree rejection preserved both records and cleared the token."],
+                    "Missing exact state observation")
+            coverage[p] = production_counts(p, raw[p])
+        save_record(folder, "coverage-feasible.json", coverage)
+        save_record(folder, "exclusions.json", {"excluded": [], "basis": "All four production units retained",
+                                               "review": "pending"})
+    else:
+        results = read_json(folder / "verdicts.json")
+        require(set(results) == {"256", "512"}, "Bounded profiles incomplete")
+        source = Path(__file__).with_name("progression.c").read_text(encoding="utf-8")
+        labels = re.findall(r'__CPROVER_assert\([^\n]*,\s*"([^"]+)"\);', source)
+        require(len(labels) == len(set(labels)) == 15, "Proof label mismatch")
+        for rows in results.values():
+            outcomes = [entry for row in rows for entry in row.get("result", [])]
+            actual = [entry["description"] for entry in outcomes]
+            require([row["cProverStatus"].upper() for row in rows if "cProverStatus" in row] == ["SUCCESS"]
+                    and all(entry["status"].upper() == "SUCCESS" for entry in outcomes)
+                    and all(actual.count(label) == 1 for label in labels), "Incomplete progression result")
+    disposition = {key: info[key] for key in ("job_id", "run_id", "actual_job_id", "attempt", "manifest_sha256")}
+    disposition.update(property_ids=job["property_ids"], test_ids=job["test_ids"],
+                       profiles={p: {"observation": "tree-state" if name == "integration" else "single-step",
+                                     "review": "pending"} for p in ("256", "512")})
+    save_record(folder, "provenance.json", info)
+    save_record(folder, "disposition.json", disposition)
+    with (folder / "SHA256SUMS").open("x", encoding="ascii", newline="\n") as stream:
+        for member in sorted(expected - {"SHA256SUMS"}):
+            stream.write(digest(folder / member) + "  " + member + "\n")
 
 
 def review_bundle(folder, job, prior, prior_jobs):
@@ -156,38 +330,65 @@ def review_bundle(folder, job, prior, prior_jobs):
             require(isinstance(payload, (list, dict)) and payload, "Missing record " + member)
     require((folder / "transcript.log").stat().st_size > 0, "Empty transcript")
     info = read_json(folder / "provenance.json")
-    require(type(info["attempt"]) is int and info["repository"] == "QRCS-CORP/SIAP" and info["manifest_sha256"] == FREEZE
-            and info["job_id"] == name and info["baseline"] == job["baseline"]
-            and info["profiles"] == job["profiles"] and info["attempt"] == 1,
-            "Incorrect provenance")
-    require(all(type(info[k]) is int and info[k] > 0 for k in ("run_id", "actual_job_id"))
-            and info["run_id"] not in prior and info["actual_job_id"] not in prior_jobs, "Missing or historical run identity")
-    require(info["runner"] == job["runner"] and info["architecture"] == job["architecture"],
-            "Runner mismatch")
-    for tool, pin in job["tool_version"].items():
-        actual = info["tool_version"][tool]
-        require(isinstance(actual, str) and actual.strip() and (pin is None or actual == pin),
-                "Missing or incompatible version for " + tool)
+    check_identity(info, job, prior, prior_jobs)
     disposition = read_json(folder / "disposition.json")
     require(disposition["job_id"] == name and disposition["property_ids"] == job["property_ids"]
             and disposition["test_ids"] == job["test_ids"], "Evidence attribution mismatch")
     require(isinstance(disposition["profiles"], dict) and set(disposition["profiles"]) == {"256", "512"}
             and all(disposition["profiles"].values()), "Missing profile dispositions")
+    for key in ("run_id", "actual_job_id", "attempt", "manifest_sha256"):
+        require(disposition[key] == info[key] and type(disposition[key]) is type(info[key]),
+                "Different disposition identity for " + key)
+    for record in disposition["profiles"].values():
+        require(isinstance(record, dict) and isinstance(record.get("review"), str)
+                and record["review"].strip(), "Missing profile review status")
+
+
+def archive_identity(archive, folder, expected_hash, expected_size):
+    """Match independently supplied archive metadata and each unpacked member without extraction."""
+    require(expected_size > 0 and archive.stat().st_size == expected_size
+            and digest(archive) == expected_hash, "Original archive mismatch")
+    expected = {p.name: p for p in folder.iterdir()}
+    with ZipFile(archive) as package:
+        members = package.infolist()
+        require(len(members) == len(expected) and {m.filename for m in members} == set(expected),
+                "Unexpected archive inventory")
+        for member in members:
+            path = expected[member.filename]
+            require(member.file_size == path.stat().st_size, "Archive member size mismatch")
+            with package.open(member) as stream:
+                require(hashlib.file_digest(stream, "sha256").hexdigest() == digest(path),
+                        "Archive member mismatch")
 
 
 def main():
-    """Read one frozen contract, optionally checking a retained evidence directory."""
+    """Keep contract inspection, capture and post-retention verification distinct."""
     parser = argparse.ArgumentParser(description=DESCRIPTION)
     parser.add_argument("job")
     parser.add_argument("minutes", type=int)
-    parser.add_argument("--bundle", type=Path, help="Unpacked evidence/<job> directory")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--bundle", type=Path, help="Retained unpacked directory")
+    mode.add_argument("--seal-observation", type=Path, help="Hosted job identity for completed outputs")
+    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--sha256")
+    parser.add_argument("--bytes", type=int, dest="size")
     args = parser.parse_args()
+    if any(v is not None for v in (args.archive, args.sha256, args.size)):
+        if not (args.bundle and args.archive and args.sha256 and args.size):
+            parser.error("Archive review requires the bundle, ZIP, SHA-256 and byte count together")
     job, prior, prior_jobs = contract(args.job, args.minutes)
-    if args.bundle is not None:
-        review_bundle(args.bundle, job, prior, prior_jobs)
-    print(json.dumps({"job_id": job["job_id"], "execution_status": "blocked",
-                      "contract_sha256": FREEZE, "bundle_checked": args.bundle is not None,
-                      "analytical_disposition": None, "dispatch_authorized": False}))
+    folder = args.bundle
+    if args.seal_observation:
+        seal_observation(job, prior, prior_jobs, args.seal_observation)
+        folder = ROOT / "evidence" / args.job
+    if folder is not None:
+        review_bundle(folder, job, prior, prior_jobs)
+    if args.archive:
+        archive_identity(args.archive, folder, args.sha256, args.size)
+    print(json.dumps({"job_id": job["job_id"], "frozen_execution_status": job["execution_status"],
+                      "contract_sha256": FREEZE, "bundle_checked": folder is not None,
+                      "archive_matched": bool(args.archive), "analytical_disposition": None,
+                      "dispatch_authorized": False}))
 
 
 if __name__ == "__main__":
