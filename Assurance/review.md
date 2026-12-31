@@ -100,7 +100,7 @@ The [Windows RCS-256](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225
 | [007](../Tests/siaptest.c#L438) | S07.2 checked the first token against the issuer derivation and both KIDs at index 1. S07.3 reopened the updated tree and found its first leaf zeroed. S07.4 returned `siap_error_identity_mismatch` and a zero token for the stale device. | The expected token comes from the same library. The erasure check covers the updated plaintext. |
 | [008](../Tests/siaptest.c#L483) | S08.2 returned `siap_error_passphrase_unrecognized`, preserved both records byte for byte and cleared the token. S08.3 returned `siap_error_decryption_failure` for the altered MAC and checked a zero token. S08.4 returned `siap_error_key_expired`. | Only S08.2 compared both records. S08.4 asserted status alone. MAC rejection and the separate tree-digest check occur at different stages. |
 | [009](../Tests/siaptest.c#L520) | S09.2 completed all 1,024 advances with matching KIDs and the expected next index. S09.3 returned `siap_error_token_not_created` and a zero token at exhaustion. | One lifecycle per group. The driver inspected counters and outputs. It captured no seal key or nonce values. |
-| [011](../Tests/siaptest.c#L690) | The historical SIAP-08 public-core logs report **PASS** in both profiles across four Linux builds. S11.2 requires denial, unchanged records and a zero token under selected allocation failures. S11.3 requires a successful retry. | Both Windows solution logs mark 011 **SKIP**. GNU wrapping and the older dependency configuration apply to the historical observations only. |
+| [011](../Tests/siaptest.c#L690) | The historical SIAP-08 public-core logs explicitly record **PASS** in both profiles across four Linux builds. S11.2 requires denial, unchanged records and a zero token under selected allocation failures. S11.3 requires a successful retry. | Both Windows solution logs mark 011 **SKIP**. Later [Linux suite evidence](#coverage-and-fault-attribution) supports inclusion of the wrapped cases at suite level. |
 
 The [execution ledger](hosted.json) records the primary job log sizes and hashes. The [register](campaign.json) identifies the retained archives, the four historical public-core records and the exact literature editions. These results are reused across claims without adding observations.
 
@@ -207,16 +207,46 @@ The [ledger](hosted.json) records all nine passing verdicts by test ID. The [reg
 
 ### Other qualification gates
 
-The [register](campaign.json) preserves the wider QRCS-PSAAS 1.1 §5 obligations. These limits apply to full qualification. They leave the frozen public execution set complete.
+**30 December 2026 · Retained evidence decision.** The owner’s scoped acceptance stands. The frozen public run is complete. The [register](campaign.json) separates seven pending disciplines from the eight formal properties with scoped conclusions. The table groups related evidence under the existing six entries in `execution_manifest.unscheduled_evidence`. Each row describes a qualification condition. No row authorizes or counts a job.
 
-| Gate | Evidence boundary |
+| Existing evidence area | What the review settled | What still prevents full credit |
+|---|---|---|
+| Integrated diagnostics, coverage and failure handling | Keep the instrumented record, file and logger results, the named fault outcomes below and the prior platform suites. | The authentication path lacks integrated memory, undefined-behavior and leak evidence. The distinct tree-digest failure and state postconditions remain unobserved. Whole-product feasible coverage and material failure-path dispositions are incomplete. |
+| Static analysis | Both CodeQL matrices completed. The version and language match the shared control. | Recover the product review decisions for both uploads per configuration. The optional Server and subsequent maintenance delta lack matching analysis. A reviewed Clang static analyzer record is also absent. |
+| Record input | SIAP accepts stored bytes and has a file reader. This keeps the input requirement applicable even without a transport. The independent fixtures settle representation and length checks. | No qualifying record-input campaign with a prior budget, actual executions, corpus, duration, coverage and disposition of outcomes was recovered. |
+| Bounded verification | The fixed record widths, 1,024-leaf limit and caller ownership define relevant bounds. The full lifecycle is an execution witness. | Missing property outcomes for the selected bounds, ownership and state obligations, including assumptions and justification of unwinding. |
+| Timing and optimized code | [SR-12](#sr-12-comparison-and-error-handling) settles the source and observable-error review. | The evidence contains neither SIAP measurements with controls, repetitions, samples, statistics and a prior threshold nor a verdict tied to a specific optimized image, flags, ISA and analysis assumptions. |
+| Formal correspondence | The [eight scoped conclusions](#formal-correspondence) stand. The paper supports the exact statements described there. | No accepted proof record or approved equivalent covers the eight full objectives. A common account may support all eight with separately identifiable conclusions. |
+
+#### Coverage and fault attribution
+
+Each of the two [framing](Campaign/framing.c) reports includes `server.c` with **0 of 368 lines, 0 of 158 branches and 0 of 18 functions** executed. The raw records are `framing-coverage.json` in artifacts [18278791659](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278791659) and [18278452277](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278452277). The ordinary native suite demonstrably reaches authentication. That path cannot be removed as infeasible because the framing driver never calls it. The five separate exports supply no combined product denominator. Feasible totals remain unknown. The 95% line and 90% branch targets stand.
+
+The [Linux 256](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225/job/158222921728) and [Linux 512](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225/job/158222921879) builds selected GNU 15.2.0. At the measured revision, [CMake](https://github.com/QRCS-CORP/SIAP/blob/7fd32a20cd69a60abfa608c43edf68ef3119e4e7/CMakeLists.txt#L91) enables wrapping on Linux with GNU or Clang. The [driver](../Tests/siaptest.c#L936) includes groups 011–013 in its [exit status](../Tests/siaptest.c#L995). Both `SIAPCore` suite verdicts therefore support inclusion of the wrapped assertions. The logs suppress successful group output. The explicit group verdicts remain in the historical Linux records. The Windows skips stand. No observation has been added.
+
+| Retained assertion or scenario | Credit and boundary |
 |---|---|
-| Integrated diagnostics, faults and coverage | Individual driver results and selected failures are available. Whole-product diagnostics, applicable fault dispositions and justified feasible coverage against the 95% line and 90% branch targets remain unestablished. |
-| Specification §11 | The separate tree-digest rejection with unchanged records and cleared token lacks a retained result. Durable authority recovery is external. |
-| Static analysis | Both CodeQL uploads lack reviewed alert dispositions. The optional Server and subsequent changes are outside the recorded analyses. A reviewed Clang analyzer report is also absent. |
-| Input and bounded verification | The record-input budget and completed fuzzing evidence, and selected bounded properties with their assumptions and outcomes, remain unverified. |
-| Timing and binary evidence | The [SR-12 inspection](#sr-12-comparison-and-error-handling) carries no empirical timing or exact optimized-image credit. |
-| Formal and governance | The [formal decision](#challenge-review-and-full-formal-decision) covers eight objectives. Full qualification also requires acceptance of the applicable PA-00 controls and QSC build conditions, review of any resulting findings and a separate full-qualification decision. |
+| [011](../Tests/siaptest.c#L690) and [012](../Tests/siaptest.c#L731) | Selected authentication allocation failures preserve the pair and zero the token. The derivation case checks cleared output and failed verification. Direct sealing failure preserves the original device. The recorded retries succeed. |
+| [013](../Tests/siaptest.c#L771) | Failed key generation, partial passphrase generation and unusable entropy exercise clearing and termination. Host entropy availability remains external. |
+| [POSIX Server](../Tests/serverdemo_test.py#L133) | An outstanding marker prevents use. Incomplete enrollment preserves the verifier. A denied device write leaves a marker and blocks subsequent use. Durable recovery remains an integration responsibility. |
+| [008](../Tests/siaptest.c#L483) | Wrong-factor rejection checks both records and the output. RCS authentication failure checks the status and output. Expiry checks the status. None of these cases establishes the separate tree-digest decision. |
+
+Under specification §§8–9 and 11, Table 12 and Annex A.12, the missing KHash outcome is `siap_error_token_tree_invalid` with both caller records unchanged and the valid token buffer cleared. The paper’s Algorithm 1 distinguishes authenticated opening from the subsequent tree comparison. This is one functional evidence gap within AT-03 and SR-08. The specification prescribes no separate workflow. The other named failure observations remain credited at their existing boundaries.
+
+#### Static and formal records
+
+The [push](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673341) and [scheduled](https://github.com/QRCS-CORP/SIAP/actions/runs/52047349643) summaries and twelve retained job logs establish six configurations twice at the same revision. Both summaries list no attached workflow artifact. The [manual analysis](../.github/workflows/codeql-analysis.yml) uses the [default Server-off setting](../CMakeLists.txt#L68). The CodeQL review record remains a recovery question. Upload success and workflow annotations cannot establish review of the results. Neither matrix needs a replay to establish its completion.
+
+The formal review retained the following distinctions under the adopted template. The [formal decisions](#challenge-review-and-full-formal-decision) and all eight original property IDs remain in force.
+
+| Objective | Missing part of the full statement |
+|---|---|
+| FP-01 and FP-16 | Reachability under the accepted assumptions and state invariants across both successful and unsuccessful transitions. Theorem 1 addresses honest success. |
+| FP-02 and FP-07 | Authorized credential origin for local success and the separate complete credential-acceptance claim. Algorithm 1 gives the procedure. Theorem 2 concerns leaf prediction. |
+| FP-06 and FP-17 | Correspondence between local success and irreversible consumption under the stated external premise, and profile separation across the declared interfaces. Theorem 3 starts at reservation. The file-length argument ends at the complete-file boundary. |
+| FP-19 and FP-20 | Event-specific exposure guarantees and a justification of uniqueness for all in-scope seal events. Custody conditions and distinct successor contexts alone establish neither. |
+
+There is no network peer, key exchange, session dispatch or transport failure path in this edition. A network interoperability campaign and key-exchange model are inapplicable. The logger contract assigns exclusive setup and disposal to its caller. Existing concurrency credit covers active use. The commercial SDK, production authority, host enforcement and physical devices remain outside the public decision. Full acceptance still requires review of the evidence above, disposition of resulting findings and a separate authority decision under QRCS-PSAAS 1.1 §5.
 
 ## Dependency evidence
 
@@ -238,8 +268,16 @@ The [CMake module list](../CMakeLists.txt#L40) selects 16 QSC implementation fil
 | SHAKE and cSHAKE hosted core | `867b83d` |
 | Entropy, utilities and threading source, entropy core, utilities and threading workflows | `4889ff0`, `d923cd0`, `26d325f`, `eeb97b0` |
 
-The public profiles use 32- or 64-byte leaf, hash and key fields, authenticated RCS, and SCB with CPU and memory costs both set to 1. Source identity supports reuse of the recorded component contracts. Compiler options, acceleration, target architecture and calling context still govern machine-code evidence. No new QSC primitive campaign is warranted.
+### Configuration and control decisions
 
-The [shared PA-00 record](https://github.com/QRCS-CORP/DKTP/tree/f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae/Assurance/Toolchain) supplies hosted capability evidence. Its synthetic controls contribute zero SIAP test results. The current review credits the measured SIAP executions separately from QSC component and toolchain evidence.
+The component review accepts the following source and interface matches at the pinned QSC revision. The build records establish the selected product profiles. No primitive executions are added to the protocol totals.
 
-The shared CodeQL control matches C/C++ version 2.27.7. Product diagnostics require separate review. The shared BINSEC control covers Intel 80386 ELF32. Its scope does not extend automatically to a hosted 64-bit SIAP binary. Match controls to the actual configurations before assigning credit.
+| Boundary | Evidence accepted | Limit retained |
+|---|---|---|
+| Derivation and digest | [SIAP profile selection](../CMakeLists.txt#L61) and [hash sizes](../Source/SIAP/siap.h#L137) select 32-byte SHAKE/cSHAKE-256 or 64-byte QSC SHAKE/cSHAKE-512. The [token](../Source/SIAP/server.c#L311) and [tree digest](../Source/SIAP/server.c#L705) paths agree with the component interfaces. | The 512 functions are QSC extensions. SIAP owns its labels, input ordering, KID encoding and integration. |
+| Record protection | The [authenticated configuration](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Source/QSC/rcs.h#L127) and [default rounds](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Source/QSC/rcs.c#L10) correspond to RCS-256 with 14 rounds and RCS-512 with 21. [SCB](../Source/SIAP/server.c#L615) uses the profile-sized seed, configuration string and [CPU and memory cost parameters](../Source/SIAP/siap.h#L310) of 1 each. | This credits the registered API contracts. No independent strength estimate for these cost settings or equivalence with an optimized component binary follows. |
+| Platform | [ACP](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Source/QSC/acp.c#L163) requires the OS provider. [CSP](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Source/QSC/csp.c#L40) selects Linux `getrandom`, macOS `arc4random_buf` or Windows `BCryptGenRandom`. [Mutex selection](https://github.com/QRCS-CORP/QSC/blob/afa3f060f58397181ecb115b35e7ce38d414e0d4/Source/QSC/async.h#L58) follows POSIX or Windows. | Native results belong to the recorded OS and compiler. Provider availability, trusted time, serialized mutation and durable state remain external. |
+
+The three conformance archives retain verbose `library.log` commands for all 16 selected QSC units. They show Clang 18, Release optimization, coverage and the respective sanitizers. They contain no explicit accelerated ISA or extended-round selection. The [hosted build](../.github/workflows/build.yml#L40) identifies Release and both profiles. These records do not justify substituting a historical ISA build or component measurement for an exact SIAP image.
+
+The [shared PA-00 register](https://github.com/QRCS-CORP/DKTP/tree/f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae/Assurance/Toolchain) provides synthetic controls. H-01, H-02, H-03, H-05, H-12 and H-13 retain their recorded capability credit. The C/C++ CodeQL 2.27.7 match supports the CodeQL portion of H-04. The Clang analyzer control is separate. H-06 through H-09 remain conditional on matching the product configuration. In particular, the recorded i386 ELF32 control cannot qualify a 64-bit image. H-10 and H-11 are unused by the selected method. No synthetic result counts as a SIAP observation.

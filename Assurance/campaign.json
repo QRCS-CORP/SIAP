@@ -246,6 +246,16 @@
       "path": "review.md",
       "section": "pa-04-evidence-review",
       "description": "Technical decisions by assertion, source and design premise. Log identity is recorded once per job in hosted.json. Assertion IDs identify conditions within a group."
+    },
+    "RECONCILIATION": {
+      "path": "review.md",
+      "section": "other-qualification-gates",
+      "description": "Read-only assessment of retained primary evidence, design statements and applicability for full public qualification. No new product executions."
+    },
+    "CONFIGURATION": {
+      "path": "review.md",
+      "section": "configuration-and-control-decisions",
+      "description": "Component contract, selection and PA-00 scope at the measured QSC and toolchain references."
     }
   },
   "impact": {
@@ -274,10 +284,13 @@
     "scope": "H-01, H-12 and H-13 retain their recorded scope. H-02, H-03 and H-05 apply to the recorded Ubuntu 24.04 x86-64 Clang and LLVM 18.1.3 diagnostic and coverage capabilities. Source-specific results are recorded under CONFORMANCE. Other tools have no new execution credit.",
     "reuse_limits": {
       "H-03": "Shared clean control uses Clang 18.1.3. Match the threading runtime.",
-      "H-04": "The shared known-result record covers C/C++ CodeQL 2.27.7. The Clang analyzer is a separate check.",
-      "H-07": "The supplemental CBMC control uses 6.6.0.",
-      "H-08": "Shared control results are conditional on the recorded compiler and measurement configuration.",
-      "H-09": "The registered BINSEC 0.11.3 control covers Intel 80386 ELF32. It establishes no automatic equivalence to a 64-bit product artifact."
+      "H-04": "Partial match. The shared C/C++ CodeQL 2.27.7 control matches the 12 SIAP uploads by version and language. No alert disposition or Clang product result follows.",
+      "H-07": "The shared CBMC 6.6.0 control requires a matching product configuration, bounds and completed verdicts.",
+      "H-08": "The shared HKDS control records GCC 13.3.0. The SIAP build records do not establish matching product measurements.",
+      "H-09": "The i386 ELF32 control does not establish equivalence to an x64 or ARM64 image. The selected solver backend is unrecorded.",
+      "H-06": "Retained seeded controls establish shared capability only. Product corpus and budget evidence are absent.",
+      "H-10": "No SIAP key exchange. No Tamarin method selected for these properties.",
+      "H-11": "No ProVerif method selected."
     },
     "control_references": {
       "H-02": {
@@ -302,6 +315,20 @@
         "jobs": [
           159209136079
         ]
+      },
+      "H-04": {
+        "codeql": {
+          "repository": "QRCS-CORP/SATP",
+          "run": 52162003615,
+          "credit": "C/C++ 2.27.7 language and version only",
+          "extraction_run": "QRCS-CORP/DKTP#51527609273"
+        },
+        "clang_analyzer": {
+          "repository": "QRCS-CORP/DKTP",
+          "run": 51516242439,
+          "job": 159209135766,
+          "credit": "Synthetic reference only. Checker and product evidence remain distinct."
+        }
       }
     }
   },
@@ -317,7 +344,10 @@
       "rationale": "Component records cover the relevant functions. SIAP owns the profile labels and field composition.",
       "evidence_id": "QSC",
       "identity_evidence": "QSC_ID",
-      "residual_gap": "Match the actual implementation and configuration to the applicable 256 and 512 component evidence. Treat QSC extensions separately."
+      "residual_gap": "Domain and state composition remain SIAP responsibilities. No accelerated-image equivalence inferred.",
+      "contract_review": "scoped_accepted",
+      "configuration_match": "32-byte SHAKE/cSHAKE-256 and 64-byte QSC SHAKE/cSHAKE-512 selections match registered interfaces.",
+      "configuration_evidence": "CONFIGURATION"
     },
     {
       "scope": "Sealing and passphrase processing",
@@ -329,7 +359,10 @@
       "rationale": "Both configured sizes occur in the registered component scope. Integrated use, profile correspondence and authority disposition remain distinct.",
       "evidence_id": "QSC",
       "identity_evidence": "QSC_ID",
-      "residual_gap": "Match authenticated RCS and SCB profiles to the compiled selections and retain the conditions of reliance. Integrated checks stay with SIAP."
+      "residual_gap": "Use the registered contracts only. The component record supplies no SIAP binary identity, measured timing or passphrase-strength claim.",
+      "contract_review": "scoped_accepted",
+      "configuration_match": "Authenticated default RCS-256/512 with 14/21 rounds and SCB-256/512 with CPU and memory cost arguments of 1.",
+      "configuration_evidence": "CONFIGURATION"
     },
     {
       "scope": "Platform and support",
@@ -343,7 +376,10 @@
       "rationale": "Provider, memory, integer, file, clock and lock contracts support the integrated build. Deployment behavior is not inherited.",
       "evidence_id": "QSC",
       "identity_evidence": "QSC_ID",
-      "residual_gap": "Record provider, OS and build selection for the imported evidence. Service availability and persistent state are caller responsibilities."
+      "residual_gap": "Deployment custody, service availability, trusted time and persistent state belong to the integration. This decision covers interface use only.",
+      "contract_review": "scoped_accepted",
+      "configuration_match": "ACP requires CSP. Linux getrandom, macOS arc4random_buf and Windows BCryptGenRandom map to the recorded platforms. POSIX and Windows mutex interfaces match the respective builds.",
+      "configuration_evidence": "CONFIGURATION"
     }
   ],
   "properties": [
@@ -968,11 +1004,13 @@
       "rationale": "Groups 003, 005 and 008 cover selected factor, tag and expiry rejection outputs.",
       "evidence_ids": [
         "NATIVE",
-        "BUILD"
+        "BUILD",
+        "SPEC",
+        "RECONCILIATION"
       ],
       "reuse_decision": "inherited",
       "change_impact": "M1",
-      "residual_gap": "Record preservation assertions differ by case.",
+      "residual_gap": "The KHash rejection status, unchanged device and tag, and cleared token lack a matching retained observation. This is distinct from S08.3.",
       "analytical_disposition": "scoped_accepted"
     },
     {
@@ -1076,12 +1114,14 @@
       "requirement_id": "AT-10",
       "scope": "Allocation, entropy, thread and transport failures",
       "applicable": true,
-      "rationale": "Historical 011–013 exercise selected wrapped failures. The POSIX regression includes a denied device write.",
+      "rationale": "Historical 011–013 explicitly report the wrapped outcomes. Two hosted Linux suite passes include the same groups by CMake and exit-status inspection. POSIX results cover denied publication and refusal after interruption.",
       "evidence_ids": [
         "NATIVE",
         "HISTORY",
         "APP",
-        "BUILD"
+        "BUILD",
+        "LOGS",
+        "RECONCILIATION"
       ],
       "reuse_decision": "inherited",
       "change_impact": "M2",
@@ -1705,18 +1745,22 @@
       "discipline": "Static analysis",
       "analytical_disposition": "pending",
       "evidence_ids": [
-        "ANALYSIS"
+        "ANALYSIS",
+        "RECONCILIATION",
+        "LOGS",
+        "CONFIGURATION"
       ],
-      "assessment": "CodeQL 2.27.7 upload is verified. Recover existing result files and reviewed dispositions. Cover only the unmeasured Server and material changes where required. Clang analyzer dispositions remain outstanding."
+      "assessment": "Two matrices of six successful C/C++ CodeQL 2.27.7 uploads. The summaries and retained logs lack reviewed decisions. The optional Server, subsequent maintenance delta and reviewed Clang analyzer evidence remain outstanding."
     },
     {
       "discipline": "Coverage",
       "analytical_disposition": "pending",
       "evidence_ids": [
         "SRC",
-        "CONFORMANCE"
+        "CONFORMANCE",
+        "RECONCILIATION"
       ],
-      "assessment": "Five LLVM exports verified. Per-driver file and branch counts appear in hosted.json. The reports overlap and give no whole-product feasible coverage percentage."
+      "assessment": "Each framing export has 0/368 lines and 0/158 branches for server.c. Native results establish reachability. The five driver exports do not supply combined feasible totals."
     },
     {
       "discipline": "Fuzzing",
@@ -1724,7 +1768,7 @@
       "evidence_ids": [
         "SRC"
       ],
-      "assessment": "No accepted budget and result record for applicable record inputs was recovered."
+      "assessment": "Record inputs and file handling apply. No predeclared product budget, corpus and accepted result record were recovered."
     },
     {
       "discipline": "Fault handling",
@@ -1732,9 +1776,10 @@
       "evidence_ids": [
         "HISTORY",
         "BUILD",
-        "APP"
+        "APP",
+        "RECONCILIATION"
       ],
-      "assessment": "The historical wrapped failures and POSIX interruption and pending-marker refusal support the named cases. Other failure classes and postconditions remain subject to the integrated evidence gate."
+      "assessment": "The Linux GNU suite builds included groups 011–013. Only historical logs supply separate group verdicts. POSIX marker and interruption checks remain credited. The KHash outcome is tracked with integrated evidence."
     },
     {
       "discipline": "Bounded verification",
@@ -1742,7 +1787,7 @@
       "evidence_ids": [
         "SRC"
       ],
-      "assessment": "No accepted protocol-level bounded results or authorized applicability decision."
+      "assessment": "Record bounds, ownership and credential transitions apply. No accepted bounds and property outcomes were recovered."
     },
     {
       "discipline": "Empirical timing",
@@ -1800,9 +1845,10 @@
       "analytical_disposition": "scoped_accepted",
       "evidence_ids": [
         "QSC",
-        "QSC_ID"
+        "QSC_ID",
+        "CONFIGURATION"
       ],
-      "assessment": "Source identity established for the selected 33-file set against eight references. Profile and build-condition acceptance remains distinct. No new primitive tests."
+      "assessment": "33 files match eight references. Derivation, sealing, KDF and OS provider selections support conditional contract reuse. No SIAP machine-code result is inherited."
     }
   ],
   "findings": [
@@ -2123,7 +2169,7 @@
         "SR-09"
       ],
       "basis": "execution_manifest.unscheduled_evidence[0]",
-      "decision": "Integrated diagnostics and fault dispositions, separate tree-digest failure and preservation evidence, and justified feasible 95% line and 90% branch coverage remain outstanding."
+      "decision": "Retained wrapped and POSIX outcomes accepted within their assertions. Missing integrated diagnostics for authentication, applicable failure and cleanup dispositions, the AT-03 and SR-08 KHash outcome, and feasible 95% line and 90% branch coverage."
     },
     {
       "scope": "full_qualification",
@@ -2136,7 +2182,7 @@
         "SR-12"
       ],
       "basis": "execution_manifest.unscheduled_evidence[1]",
-      "decision": "Reviewed CodeQL and Clang dispositions and applicable Server and maintenance coverage are absent."
+      "decision": "Existing CodeQL review decisions are a recovery item. Server and applicable maintenance coverage plus a reviewed Clang analyzer report remain unverified."
     },
     {
       "scope": "full_qualification",
@@ -2190,7 +2236,7 @@
       "scope": "full_qualification",
       "owner": "Acceptance authority",
       "requirement_ids": [],
-      "decision": "Full qualification requires applicable PA-00 control acceptance, dependency build reconciliation, disposition of any findings from the outstanding evidence and a separate decision under QRCS-PSAAS 1.1 §5."
+      "decision": "The scoped owner decision stands. Full acceptance requires configuration-matched evidence for the residual claims, disposition of any resulting findings and a separate section 5 decision. No new control or primitive execution is implied by this review."
     }
   ],
   "acceptance": {
@@ -2432,6 +2478,108 @@
         "verification": "verified",
         "basis": "All tracked Git blob bytes except the checksum file. Payloads and evidence archives checked before publication."
       }
+    },
+    "full_qualification_review": {
+      "date": "2026-12-30",
+      "reviewer": "Codex",
+      "baseline_commit": "0f4c6d46c4135794db726b35c3deb43bca9a89b2",
+      "decision": "Full qualification blocked. Scoped engineering acceptance unchanged.",
+      "authority": "acceptance",
+      "retention_status": "verified",
+      "retention_scope": "The two public bundles, 21 job logs, three product artifacts, five coverage exports and reviewed literature copies. Missing evidence is recorded separately.",
+      "execution_status": "not_run",
+      "new_jobs": 0,
+      "repeated_tests": 0,
+      "private_executions": 0,
+      "review": "review.md#other-qualification-gates",
+      "plan": "execution_manifest",
+      "current_limits": "blockers",
+      "credited_without_execution": {
+        "fault_handling": {
+          "job_ids": [
+            158222921728,
+            158222921879
+          ],
+          "groups": [
+            "01.01.011",
+            "01.01.012",
+            "01.01.013"
+          ],
+          "unit": "Existing SIAPCore suite verdicts only",
+          "evidence": "review.md#coverage-and-fault-attribution"
+        },
+        "interfaces": {
+          "source_scope": "component_identity",
+          "decisions": "qsc_inheritance",
+          "tool_scope": "toolchain",
+          "evidence": "review.md#configuration-and-control-decisions"
+        },
+        "compatibility": "Existing independent fixtures and exact-length file admission apply to both profiles. Network exchange, transport failures and session dispatch have no public interface.",
+        "formal": "formal_gate and properties[].formal_decision remain authoritative. The retained paper supplies no additional full credit. No new runtime case follows from the eight proof decisions."
+      },
+      "coverage": {
+        "source": "Source/SIAP/server.c",
+        "member": "framing-coverage.json",
+        "artifacts": [
+          {
+            "profile": 256,
+            "id": 18278791659
+          },
+          {
+            "profile": 512,
+            "id": 18278452277
+          }
+        ],
+        "per_export": {
+          "lines": {
+            "covered": 0,
+            "count": 368
+          },
+          "branches": {
+            "covered": 0,
+            "count": 158
+          },
+          "functions": {
+            "covered": 0,
+            "count": 18
+          }
+        },
+        "feasible_line_percentage": null,
+        "feasible_branch_percentage": null,
+        "decision": "The native driver reaches authentication. The framing-only zero cannot justify excluding it. No overlap was summed."
+      },
+      "functional_gap": {
+        "requirement_ids": [
+          "AT-03",
+          "SR-08"
+        ],
+        "reference": "QRCS-SIAP-TS §§8–9, 11 Table 12 and Annex A.12",
+        "status": "siap_error_token_tree_invalid",
+        "required_effects": [
+          "unchanged device",
+          "unchanged tag",
+          "cleared writable token"
+        ],
+        "observed_result": null,
+        "limitation": "S08.3 stops at authenticated opening. S08.2 preserves the pair for a different rejection."
+      },
+      "static_review": {
+        "codeql_runs": [
+          51224673341,
+          52047349643
+        ],
+        "version": "2.27.7",
+        "configurations": 6,
+        "uploads": 12,
+        "review_record": null,
+        "classification": "Recover existing dispositions. No replay credit or clean result inferred from uploads.",
+        "unmeasured": [
+          "optional Server",
+          "applicable maintenance changes",
+          "reviewed Clang static analyzer result"
+        ]
+      },
+      "applicability": "Existing public record handling, bounded state, comparisons and integrated checks remain applicable. Commercial execution, host authority and physical devices remain outside the public decision. No scope or acceptance threshold changed."
     }
   },
   "component_identity": {

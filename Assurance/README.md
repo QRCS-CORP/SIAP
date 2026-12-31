@@ -76,7 +76,7 @@ The following decisions apply to both profiles. The [source review](review.md#pa
 
 Of the 17 requirements referred for reconciliation, 16 received scoped acceptance. AT-07 was inapplicable because the public protocol has no sessions or cross-session dispatch.
 
-**Full QRCS-PSAAS 1.1 qualification remains blocked.** Of the 16 disciplines, eight have scoped support, seven require further evidence and one concerns the separate SDK. The [full qualification register](review.md#other-qualification-gates) identifies the missing evidence for integrated memory checks, static analysis, coverage, fuzzing, bounded verification, timing and optimized binaries. The eight applicable formal objectives have design and source assessments. None has an accepted proof or approved equivalent. The owner granted no waiver or commercial release authorization.
+**Full QRCS-PSAAS 1.1 qualification remains blocked.** Eight disciplines have scoped support, seven lack required evidence and one covers the separate SDK. The [retained evidence review](review.md#other-qualification-gates) groups the remaining evidence by requirement. It credits the existing [fault handling results](review.md#coverage-and-fault-attribution) and [component and tool matches](review.md#configuration-and-control-decisions). The eight applicable formal objectives retain their scoped conclusions. No full proof or approved equivalent was recovered. The original acceptance, thresholds and frozen execution plan stand.
 
 ## Verification and records
 

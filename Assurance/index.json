@@ -65,6 +65,7 @@
     "technical_record": "campaign.json#/reconciliation/pa04",
     "engineering_audit": "closed",
     "disposition": "scoped_accepted",
-    "full_qualification": "blocked"
+    "full_qualification": "blocked",
+    "full_qualification_review": "campaign.json#/reconciliation/full_qualification_review"
   }
 }
