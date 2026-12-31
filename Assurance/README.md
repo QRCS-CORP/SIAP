@@ -1,12 +1,12 @@
 # SIAP public assurance
 
-**SIAP-PA-04 · 30 December 2026**
+**SIAP-PA-05 · Scoped engineering acceptance · 30 December 2026**
 
-The technical review is complete for the public evaluation edition. The [register](campaign.json) records **54 scoped engineering conclusions and 16 inapplicable requirements**. All 70 properties have a disposition. The reviewer recommends scoped acceptance by the project owner. Full QRCS-PSAAS 1.1 qualification remains withheld.
+Both profiles passed the native suite on Linux, macOS and Windows. Independent record fixtures matched both profiles, and the shared logger preserved all 128 concurrent writes. The QRCS project owner accepted the [findings and evidence](#qualification-decision) and **closed the engineering audit** for the public evaluation edition.
 
 ## Public conformance results
 
-**All three public conformance jobs passed on 30 December 2026.** Both SIAP profiles matched independent record fixtures. The Server file reader distinguished the two profiles for every record class. Two concurrent writers completed 128 intact log entries. The [first attempt](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) accounts for the complete frozen execution set.
+All three jobs in the [frozen public run](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) passed on the first attempt. The Server file reader distinguished the profiles for all three record classes.
 
 | Job | Observed result | Retained evidence |
 |---|---|---|
@@ -24,7 +24,7 @@ The three jobs produced **nine passing observations across five distinct checks*
 | Original build and analysis source | [SIAP `7fd32a20cd69a60abfa608c43edf68ef3119e4e7`](https://github.com/QRCS-CORP/SIAP/tree/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) |
 | QSC dependency for both revisions | [QSC `afa3f060f58397181ecb115b35e7ce38d414e0d4`](https://github.com/QRCS-CORP/QSC/tree/afa3f060f58397181ecb115b35e7ce38d414e0d4) |
 | Design references | QRCS-SIAP-TS, protocol 1.0a, editorial revision 1.3, and the formal analysis revised 7 December 2026. See the [literature directory](../README.md#documentation). |
-| Project owner and review | QRCS owns the acceptance decision. Codex performed the source and evidence review with separate technical cross-checks. The [challenge review](review.md#challenge-review-and-full-formal-decision) records the limits of that internal assessment. |
+| Project owner and review | Codex performed the source and evidence review with separate technical cross-checks. The [challenge review](review.md#challenge-review-and-full-formal-decision) records the limits of that internal assessment. |
 | Review boundary | Native library, optional Server, regression and conformance drivers, and build inputs. Deployment, commercial bindings and release approval are separate. |
 
 ## Retained execution results
@@ -53,16 +53,18 @@ The [formal correspondence](review.md#formal-correspondence) distinguishes issua
 
 ## Qualification decision
 
+On 30 December 2026 the QRCS project owner accepted the [PA-04 assessment](https://github.com/QRCS-CORP/SIAP/tree/540aeac0ec26bc19babe7de717cf9b3a930d7b37/Assurance) under the QRCS Assurance Project Template, the adopted companion to QRCS-PSAAS 1.1. The [register](campaign.json) records **54 scoped acceptances and 16 inapplicable requirements**. All 70 property decisions are complete. The accepted source, original execution records and frozen plan remain unchanged.
+
 | Area | Evidence and decision |
 |---|---|
 | Source and specification | All 26 declarations match Annex A. Annex B identifies the measured sources after line-ending reconciliation. The revised header has a new hash. The [inventory](source.json) separates the original 59 function records from the maintenance changes. |
-| Implementation observations | [SIAP-01 through SIAP-03](review.md#maintenance-observations) are resolved by inspection. The previous README corrections remain in effect. |
+| Findings | [SIAP-01 through SIAP-04](review.md#maintenance-observations) are corrected. The review verified the revised diagnostics, header comments and documentation by inspection. The earlier jobs provide no runtime verdict on the revised text. |
 | Functional and platform results | Each profile passed its three platform builds and the independent record checks. AT-11 and AT-15 are accepted for the [measured scope](review.md#frozen-public-execution). |
 | Protocol and dependencies | [Component source identity](review.md#component-source-identity) matches for 33 QSC files at eight references. Machine-code evidence remains configuration-specific. |
 
 ### Engineering disposition
 
-The five PA-04 decisions apply to both profiles. They use the QRCS Assurance Project Template dated 30 December 2026. The [source review](review.md) describes the criteria, observations and limits.
+The following decisions apply to both profiles. The [source review](review.md#pa-04-evidence-review) maps the criteria and results to the retained records.
 
 | Requirement | Supported conclusion |
 |---|---|
@@ -72,15 +74,15 @@ The five PA-04 decisions apply to both profiles. They use the QRCS Assurance Pro
 | [FP-19](review.md#fp-19-custody-and-exposure) | The review identifies custody requirements and when issuer, erasure and monotonic-state claims cease to apply. |
 | [FP-20](review.md#fp-20-sealing-context-progression) | Issuance and the 1,024 successful advances use distinct sealing contexts under one seal per state and forward-only progression. |
 
-The original 17 open items now have 16 scoped conclusions and one applicability decision. AT-07 concerns cross-session dispatch. Public SIAP has no sessions.
+Of the 17 requirements referred for reconciliation, 16 received scoped acceptance. AT-07 was inapplicable because the public protocol has no sessions or cross-session dispatch.
 
-The [full qualification gates](review.md#other-qualification-gates) retain their original thresholds. Seven of the 16 disciplines still lack a decision on required evidence. The eight applicable formal objectives have no accepted proof or approved equivalent. Owner acceptance, risk disposition and commercial release are separate decisions. No additional execution was scheduled.
+**Full QRCS-PSAAS 1.1 qualification remains blocked.** Of the 16 disciplines, eight have scoped support, seven require further evidence and one concerns the separate SDK. The [full qualification register](review.md#other-qualification-gates) identifies the missing evidence for integrated memory checks, static analysis, coverage, fuzzing, bounded verification, timing and optimized binaries. The eight applicable formal objectives have design and source assessments. None has an accepted proof or approved equivalent. The owner granted no waiver or commercial release authorization.
 
 ## Verification and records
 
 The [catalogue](index.json) links the frozen plan and the [execution ledger](hosted.json). The ledger identifies each job, archive digest, driver result and source revision. The original plan retains its pre-dispatch values. The ledger records the actual outcomes.
 
-QRCS retained the primary archives outside Git. The PA-04 review matched the SHA-256 digests and sizes of both archives, all 21 job logs and three original artifact ZIPs. It verified the 27 and 17 archive entries, 45 artifact payloads and five coverage exports. The [register](campaign.json) identifies each bundle under `evidence.LOGS` and `evidence.CONFORMANCE.retention`. GitHub artifact access depends on retention and account permissions.
+QRCS retained the primary archives outside Git. The final review verified both archive digests, their 27 and 17 entries, the three original artifact ZIPs, 45 internal payloads and five coverage exports. The 21 log records comprise six builds, twelve CodeQL uploads across six configurations and three conformance jobs. The [register](campaign.json) identifies each bundle under `evidence.LOGS` and `evidence.CONFORMANCE.retention`. GitHub artifact access depends on retention and account permissions.
 
 To verify this publication, use a checkout with Git line endings preserved and run the following command at the repository root.
 
@@ -88,7 +90,7 @@ To verify this publication, use a checkout with Git line endings preserved and r
 sha256sum -c Assurance/SHA256SUMS
 ```
 
-The checksum file covers the report, registers, review, project README, both revised source files, the frozen workflow and its drivers. It excludes itself. The [source inventory](source.json) records the earlier README at the measured revision. To check a baseline file independently, use its original Git bytes.
+The checksum file covers all 43 other tracked files at publication. The [source inventory](source.json) preserves the original measurement. To check a baseline file independently, use its original Git bytes.
 
 ```sh
 git show 7fd32a20cd69a60abfa608c43edf68ef3119e4e7:Source/SIAP/server.c | sha256sum

@@ -216,7 +216,7 @@ The [register](campaign.json) preserves the wider QRCS-PSAAS 1.1 §5 obligations
 | Static analysis | Both CodeQL uploads lack reviewed alert dispositions. The optional Server and subsequent changes are outside the recorded analyses. A reviewed Clang analyzer report is also absent. |
 | Input and bounded verification | The record-input budget and completed fuzzing evidence, and selected bounded properties with their assumptions and outcomes, remain unverified. |
 | Timing and binary evidence | The [SR-12 inspection](#sr-12-comparison-and-error-handling) carries no empirical timing or exact optimized-image credit. |
-| Formal and governance | The [formal decision](#challenge-review-and-full-formal-decision) covers eight objectives. Full qualification also requires applicable PA-00 controls, QSC build-condition reconciliation, final evidence and finding dispositions, and acceptance authority. |
+| Formal and governance | The [formal decision](#challenge-review-and-full-formal-decision) covers eight objectives. Full qualification also requires acceptance of the applicable PA-00 controls and QSC build conditions, review of any resulting findings and a separate full-qualification decision. |
 
 ## Dependency evidence
 

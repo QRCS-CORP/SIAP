@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "campaign_id": "SIAP-PA",
-  "standard": "QRCS-PSAAS-1.1 with the incorporated hosted catalogues and Amendment 01",
+  "standard": "QRCS-PSAAS-1.1 with the incorporated hosted catalogues, Amendment 01 and the adopted QRCS Assurance Project Template",
   "review_date": "2026-12-30",
   "scope": "Public SIAP native library, evaluation Server and regression harnesses. Internal engineering and evidence review. No independent audit, risk waiver or production qualification.",
   "baseline": {
@@ -18,20 +18,20 @@
     "reviewed_source": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
     "public_commit_role": "Historical hosted measurement. The reviewed_source field identifies the later maintenance revision."
   },
-  "stage": "PA-04",
+  "stage": "PA-05",
   "stage_status": {
     "PA-01": "complete",
     "PA-02": "complete",
     "PA-03": "complete",
     "PA-04": "complete",
-    "PA-05": "blocked"
+    "PA-05": "complete"
   },
   "stage_notes": {
     "PA-01": "Recovered the source, scope, historical records and current hosted executions. Classified limitations are retained below.",
     "PA-02": "Review and freeze complete for the three selected public observations. Remaining evidence obligations are identified separately from executable work.",
     "PA-03": "All three planned jobs passed on the first attempt in run 52842827524. All artifacts and verdicts reconciled. No unmatched or repeat job.",
     "PA-04": "Technical assessment complete. Five additional scoped decisions use retained evidence. All 70 properties have a decision. No repair, new observation or regression was necessary for this review.",
-    "PA-05": "Scoped engineering acceptance recommended for owner decision. Full qualification is blocked by the separately recorded evidence gates. No owner waiver or release authorization is recorded."
+    "PA-05": "The project owner accepted the bounded engineering claims, evidence and dispositions of SIAP-01 through SIAP-04. The scoped audit and publication are complete. Wider qualification remains blocked under section 5."
   },
   "register_references": {
     "source": "source.json",
@@ -2190,24 +2190,26 @@
       "scope": "full_qualification",
       "owner": "Acceptance authority",
       "requirement_ids": [],
-      "decision": "Applicable hosted controls, QSC build equivalence, final evidence, finding dispositions and acceptance authority must satisfy QRCS-PSAAS 1.1 §5."
+      "decision": "Full qualification requires applicable PA-00 control acceptance, dependency build reconciliation, disposition of any findings from the outstanding evidence and a separate decision under QRCS-PSAAS 1.1 §5."
     }
   ],
   "acceptance": {
     "disposition": "scoped_accepted",
     "scope": "Public evaluation only. The scoped dispositions cover the recorded platform and conformance outcomes, source contracts, local credential transition and conditional design arguments.",
     "full_acceptance": false,
-    "authority": null,
-    "date": null,
+    "authority": "QRCS project owner",
+    "date": "2026-12-30",
     "risk_acceptance": null,
     "commercial_release": false,
-    "basis": "Technical dispositions are separate from owner acceptance of the evidence and findings. PA-04 recommends scoped engineering acceptance. No owner signature, risk waiver or full qualification is inferred.",
-    "recommendation": "scoped_accepted",
+    "basis": "The project owner accepted the PA-04 evidence, four finding dispositions and limits on the published claims. Full qualification, deployment and commercial release are outside this decision.",
     "owner": "QRCS",
-    "owner_decision": null,
+    "owner_decision": "scoped_accepted",
     "reviewer": "Codex",
     "review_date": "2026-12-30",
-    "full_qualification_status": "blocked"
+    "full_qualification_status": "blocked",
+    "engineering_audit": "closed",
+    "assessment_commit": "540aeac0ec26bc19babe7de717cf9b3a930d7b37",
+    "full_qualification_authority": null
   },
   "review_methods": [
     "Git tree and file comparisons",
@@ -2386,6 +2388,49 @@
           "Evidence standard",
           "Reusable project record"
         ]
+      }
+    },
+    "pa05": {
+      "assessment_commit": "540aeac0ec26bc19babe7de717cf9b3a930d7b37",
+      "reviewer": "Codex",
+      "date": "2026-12-30",
+      "template": {
+        "name": "QRCS Assurance Project Template",
+        "edition": "Adopted companion to QRCS-PSAAS 1.1, 30 December 2026",
+        "sha256": "8e14cdd9f302d55f561f293152a2fb1fc6e0a01a0f25ed8e7a3160ac1e790258",
+        "bytes": 9278
+      },
+      "retention_status": "verified",
+      "execution_status": "not_run",
+      "new_jobs": 0,
+      "private_executions": 0,
+      "repeated_tests": 0,
+      "source_changes": 0,
+      "decision": "acceptance",
+      "scope": "Engineering audit only",
+      "review": "README.md#qualification-decision",
+      "finding_ids": [
+        "SIAP-01",
+        "SIAP-02",
+        "SIAP-03",
+        "SIAP-04"
+      ],
+      "source_tree": "e3ea480bb4905530121b960395dd75005c637122",
+      "manifest_sha256": "92cdc259c4416c2a25964695226adf33c99b6b31a06eb90eaa297b15e7b0e3b0",
+      "property_totals": "property_dispositions",
+      "discipline_totals": {
+        "scoped_accepted": 8,
+        "pending": 7,
+        "not_applicable": 1
+      },
+      "full_formal_credit": "formal_gate.accepted_full_objectives",
+      "ledger": "hosted.json",
+      "shared_library_files_verified": 8,
+      "integrity": {
+        "manifest": "SHA256SUMS",
+        "files": 43,
+        "verification": "verified",
+        "basis": "All tracked Git blob bytes except the checksum file. Payloads and evidence archives checked before publication."
       }
     }
   },

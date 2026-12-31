@@ -38,7 +38,9 @@
     "algorithm": "SHA-256",
     "root": "repository",
     "line_endings": "Git blob bytes",
-    "verification": "sha256sum -c Assurance/SHA256SUMS"
+    "verification": "sha256sum -c Assurance/SHA256SUMS",
+    "entries": 43,
+    "scope": "All other tracked files at publication"
   },
   "reviewed_source": "4c10dacb91262f3f6e25d810a8532cb102c86c8a",
   "source_role": "Original hosted build and CodeQL revision. The public conformance run carries its own source and manifest identity in hosted.json.",
@@ -53,12 +55,16 @@
     "retained_archive": "campaign.json#/evidence/CONFORMANCE/retention"
   },
   "assessment": {
-    "stage": "SIAP-PA-04",
+    "stage": "SIAP-PA-05",
     "status": "complete",
     "review": "review.md#pa-04-evidence-review",
-    "decision": "README.md#engineering-disposition",
-    "record": "campaign.json#/reconciliation/pa04",
+    "decision": "README.md#qualification-decision",
+    "record": "campaign.json#/reconciliation/pa05",
     "authority": "campaign.json#/acceptance",
-    "wider_obligations": "campaign.json#/blockers"
+    "wider_obligations": "campaign.json#/blockers",
+    "technical_record": "campaign.json#/reconciliation/pa04",
+    "engineering_audit": "closed",
+    "disposition": "scoped_accepted",
+    "full_qualification": "blocked"
   }
 }

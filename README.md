@@ -229,7 +229,7 @@ The scalar build uses no enhanced ISA flags. AVX, AVX2 and AVX-512 builds must u
 
 The [hosted build](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225) passed RCS-256 and RCS-512 on Linux, macOS and Windows at [SIAP `7fd32a2`](https://github.com/QRCS-CORP/SIAP/commit/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) with [QSC `afa3f06`](https://github.com/QRCS-CORP/QSC/commit/afa3f060f58397181ecb115b35e7ce38d414e0d4). All six jobs passed the native CTest suite. The four POSIX jobs also passed all seven Server scenarios. Each Windows solution build passed ten enabled groups and skipped the three GNU linker cases.
 
-The [assurance report](Assurance/README.md) links each engineering conclusion to the reviewed source, design assumptions and retained results. It distinguishes the public evaluation from full qualification and commercial release.
+The QRCS project owner closed the public engineering audit under [scoped engineering acceptance](Assurance/README.md#qualification-decision) on 30 December 2026. The report identifies the measured versions, the limits of the accepted results and the requirements for full qualification.
 
 ## Documentation
 
