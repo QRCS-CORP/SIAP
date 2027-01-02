@@ -1,4 +1,17 @@
-# Implementation and change review
+# SIAP implementation and evidence review
+
+**QRCS Corporation · Public evaluation edition · Engineering review closed 30 December 2026**
+
+The Secure Infrastructure Access Protocol checks a provisioned credential and a passphrase at a local verifier. Successful verification returns one token and advances a pair of records. The application must make that change durable before granting access. This review follows the records through the code, identifies the observations that support each decision and distinguishes a successful local check from an external authorization.
+
+| Reader question | Where the review answers it |
+|---|---|
+| What changed between the original build and the accepted source? | [Revision history](#revision-history-and-impact) and [four corrected findings](#maintenance-observations) |
+| How did the verifier behave? | [Group definitions](#functional-evidence) and [observed assertions](#pa-04-evidence-review) |
+| How were the stored bytes and logger checked? | [Three completed jobs](#frozen-public-execution) with nine passing observations |
+| What did the paper establish? | [Correspondence with the implementation](#formal-correspondence) and [limits on formal acceptance](#formal-records) |
+| Why is full qualification still open? | [Evidence requirements](#other-qualification-gates), [CodeQL review](#codeql-processing-and-review) and [six disabled jobs](#staged-public-jobs) |
+| Which dependency results apply? | [Source identity](#component-source-identity) and [configuration limits](#configuration-and-control-decisions) |
 
 [Assurance summary](README.md) · [Source and assertion register](source.json) · [Requirement decisions](campaign.json)
 
@@ -44,6 +57,8 @@ The [common header](../Source/SIAP/siapcommon.h) provides platform, linkage and 
 
 ## Functional evidence
 
+The six [hosted builds](README.md#retained-execution-results) each passed one registered suite. The table describes the contents of the test program. A suite summary alone cannot show which conditional cases ran. The separate Windows logs identify ten passes and three skips per profile. The four Linux and macOS runs also recorded seven Server scenarios each.
+
 The [C driver](../Tests/siaptest.c#L810) calls each enabled test directly. Its code names 17 of the 26 public functions. Authentication also calls `siap_increment_device_key` and `siap_server_verify_device_tag`. Seven public functions fall outside the native driver call paths. They are the three void compatibility adapters, plaintext extraction, `siap_get_error_description`, `siap_log_error` and `siap_log_system_error`. The Server uses the last of these. Source references do not measure executed lines or branches.
 
 | Group suffix under 01.01 | What is checked | Limit on the result |
@@ -86,7 +101,7 @@ The baseline review verified the original hosted archive manifest, 18 job log di
 | SR-15 | Scoped | Existing notices match. The changed blocks follow the project control-flow and documentation conventions. The record comments agree with declarations. Tests still use direct sequential calls. |
 | AT-06 | Scoped | [Group 007](../Tests/siaptest.c#L424) checks a mismatched identifier. The [file reader](../Source/Server/appsrv.c#L348) requires exact sizes and each record class differs in size across profiles. Four POSIX logs show rejection of altered device file lengths. AT-15 subsequently checked both profile lengths for each record class. The library codecs accept fixed prefixes. |
 | AT-07 | Inapplicable | SIAP has no session handle, peer message stream or cross-session dispatch. This matches FP-18. The caller owns distinct credential records. This decision gives no multi-credential execution credit. |
-| AT-11 | Scoped | [Group 010](../Tests/siaptest.c#L594) covers sequential lifecycle. The new [logger job](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553758) covers concurrent writes between exclusive setup and disposal. |
+| AT-11 | Scoped | [Group 010](../Tests/siaptest.c#L594) covers sequential lifecycle. The [logger job](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553758) covers concurrent writes between exclusive setup and disposal. |
 | AT-15 | Scoped | [Independent fixtures](Campaign/records.c) matched both profiles in both directions. The [Server reader](Campaign/framing.c) distinguished all three file classes by profile length. There is no peer transport in this edition. |
 
 ### PA-04 evidence review
@@ -187,6 +202,8 @@ The retained Windows job logs 158222921349 and 158222922196 print the exact defa
 
 ## Public conformance evidence
 
+The conformance drivers answered two questions that the suite totals could not resolve. They compared the format against independently constructed bytes and observed the logger while both writers were active. Each observation below belongs to a single job, profile and attempt.
+
 ### Frozen public execution
 
 [Run 52842827524](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) completed all three jobs on the first attempt at [`c77b910`](https://github.com/QRCS-CORP/SIAP/tree/c77b91044463d9fcad7e2911ab8b07e064396d9d). The source tree matches `4c10dac`. The jobs used the pinned QSC revision and Ubuntu 24.04 image `20261129.29.1`, Clang and LLVM 18.1.3, CMake 3.31.6 and Ninja 1.13.2. Each archive contained the exact frozen job definition and the same manifest digest.
@@ -265,7 +282,7 @@ There is no network peer, key exchange, session dispatch or transport failure pa
 
 The [register](campaign.json) contains the single residual plan under `residual_execution_manifest`. Its SHA-256 is `20d01417ccf7cbff0237058258b8b43e34537383ebaf7740c33af5b8d6b63f3f`. It uses the [reviewed revision](https://github.com/QRCS-CORP/SIAP/tree/4c10dacb91262f3f6e25d810a8532cb102c86c8a) and QSC `afa3f06`. The source tree, tests and CMake input match the [accepted register revision](https://github.com/QRCS-CORP/SIAP/tree/3bd204e73dac787d1f3a0954063efa08566c7e5f). The original three-job plan and [completed run](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) remain historical records.
 
-**Scope frozen. Dispatch blocked.** Five evidence areas require six distinct outputs across seven pending disciplines. The integration row combines diagnostics and coverage. SR-12 separates isolated timing from the optimized image review. Each row accounts for both profiles within one allocation. Retain distinct outcomes where profiles differ. The minute limits are planning ceilings for the public runner, with zero minutes authorized.
+**The plan is frozen and execution remains disabled.** Five evidence areas require six distinct outputs across seven pending disciplines. The integration row combines diagnostics and coverage. SR-12 separates isolated timing from the optimized image review. Each row accounts for both profiles within one allocation. Retain distinct outcomes where profiles differ. The minute limits are planning ceilings for the public runner, with zero minutes authorized.
 
 | Job ID | Missing evidence only | Maximum minutes |
 |---|---|---:|
@@ -284,11 +301,11 @@ The frozen register has no active workflow or approved command. Each entry ident
 
 **Execution remains disabled.** The [six definitions](Campaign/residual.yml) sit outside the active workflow directory. Every job has a literal false condition. The [frozen register](campaign.json) still records zero authorized minutes, no approved commands, no private work and no dispatch. Its residual digest remains `20d01417ccf7cbff0237058258b8b43e34537383ebaf7740c33af5b8d6b63f3f`. This preparation does not amend the scoped owner decision.
 
-The checker verifies the original hold. The template no longer asks the same frozen bytes to prove a later authorization. A future execution decision must separately identify the reviewed version and frozen digest. The draft does not implement an approval switch. Both profiles share one allocation per job and retain separate outcomes. First attempts only. Previously started observations in the same workflow stop the corresponding job for reconciliation. Completed PA-02 cases remain excluded.
+The draft checker reads the original execution hold from the frozen plan. The plan records the engineering decision at that date. A future execution decision must separately identify the reviewed version and frozen digest. The draft does not implement an approval switch. Both profiles share one allocation per job and retain separate outcomes. First attempts only. Previously started observations in the same workflow stop the corresponding job for reconciliation. Completed PA-02 cases remain excluded.
 
 | Job | Settled from retained records or static preparation | Remaining limit |
 |---|---|---|
-| `integration` | [One observation](Campaign/tree_result.c) accounts for AT-03 and SR-08. The draft applies the retained diagnostic configuration to the fixture, library and selected QSC units. All nine evidence paths have an assigned producer. | The optional Server is outside this fixture. Material failure effects, diagnostics, feasible coverage and any exclusions still require product evidence and review. |
+| `integration` | The draft assigns AT-03 and SR-08 to [one proposed observation](Campaign/tree_result.c). The draft applies the retained diagnostic configuration to the fixture, library and selected QSC units. All nine evidence paths have an assigned producer. | The optional Server is outside this fixture. Material failure effects, diagnostics, feasible coverage and any exclusions still require product evidence and review. |
 | `static-delta` | [Measured](https://github.com/QRCS-CORP/SIAP/tree/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) to [reviewed](https://github.com/QRCS-CORP/SIAP/tree/4c10dacb91262f3f6e25d810a8532cb102c86c8a), only `Source/SIAP/siap.h` and `Source/Server/appsrv.c` changed among the production files, tests, CMake and CodeQL workflow. The H-04 reference compiler matches 18.1.3. | Receipt intake only. No reviewed Server or maintenance result and no matched Clang checker disposition. [Previous CodeQL decisions](#codeql-processing-and-review) stay pending, with no replay allocation. |
 | `record-input` | The H-06 compiler and target match at the version and architecture level. The 75-minute ceiling includes the two existing 30-minute profile allowances and 15 minutes of overhead. | Receipt intake only. Neither a product binding nor accepted equivalence of the target and control is on file. |
 | `bounded` | The [progression model](Campaign/progression.c) covers a single valid step on one caller-owned record. Each of 1,025 possible initial indices is represented. The reachable step is loop-free. All 15 named obligations must appear once per profile with conclusive positive outcomes. All six paths have an assigned producer. | Tool and model compatibility on the selected host is unobserved. The model assumes the QSC load, store and erase contracts. It covers intervals, call order and counter progress only. It supplies no physical erasure, persistence or full FP-16 conclusion. |
@@ -326,6 +343,8 @@ For all six jobs the optional `--bundle` input is an existing unpacked directory
 
 ## Dependency evidence
 
+The integrated builds recorded their QSC revision. This section separates a source match from measurements made with a particular compiler, processor or instrumented build. Only the latter can describe the behavior of that measured configuration.
+
 The [measured QSC revision](https://github.com/QRCS-CORP/QSC/tree/afa3f060f58397181ecb115b35e7ce38d414e0d4) contains the component records below. The review checked interface contracts for the SIAP calls. The component programs retain ownership of their implementation results.
 
 | Scope | QSC records | SIAP reliance |
@@ -357,3 +376,10 @@ The component review accepts the following source and interface matches at the p
 The three conformance archives retain verbose `library.log` commands for all 16 selected QSC units. They show Clang 18, Release optimization, coverage and the respective sanitizers. They contain no explicit accelerated ISA or extended-round selection. The [hosted build](../.github/workflows/build.yml#L40) identifies Release and both profiles. These records do not justify substituting a historical ISA build or component measurement for an exact SIAP image.
 
 The [shared PA-00 register](https://github.com/QRCS-CORP/DKTP/tree/f3d4d4573af8e7f6cb5826ebb4da6e0a935481ae/Assurance/Toolchain) provides synthetic controls. H-01, H-02, H-03, H-05, H-12 and H-13 retain their recorded capability credit. The C/C++ CodeQL 2.27.7 match supports the CodeQL portion of H-04. The Clang analyzer control is separate. H-06 through H-09 remain conditional on matching the product configuration. In particular, the recorded i386 ELF32 control cannot qualify a 64-bit image. H-10 and H-11 are unused by the selected method. No synthetic result counts as a SIAP observation.
+
+
+## Conclusion
+
+QRCS accepted the measured public implementation for engineering evaluation. The native results establish the observed credential behavior. The independent record checks and concurrent logger run complete the original conformance selection. The four maintenance findings closed through inspection of the corrections and existing evidence.
+
+The [owner’s decision](README.md#qualification-decision) preserves the assumptions on key custody, time and current state. Seven disciplines still require evidence for full qualification, the CodeQL reviews remain pending and the formal conclusions retain their stated scope. The six proposed jobs remain disabled. No additional result follows from preparing their definitions.

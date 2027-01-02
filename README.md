@@ -1,4 +1,4 @@
-# SIAP: Secure Infrastructure Access Protocol
+# SIAP · Secure Infrastructure Access Protocol
 
 [![Build](https://github.com/QRCS-CORP/SIAP/actions/workflows/build.yml/badge.svg)](https://github.com/QRCS-CORP/SIAP/actions/workflows/build.yml)
 [![CodeQL](https://github.com/QRCS-CORP/SIAP/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/QRCS-CORP/SIAP/actions/workflows/codeql-analysis.yml)
@@ -11,17 +11,15 @@
 [![Release](https://img.shields.io/github/v/release/QRCS-CORP/SIAP)](https://github.com/QRCS-CORP/SIAP/releases)
 [![Last Commit](https://img.shields.io/github/last-commit/QRCS-CORP/SIAP.svg)](https://github.com/QRCS-CORP/SIAP/commits)
 
-> **Symmetric, post-quantum authentication for secure physical and logical infrastructure access.**
->
-> SIAP combines an encrypted tree of one-time authentication tokens with a passphrase, providing a certificate-independent mechanism for credential verification and controlled token consumption.
+SIAP lets a verifier check a credential and a passphrase locally. Each successful check spends one of 1,024 single-use tokens. A facility reader, for example, can verify a credential without contacting a certificate service. The controller must save the new state and apply its own access policy before it opens a door.
 
-**Both SIAP profiles passed the native suite on Linux, macOS and Windows.** The Windows runs also completed all 1,024 credential transitions and rejected the exhausted credential. Both profiles matched independent record fixtures in the [public conformance run](Assurance/README.md#public-conformance-results).
+**RCS-256 and RCS-512 passed the native suite on Linux, macOS and Windows.** On 30 December 2026, QRCS closed the engineering audit for the [measured public implementation](Assurance/README.md#qualification-decision). The [test results](#assurance-tests-and-results) describe what each run demonstrated.
 
 ## Public Proof-of-Concept Edition
 
 This repository contains the **public proof-of-concept implementation of SIAP**, published by Quantum Resistant Cryptographic Solutions Corporation (QRCS) for cryptographic transparency, independent research, technical evaluation and protocol verification.
 
-The public edition includes the native C library, its regression application and an optional interactive Server demonstration. It demonstrates the core cryptographic operations, credential record formats, authentication state transitions and complete 1,024-token lifecycle. It is not the commercial SDK or a standalone access-control server. Use is governed by the [QRCS Public Research and Evaluation License (QRCS-PREL)](License.txt).
+The public edition includes the native C library, its regression application and an optional interactive Server demonstration. The demonstration stores credentials in local files. The application controls admission and persistent storage. Use is governed by the [QRCS Public Research and Evaluation License (QRCS-PREL)](License.txt).
 
 ### SIAPE: Commercial SDK
 
@@ -41,7 +39,7 @@ SIAPE is the extended, separately licensed SDK edition, designed for integration
 | Versioned C ABI and C++, C#, Python, Go, Rust and Java bindings | Not included | Included |
 | Integration examples, operational guidance and extended qualification | Not included | Included |
 
-The SDK is intended for integration with customer-owned readers, access controllers, identity systems and protected resources. Production deployment requires a qualified protected authority, key custody, trusted clock, media and host enforcement appropriate to the application. The SDK is distributed separately under a written commercial agreement; this repository does not grant commercial or production-use rights.
+The SDK is intended for integration with customer-owned readers, access controllers, identity systems and protected resources. Production deployment requires a qualified protected authority, key custody, trusted clock, media and host enforcement appropriate to the application. Commercial use of the SDK requires a separate written agreement with QRCS.
 
 For SIAPE licensing, integration and commercial inquiries, visit **[qrcscorp.ca](https://qrcscorp.ca/)** or contact [licensing@qrcscorp.ca](mailto:licensing@qrcscorp.ca).
 
@@ -56,9 +54,9 @@ For SIAPE licensing, integration and commercial inquiries, visit **[qrcscorp.ca]
 5. [How It Works](#how-it-works)
 6. [Deployment Examples](#deployment-examples)
 7. [Building SIAP](#building-siap)
-8. [Documentation](#documentation)
-9. [License](#license)
-10. [Assurance results](Assurance/README.md)
+8. [Assurance tests and results](#assurance-tests-and-results) · [Detailed assessment](Assurance/README.md)
+9. [Documentation](#documentation)
+10. [License](#license)
 
 ## Overview
 
@@ -134,21 +132,15 @@ The device receives the sealed credential; the verifier retains its trusted deri
 
 ### Authentication
 
-The verifier derives the passphrase hash and calls `siap_server_authenticate_device()` with the sealed device record, current tag and server key. The core validates identity, expiration, counter and passphrase verifier, decrypts the candidate tree, checks the tree state and expected token, then advances and reseals the candidate. Only a successful reseal commits the updated records in memory and releases the token. On failure, the caller's credential and tag remain unchanged and the token output is cleared.
+The caller supplies the derived passphrase hash, the sealed credential, the current verifier tag and the server key to `siap_server_authenticate_device()`. The verifier checks the identity, expiration, index and passphrase verifier. It opens a working copy of the tree, verifies the expected token and clears the spent leaf.
 
-```text
-Sealed credential + passphrase-derived hash + current verifier tag
-                            |
-                Validate and decrypt candidate
-                            |
-                 Verify tree and expected token
-                            |
-                Consume leaf and reseal candidate
-                            |
-                Updated credential + verifier tag
-```
+| Outcome | What the caller receives |
+|---|---|
+| The updated tree seals successfully | The authentication token and the next credential and tag in memory. |
+| Verification or resealing fails with valid, separate caller buffers | The original credential and tag remain in place. The token buffer is cleared. |
+| All 1,024 tokens have been spent | Authentication stops. The issuer must replace the exhausted credential. |
 
-The core is a synchronous cryptographic API, not a network transport, durable authority or authorization controller. An integrating application must protect the server key, serialize conflicting access, preserve the current records and prevent rollback. SIAPE adds authority-managed persistence, recovery and request-bound authorization for those workflows.
+The application must serialize updates, protect the server key and save the current records together. Restoring both records from an older backup can undo token consumption. The application controls access after the update is durable. The native call establishes no network session.
 
 ## Deployment Examples
 
@@ -225,11 +217,20 @@ Configure CMake with `-DSIAP_BUILD_SERVER=ON` and build the Server target. The a
 
 ### CPU configuration and qualification
 
-The scalar build uses no enhanced ISA flags. AVX, AVX2 and AVX-512 builds must use matching QSC and SIAP compile-time flags and a compatible CPU. The SIAP-08 Linux x64 qualification passed the 13 core test groups in both profiles under scalar, AVX-AESNI, AVX2-AESNI and AVX512-AESNI builds.
+Use matching QSC and SIAP compiler settings on a compatible processor. The earlier SIAP-08 Linux x64 evaluation used scalar, AVX-AESNI, AVX2-AESNI and AVX512-AESNI builds. All 13 core groups passed for both profiles in each build. The hosted evaluation below used a different set of configurations.
 
-The [hosted build](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225) passed RCS-256 and RCS-512 on Linux, macOS and Windows at [SIAP `7fd32a2`](https://github.com/QRCS-CORP/SIAP/commit/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) with [QSC `afa3f06`](https://github.com/QRCS-CORP/QSC/commit/afa3f060f58397181ecb115b35e7ce38d414e0d4). All six jobs passed the native CTest suite. The four POSIX jobs also passed all seven Server scenarios. Each Windows solution build passed ten enabled groups and skipped the three GNU linker cases.
+## Assurance tests and results
 
-The QRCS project owner closed the public engineering audit under [scoped engineering acceptance](Assurance/README.md#qualification-decision) on 30 December 2026. The report identifies the measured versions, the limits of the accepted results and the requirements for full qualification.
+The review followed a credential from enrollment through its last permitted use. The hosted builds used [SIAP 7fd32a2](https://github.com/QRCS-CORP/SIAP/commit/7fd32a20cd69a60abfa608c43edf68ef3119e4e7) and [QSC afa3f06](https://github.com/QRCS-CORP/QSC/commit/afa3f060f58397181ecb115b35e7ce38d414e0d4). Later [conformance checks](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) at `c77b910` examined stored records and concurrent logging.
+
+| Engineering question | How it was checked | Recorded result |
+|---|---|---|
+| Does a credential advance only on success? | The native tests compared the returned token and new index, reopened the tree to inspect the spent leaf, then tried stale, altered, expired and wrong-passphrase inputs. | [All six hosted suites](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225) passed. Both Windows runs explicitly recorded all 1,024 advances and rejection at exhaustion. Each passed ten named groups and skipped three that require GNU linker support. |
+| Can a partial write be mistaken for a successful update? | The evaluation Server used disposable files. The driver interrupted publication, denied a write and supplied records of incorrect length. | [Seven scenarios](Assurance/review.md#functional-evidence) passed on each of the four Linux and macOS builds. An outstanding write marker blocked further use. |
+| Can the two profiles be distinguished on disk? | Independent fixtures checked device, tag and server records in both directions. The Server reader received each local and alternate length. | Both [record jobs](Assurance/README.md#public-conformance-results) passed all four checks. The reader accepted each local size and rejected the other profile’s size. |
+| Can two writers use the logger together? | Two writers each submitted one entry in 64 synchronized rounds. The driver checked the contents and end of file. | All 128 entries were intact. The [shared logger job](Assurance/review.md#frozen-public-execution) passed with no reported race. |
+
+**Conclusion.** The measured builds support local credential evaluation in both profiles. The [assessment](Assurance/README.md) distinguishes the 54 accepted requirements from 16 that do not apply. Full QRCS-PSAAS 1.1 qualification remains open. The [CodeQL records](Assurance/review.md#codeql-processing-and-review) confirm processing of 12 uploads. They contain no reviewed alert counts. The [six remaining job definitions](Assurance/review.md#staged-public-jobs) are disabled.
 
 ## Documentation
 

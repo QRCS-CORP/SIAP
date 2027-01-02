@@ -1,18 +1,32 @@
 # SIAP public assurance
 
-**SIAP-PA-05 · Scoped engineering acceptance · 30 December 2026**
+**QRCS Corporation · SIAP-PA-05 · Engineering decision of 30 December 2026**
 
-Both profiles passed the native suite on Linux, macOS and Windows. Independent record fixtures matched both profiles, and the shared logger preserved all 128 concurrent writes. The QRCS project owner accepted the [findings and evidence](#qualification-decision) and **closed the engineering audit** for the public evaluation edition.
+The Secure Infrastructure Access Protocol (SIAP) lets a verifier check a local credential and passphrase. It uses a sealed tree of 1,024 single-use tokens and a verifier record called a tag. The central question for this review was whether the implementation releases the right token, advances both records together and refuses invalid or exhausted credentials.
+
+**QRCS accepted the public evaluation implementation for the measured scope.** Both RCS profiles passed their [platform suites](#retained-execution-results). Independent fixtures verified the record formats, and two concurrent writers produced 128 intact log entries. The [owner’s decision](#qualification-decision) closes the engineering review. The [full qualification record](#full-qualification-status) identifies the remaining evidence requirements.
+
+## What the tests establish
+
+| Step | Method | Observation |
+|---|---|---|
+| Enrollment | The optional Server received valid and invalid identities in isolated directories. The driver inspected the files after each operation. | Valid enrollment created all three records. Invalid input left no newly published credentials. |
+| First use | The [native driver](review.md#pa-04-evidence-review) compared the first token with the issuer’s expected value and reopened the updated tree. | The first leaf was clear and both identifiers advanced. A stale device record failed against the current tag. |
+| Rejected input | The verifier received the wrong factor, altered authentication data and an expired credential. | The Windows logs record the expected rejections in both profiles. The wrong-factor check also verified unchanged records and a cleared token. |
+| Last use | One group exercised the entire credential and requested a further token. | Each Windows profile completed 1,024 advances and returned a cleared token at exhaustion. This counts as one group per profile. |
+| Interrupted storage | The [Server scenarios](review.md#functional-evidence) supplied incomplete files and prevented an update. | The demonstration refused further use while a write marker remained. Recovery of production storage belongs to the operator. |
+
+The [source review](review.md#contract-review) explains which guarantees belong to the caller. For each observation the [job ledger](hosted.json) identifies the measured revision and environment.
 
 ## Public conformance results
 
-All three jobs in the [frozen public run](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) passed on the first attempt. The Server file reader distinguished the profiles for all three record classes.
+All three jobs in the [frozen public run](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524) passed on the first attempt. The [record driver](Campaign/records.c) encoded and decoded independently constructed examples. For the device and tag it checked the first, last usable and exhausted indices. The [file reader check](Campaign/framing.c) then tried both profile lengths for each record class. The [logger check](Campaign/logger_overlap.c) used two writers for 64 synchronized rounds and verified the final file.
 
 | Job | Observed result | Retained evidence |
 |---|---|---|
-| [RCS-256](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553719) | Device, tag, server and file admission passed | [18278791659](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278791659) |
-| [RCS-512](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553301) | Device, tag, server and file admission passed | [18278452277](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278452277) |
-| [Shared logger](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553758) | Concurrent progress and record integrity passed | [18278223480](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278223480) |
+| [RCS-256](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553719) | All four passed. Device, tag and server bytes matched. File lengths were distinguished correctly. | [18278791659](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278791659) |
+| [RCS-512](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553301) | All four passed. Device, tag and server bytes matched. File lengths were distinguished correctly. | [18278452277](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278452277) |
+| [Shared logger](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/job/163580553758) | Passed. Both writers finished and all 128 entries were complete. | [18278223480](https://github.com/QRCS-CORP/SIAP/actions/runs/52842827524/artifacts/18278223480) |
 
 The three jobs produced **nine passing observations across five distinct checks**. Ubuntu 24.04 x86-64 ran Clang and LLVM 18.1.3. The two record jobs reported no address, undefined behavior or leak diagnostics. The separate logger job reported no ThreadSanitizer diagnostic. [Measured coverage](review.md#frozen-public-execution) applies to the paths each driver exercised.
 
@@ -37,7 +51,13 @@ The [six hosted builds](https://github.com/QRCS-CORP/SIAP/actions/runs/512246732
 | macOS 26 ARM64 | AppleClang 21.0.0.21000101 | [Pass](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225/job/158222921885) | [Pass](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225/job/158222921886) | 7 of 7 Server scenarios passed |
 | Windows 2025 | MSVC 19.52.37032.0 | [Pass](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225/job/158222921349) | [Pass](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673225/job/158222922196) | x64 Release solution built, 10 native groups passed and 3 skipped |
 
-CTest reports **one suite per job**. On successful runs it suppresses the individual group output. The additional POSIX runs provide 28 observations of seven distinct scenarios. The Windows solution builds used MSBuild 18.13.1 and the MSVC 14.44.35207 tool directory. These two runs provide 20 observations of ten distinct groups. Their six skips are the allocation, derivation and entropy injection groups that require GNU linker wrapping. These counts describe different units and should remain separate.
+### How to read the counts
+
+- **Six CTest suites passed.** The successful CTest summaries omit individual verdicts. The additional runs below provide those details.
+- **Four POSIX runs passed seven Server scenarios each.** These are 28 observations of seven scenarios on Linux and macOS.
+- **Two Windows solution runs passed ten groups each.** Each skipped the three allocation, derivation and entropy cases that need GNU linker wrapping. The builds used MSBuild 18.13.1 and the MSVC 14.44.35207 tool directory.
+
+The [maintained source](review.md#maintenance-observations) changes descriptions and diagnostics. The earlier logs establish behavior at the original revision. The later conformance jobs exercised record handling and the logger.
 
 The [23 December analysis](https://github.com/QRCS-CORP/SIAP/actions/runs/51224673341) and [27 December scheduled analysis](https://github.com/QRCS-CORP/SIAP/actions/runs/52047349643) each completed six CodeQL 2.27.7 jobs and uploaded results. They cover the same six configurations. The [manual C/C++ build](../.github/workflows/codeql-analysis.yml) uses the default Server-off setting. The optional Server and Python driver are outside this analysis. The retained logs confirm upload. Alert review remains open.
 
@@ -76,15 +96,27 @@ The following decisions apply to both profiles. The [source review](review.md#pa
 
 Of the 17 requirements referred for reconciliation, 16 received scoped acceptance. AT-07 was inapplicable because the public protocol has no sessions or cross-session dispatch.
 
-**Full QRCS-PSAAS 1.1 qualification remains blocked.** Eight disciplines have scoped support, seven lack required evidence and one covers the separate SDK. The [retained evidence review](review.md#other-qualification-gates) groups the remaining evidence by requirement. It credits the existing [fault handling results](review.md#coverage-and-fault-attribution) and [component and tool matches](review.md#configuration-and-control-decisions). The eight applicable formal objectives retain their scoped conclusions. No full proof or approved equivalent was recovered. The original acceptance, thresholds and frozen execution plan stand.
+## Full qualification status
 
-The [residual public manifest](review.md#residual-public-execution-manifest) defines six proposed jobs for the remaining evidence. The [staged job definitions](review.md#staged-public-jobs) remain disabled. No run is authorized. The [CodeQL review](review.md#codeql-processing-and-review) verifies processing for all 12 uploads. The historical reviewer decisions remain outstanding and require no repeat jobs.
+The [70 property decisions](campaign.json) record the owner’s assessment of individual requirements. Full QRCS-PSAAS 1.1 qualification also requires evidence across entire engineering disciplines.
+
+| Decision | Count | Interpretation |
+|---|---:|---|
+| Accepted for a defined scope | 8 | Architecture, source review, native behavior, concurrency, fault handling, formal protocol review, platforms and interoperability, and QSC components. |
+| Evidence still required | 7 | Integrated memory diagnostics, static analysis, coverage, fuzzing, bounded verification, empirical timing and binary review. |
+| Outside this edition | 1 | Commercial SDK qualification has its own record. |
+
+The [formal review](review.md#formal-records) retains eight scoped objectives. Full acceptance requires the corresponding proof record or an approved equivalent. The [12 CodeQL uploads](review.md#codeql-processing-and-review) completed processing, but the reviewer dispositions and alert counts remain unknown.
+
+The [three completed jobs](#public-conformance-results) and the [six proposed jobs](review.md#residual-public-execution-manifest) have different purposes. All six proposed jobs remain [disabled](review.md#staged-public-jobs). The plan authorizes zero minutes. The historical CodeQL review requires the original decisions and has no execution allocation.
+
+**Conclusion.** The evidence supports the credential operations, file handling and concurrent logging described here. The owner’s scoped engineering decision stands. Full qualification remains blocked, and the application retains responsibility for durable state and access control.
 
 ## Verification and records
 
 The [catalogue](index.json) links the frozen plan and the [execution ledger](hosted.json). The ledger identifies each job, archive digest, driver result and source revision. The original plan retains its pre-dispatch values. The ledger records the actual outcomes.
 
-QRCS retained the primary archives outside Git. The final review verified both archive digests, their 27 and 17 entries, the three original artifact ZIPs, 45 internal payloads and five coverage exports. The 21 log records comprise six builds, twelve CodeQL uploads across six configurations and three conformance jobs. The [register](campaign.json) identifies each bundle under `evidence.LOGS` and `evidence.CONFORMANCE.retention`. GitHub artifact access depends on retention and account permissions.
+QRCS retained the primary archives outside Git. The publication review verified both archive digests and the 27 hosted and 17 conformance files listed in their checksum records. It also verified the three original artifact ZIPs, all 45 payloads inside them and the five coverage exports. The 21 log records comprise six builds, twelve CodeQL uploads across six configurations and three conformance jobs. The [register](campaign.json) identifies each bundle under `evidence.LOGS` and `evidence.CONFORMANCE.retention`. GitHub artifact access depends on retention and account permissions.
 
 To verify this publication, use a checkout with Git line endings preserved and run the following command at the repository root.
 

@@ -75,5 +75,31 @@
     "receipt_checker": "Campaign/residual.py",
     "tree_observation": "Campaign/tree_result.c",
     "progression_model": "Campaign/progression.c"
+  },
+  "editorial_revision": {
+    "date": "2027-01-01",
+    "standard": "QRCS-CLIPS-1.0",
+    "previous_commit": "1cf01e7ddef59c7a984b7bfd0ba219eedc62ea0a",
+    "previous_inventory_sha256": "aeeeb60ded288d51e01f32420f3e820e742baf48b7fecb560848c63f0be9e3cf",
+    "document_sha256": {
+      "Assurance/README.md": "bba0bd992b9605d6fbce4e06f9b66505db0c7d433678e782e4afa2f1ee932c64",
+      "Assurance/review.md": "48728efbc2f5a15b72504346a5ec31b1b0777e69d3122836f0d1a19fa35c8520",
+      "README.md": "bf01f2b9876c7c903d97c7b3e0da27863e2a8bd0de3e82c9ab9bc30491744c7b"
+    },
+    "new_executions": 0,
+    "engineering_acceptance_changed": false,
+    "release_approval_changed": false,
+    "integrity": {
+      "file": "Assurance/SHA256SUMS",
+      "entries": 47,
+      "scope": "Every tracked file except the checksum list itself, using Git blob bytes."
+    },
+    "summary": "README.md#assurance-tests-and-results",
+    "campaign_sha256": "f1ba353d0d66f9e3a4f30334031f817b2ea4c57271011bc19afa58f0b34dd7b9",
+    "original_plan_sha256": "92cdc259c4416c2a25964695226adf33c99b6b31a06eb90eaa297b15e7b0e3b0",
+    "residual_plan_sha256": "20d01417ccf7cbff0237058258b8b43e34537383ebaf7740c33af5b8d6b63f3f",
+    "staged_jobs": "Assurance/Campaign/residual.yml",
+    "staged_status": "disabled",
+    "codeql_review": "pending"
   }
 }
